@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lavoura - AgroGestor+</title>
+
+<style>
+:root {
+    --verde-principal: #398b2d;
+    --verde-escuro: #176321;
+    --verde-claro: #62ad3d;
+    --verde-fundo: #edf6e9;
+    --texto: #263326;
+    --cinza: #718071;
+    --borda: #e3ebdf;
+    --branco: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f2f5f1;
+    color: var(--texto);
+    padding-bottom: 85px;
+}
+
+.pagina {
+    width: 100%;
+    max-width: 430px;
+    min-height: 100vh;
+    margin: auto;
+    background: #f8faf7;
+    position: relative;
+}
+
+/* CABEÇALHO */
+
+header {
+    background: var(--verde-escuro);
+    color: white;
+    padding: 22px 18px 25px;
+    border-radius: 0 0 22px 22px;
+}
+
+.topo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.voltar {
+    color: white;
+    text-decoration: none;
+    font-size: 25px;
+}
+
+.logo {
+    width: 43px;
+    height: 43px;
+    object-fit: contain;
+}
+
+.titulo h1 {
+    font-size: 21px;
+}
+
+.titulo p {
+    font-size: 12px;
+    opacity: .85;
+    margin-top: 4px;
+}
+
+.conteudo {
+    padding: 18px;
+}
+
+.subtitulo {
+    font-size: 17px;
+    margin-bottom: 13px;
+    color: var(--texto);
+}
+
+/* RESUMO */
+
+.resumo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 23px;
+}
+
+.card-resumo {
+    background: white;
+    padding: 16px;
+    border-radius: 15px;
+    border: 1px solid var(--borda);
+    box-shadow: 0 3px 10px #00000008;
+}
+
+.card-resumo .icone {
+    font-size: 23px;
+    margin-bottom: 9px;
+}
+
+.card-resumo span {
+    display: block;
+    font-size: 12px;
+    color: var(--cinza);
+}
+
+.card-resumo strong {
+    display: block;
+    font-size: 23px;
+    color: var(--verde-escuro);
+    margin-top: 5px;
+}
+
+/* FORMULÁRIO */
+
+.formulario {
+    background: white;
+    padding: 17px;
+    border-radius: 17px;
+    border: 1px solid var(--borda);
+    margin-bottom: 23px;
+    box-shadow: 0 3px 10px #00000008;
+}
+
+.formulario h2 {
+    font-size: 17px;
+    margin-bottom: 17px;
+}
+
+.campo {
+    margin-bottom: 14px;
+}
+
+.campo label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.campo input,
+.campo select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    outline: none;
+    background: #fbfdf9;
+    color: var(--texto);
+    font-size: 14px;
+}
+
+.campo input:focus,
+.campo select:focus {
+    border-color: var(--verde-principal);
+}
+
+.linha {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.botao {
+    width: 100%;
+    padding: 14px;
+    background: var(--verde-principal);
+    color: white;
+    border: none;
+    border-radius: 11px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.botao:hover {
+    background: var(--verde-escuro);
+}
+
+/* LISTA */
+
+.lista {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.lavoura-card {
+    background: white;
+    padding: 16px;
+    border-radius: 15px;
+    border: 1px solid var(--borda);
+    box-shadow: 0 3px 10px #00000008;
+}
+
+.lavoura-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.lavoura-nome {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.cultura-icone {
+    font-size: 25px;
+}
+
+.informacoes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.info span {
+    display: block;
+    color: var(--cinza);
+    font-size: 11px;
+    margin-bottom: 4px;
+}
+
+.info strong {
+    font-size: 13px;
+}
+
+.status {
+    display: inline-block;
+    margin-top: 13px;
+    padding: 6px 10px;
+    background: var(--verde-fundo);
+    color: var(--verde-escuro);
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.acoes {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 13px;
+}
+
+.excluir {
+    border: none;
+    background: #fff0f0;
+    color: #c0392b;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.vazio {
+    text-align: center;
+    padding: 30px 15px;
+    background: white;
+    border-radius: 15px;
+    color: var(--cinza);
+    font-size: 13px;
+    border: 1px solid var(--borda);
+}
+
+.vazio span {
+    display: block;
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+/* MENU INFERIOR */
+
+.menu-inferior {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 430px;
+    background: white;
+    border-top: 1px solid var(--borda);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 10px 4px;
+    z-index: 10;
+}
+
+.menu-inferior a {
+    text-decoration: none;
+    color: var(--cinza);
+    text-align: center;
+    font-size: 10px;
+}
+
+.menu-inferior a span {
+    display: block;
+    font-size: 21px;
+    margin-bottom: 4px;
+}
+
+.menu-inferior a.ativo {
+    color: var(--verde-principal);
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    color: var(--cinza);
+    font-size: 11px;
+    padding: 20px;
+}
+
+@media (min-width: 500px) {
+    body {
+        padding-top: 20px;
+    }
+
+    .pagina {
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px #00000012;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="pagina">
+
+<header>
+    <div class="topo">
+        <a href="principal.html" class="voltar">←</a>
+
+        <img src="./AgroGestor2.png"
+             class="logo"
+             alt="AgroGestor+">
+
+        <div class="titulo">
+            <h1>Minha Lavoura</h1>
+            <p>Gerenciamento da produção agrícola</p>
+        </div>
+    </div>
+</header>
+
+<main class="conteudo">
+
+    <!-- RESUMO -->
+
+    <h2 class="subtitulo">Resumo da produção</h2>
+
+    <section class="resumo">
+
+        <div class="card-resumo">
+            <div class="icone">🌱</div>
+            <span>Lavouras cadastradas</span>
+            <strong id="totalLavouras">0</strong>
+        </div>
+
+        <div class="card-resumo">
+            <div class="icone">🌾</div>
+            <span>Área plantada</span>
+            <strong id="areaTotal">0 ha</strong>
+        </div>
+
+        <div class="card-resumo">
+            <div class="icone">🚜</div>
+            <span>Em andamento</span>
+            <strong id="emAndamento">0</strong>
+        </div>
+
+        <div class="card-resumo">
+            <div class="icone">🧺</div>
+            <span>Colhidas</span>
+            <strong id="colhidas">0</strong>
+        </div>
+
+    </section>
+
+    <!-- CADASTRO -->
+
+    <section class="formulario">
+
+        <h2>🌱 Cadastrar nova lavoura</h2>
+
+        <form id="formLavoura">
+
+            <div class="campo">
+                <label for="nome">Nome da cultura</label>
+                <select id="nome" required>
+                    <option value="">Selecione a cultura</option>
+                    <option value="Milho">🌽 Milho</option>
+                    <option value="Soja">🫘 Soja</option>
+                    <option value="Feijão">🫘 Feijão</option>
+                    <option value="Arroz">🌾 Arroz</option>
+                    <option value="Mandioca">🥔 Mandioca</option>
+                    <option value="Sorgo">🌱 Sorgo</option>
+                    <option value="Algodão">🌿 Algodão</option>
+                    <option value="Outra">Outra</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="variedade">Variedade / Tipo</label>
+                <input type="text"
+                       id="variedade"
+                       placeholder="Ex: Milho híbrido"
+                       required>
+            </div>
+
+            <div class="campo">
+                <label for="talhao">Nome do talhão ou área</label>
+                <input type="text"
+                       id="talhao"
+                       placeholder="Ex: Talhão 01"
+                       required>
+            </div>
+
+            <div class="campo">
+                <label for="area">Área plantada (hectares)</label>
+                <input type="number"
+                       id="area"
+                       placeholder="Ex: 5"
+                       min="0.01"
+                       step="0.01"
+                       required>
+            </div>
+
+            <div class="linha">
+
+                <div class="campo">
+                    <label for="plantio">Data do plantio</label>
+                    <input type="date"
+                           id="plantio"
+                           required>
+                </div>
+
+                <div class="campo">
+                    <label for="colheita">Previsão de colheita</label>
+                    <input type="date"
+                           id="colheita"
+                           required>
+                </div>
+
+            </div>
+
+            <div class="campo">
+                <label for="status">Situação da lavoura</label>
+                <select id="status" required>
+                    <option value="Planejada">Planejada</option>
+                    <option value="Em andamento">Em andamento</option>
+                    <option value="Colhida">Colhida</option>
+                </select>
+            </div>
+
+            <button type="submit" class="botao">
+                + Cadastrar lavoura
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- LISTAGEM -->
+
+    <h2 class="subtitulo">Minhas lavouras</h2>
+
+    <section class="lista" id="listaLavouras">
+
+    </section>
+
+</main>
+
+<footer>
+    AgroGestor+ • Sua fazenda na palma da mão
+</footer>
+
+<!-- MENU -->
+
+<nav class="menu-inferior">
+
+    <a href="principal.html">
+        <span>🏠</span>
+        Início
+    </a>
+
+    <a href="rebanho.html">
+        <span>🐄</span>
+        Rebanho
+    </a>
+
+    <a href="lavoura.html" class="ativo">
+        <span>🌱</span>
+        Lavoura
+    </a>
+
+    <a href="maquinas.html">
+        <span>🚜</span>
+        Máquinas
+    </a>
+
+</nav>
+
+</div>
+
+<script>
+
+const CHAVE = "agro_lavouras";
+
+let lavouras = JSON.parse(
+    localStorage.getItem(CHAVE) || "[]"
+);
+
+const form = document.getElementById("formLavoura");
+
+function salvar() {
+    localStorage.setItem(
+        CHAVE,
+        JSON.stringify(lavouras)
+    );
+}
+
+function atualizarResumo() {
+
+    document.getElementById("totalLavouras")
+        .textContent = lavouras.length;
+
+    const area = lavouras.reduce(
+        (total, item) => total + Number(item.area),
+        0
+    );
+
+    document.getElementById("areaTotal")
+        .textContent = area.toLocaleString("pt-BR") + " ha";
+
+    document.getElementById("emAndamento")
+        .textContent = lavouras.filter(
+            item => item.status === "Em andamento"
+        ).length;
+
+    document.getElementById("colhidas")
+        .textContent = lavouras.filter(
+            item => item.status === "Colhida"
+        ).length;
+}
+
+function iconeCultura(nome) {
+
+    const icones = {
+        "Milho": "🌽",
+        "Soja": "🫘",
+        "Feijão": "🫘",
+        "Arroz": "🌾",
+        "Mandioca": "🥔",
+        "Sorgo": "🌱",
+        "Algodão": "🌿",
+        "Outra": "🌱"
+    };
+
+    return icones[nome] || "🌱";
+}
+
+function exibirLavouras() {
+
+    const lista = document.getElementById("listaLavouras");
+
+    lista.innerHTML = "";
+
+    if (lavouras.length === 0) {
+
+        lista.innerHTML = `
+            <div class="vazio">
+                <span>🌱</span>
+                Nenhuma lavoura cadastrada ainda.
+                <br>Cadastre sua primeira plantação!
+            </div>
+        `;
+
+    } else {
+
+        lavouras.forEach((item, index) => {
+
+            const card = document.createElement("article");
+            card.className = "lavoura-card";
+
+            const topo = document.createElement("div");
+            topo.className = "lavoura-topo";
+
+            const nome = document.createElement("div");
+            nome.className = "lavoura-nome";
+            nome.textContent = item.nome;
+
+            const icone = document.createElement("span");
+            icone.className = "cultura-icone";
+            icone.textContent = iconeCultura(item.nome);
+
+            topo.append(nome, icone);
+
+            const informacoes = document.createElement("div");
+            informacoes.className = "informacoes";
+
+            const dados = [
+                ["Variedade", item.variedade],
+                ["Talhão", item.talhao],
+                ["Área", Number(item.area).toLocaleString("pt-BR") + " ha"],
+                ["Plantio", formatarData(item.plantio)],
+                ["Previsão de colheita", formatarData(item.colheita)]
+            ];
+
+            dados.forEach(([titulo, valor]) => {
+
+                const info = document.createElement("div");
+                info.className = "info";
+
+                const label = document.createElement("span");
+                label.textContent = titulo;
+
+                const strong = document.createElement("strong");
+                strong.textContent = valor;
+
+                info.append(label, strong);
+                informacoes.appendChild(info);
+            });
+
+            const status = document.createElement("span");
+            status.className = "status";
+            status.textContent = "● " + item.status;
+
+            const acoes = document.createElement("div");
+            acoes.className = "acoes";
+
+            const excluir = document.createElement("button");
+            excluir.className = "excluir";
+            excluir.textContent = "Excluir";
+
+            excluir.addEventListener("click", () => {
+                removerLavoura(index);
+            });
+
+            acoes.appendChild(excluir);
+
+            card.append(
+                topo,
+                informacoes,
+                status,
+                acoes
+            );
+
+            lista.appendChild(card);
+
+        });
+
+    }
+
+    atualizarResumo();
+}
+
+function formatarData(data) {
+
+    if (!data) return "-";
+
+    const partes = data.split("-");
+
+    return `${partes[2]}/${partes[1]}/${partes[0]}`;
+}
+
+function removerLavoura(index) {
+
+    if (confirm("Deseja excluir esta lavoura?")) {
+
+        lavouras.splice(index, 1);
+
+        salvar();
+        exibirLavouras();
+
+    }
+}
+
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const novaLavoura = {
+
+        id: Date.now(),
+
+        nome: document.getElementById("nome").value,
+
+        variedade: document.getElementById("variedade").value,
+
+        talhao: document.getElementById("talhao").value,
+
+        area: Number(document.getElementById("area").value),
+
+        plantio: document.getElementById("plantio").value,
+
+        colheita: document.getElementById("colheita").value,
+
+        status: document.getElementById("status").value
+
+    };
+
+    if (novaLavoura.colheita < novaLavoura.plantio) {
+        alert("A previsão de colheita não pode ser anterior ao plantio.");
+        return;
+    }
+
+    lavouras.push(novaLavoura);
+
+    salvar();
+
+    exibirLavouras();
+
+    form.reset();
+
+    alert("Lavoura cadastrada com sucesso!");
+
+    window.scrollTo({
+        top: document.body.scrollHeight,
+        behavior: "smooth"
+    });
+
+});
+
+exibirLavouras();
+
+</script>
+
+</body>
+</html>
