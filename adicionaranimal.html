@@ -1,950 +1,1388 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Adicionar Animal - AgroGestor+</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-:root {
-    --verde-principal: #398b2d;
-    --verde-escuro: #176321;
-    --verde-fundo: #edf6e9;
-    --texto: #263326;
-    --cinza: #718071;
-    --borda: #e3ebdf;
-}
+    <title>Adicionar Animal - AgroGestor+</title>
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./supabase.js"></script>
 
-body {
-    background: #eee;
-    color: var(--texto);
-    padding: 12px;
-}
+    <style>
+        :root {
+            --verde: #07852f;
+            --verde-escuro: #056522;
+            --verde-claro: #eaf5e9;
+            --cinza: #f4f6f4;
+            --texto: #263329;
+            --borda: #dce5dc;
+            --vermelho: #d93025;
+        }
 
-.pagina {
-    max-width: 430px;
-    min-height: 800px;
-    margin: auto;
-    background: white;
-    border-radius: 22px;
-    overflow: hidden;
-    box-shadow: 0 4px 18px #00000012;
-    padding-bottom: 25px;
-}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
 
-.topo {
-    background: var(--verde-escuro);
-    color: white;
-    padding: 23px 21px 27px;
-    position: relative;
-    overflow: hidden;
-}
+        body {
+            background: #f3f5f3;
+            color: var(--texto);
+            min-height: 100vh;
+        }
 
-.topo:after {
-    content: "";
-    position: absolute;
-    width: 170px;
-    height: 170px;
-    border-radius: 50%;
-    background: #ffffff0c;
-    right: -65px;
-    top: -65px;
-}
+        header {
+            background: var(--verde-escuro);
+            color: white;
+            padding: 16px 25px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            box-shadow: 0 3px 10px #00000018;
+        }
 
-.topo-superior {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: relative;
-    z-index: 1;
-}
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
 
-.marca {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 17px;
-    font-weight: bold;
-}
+        .logo-area img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            background: white;
+            border-radius: 10px;
+        }
 
-.logo {
-    width: 43px;
-    height: 43px;
-    background: #ffffff20;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-}
+        .logo-area h1 {
+            font-size: 21px;
+        }
 
-.logo img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    padding: 3px;
-}
+        .logo-area span {
+            display: block;
+            font-size: 12px;
+            opacity: .85;
+            margin-top: 3px;
+        }
 
-.voltar {
-    color: white;
-    text-decoration: none;
-    font-size: 13px;
-}
+        .voltar {
+            color: white;
+            text-decoration: none;
+            border: 1px solid #ffffff80;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: .2s;
+        }
 
-.titulo-area {
-    margin-top: 26px;
-    position: relative;
-    z-index: 1;
-}
+        .voltar:hover {
+            background: #ffffff20;
+        }
 
-.titulo-area h1 {
-    font-size: 26px;
-    margin-bottom: 7px;
-}
+        main {
+            width: 100%;
+            max-width: 950px;
+            margin: 35px auto;
+            padding: 0 18px;
+        }
 
-.titulo-area p {
-    font-size: 13px;
-    line-height: 1.5;
-    opacity: .9;
-}
+        .titulo-pagina {
+            margin-bottom: 22px;
+        }
 
-.conteudo {
-    padding: 21px 18px;
-}
+        .titulo-pagina h2 {
+            color: var(--verde-escuro);
+            font-size: 27px;
+            margin-bottom: 7px;
+        }
 
-.informacao {
-    background: var(--verde-fundo);
-    border: 1px solid #dcebd5;
-    border-radius: 13px;
-    padding: 13px;
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    margin-bottom: 22px;
-}
+        .titulo-pagina p {
+            color: #667168;
+            font-size: 14px;
+            line-height: 1.5;
+        }
 
-.informacao svg {
-    width: 23px;
-    height: 23px;
-    color: var(--verde-principal);
-    flex-shrink: 0;
-}
+        .formulario {
+            background: white;
+            padding: 28px;
+            border-radius: 15px;
+            box-shadow: 0 4px 18px #0000000c;
+            border: 1px solid #e6ece6;
+        }
 
-.informacao p {
-    color: var(--verde-escuro);
-    font-size: 12px;
-    line-height: 1.5;
-}
+        .secao {
+            margin-bottom: 30px;
+        }
 
-.secao {
-    margin-bottom: 23px;
-}
+        .secao h3 {
+            color: var(--verde-escuro);
+            font-size: 17px;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--borda);
+        }
 
-.titulo-secao {
-    font-size: 16px;
-    color: var(--verde-escuro);
-    margin-bottom: 15px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--borda);
-}
+        .grade {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
 
-.area-foto {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin-bottom: 21px;
-}
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            min-width: 0;
+        }
 
-.preview-foto {
-    width: 115px;
-    height: 115px;
-    border-radius: 19px;
-    border: 2px dashed #b9d3b0;
-    background: #f5f9f2;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    color: var(--cinza);
-}
+        .campo.completo {
+            grid-column: 1 / -1;
+        }
 
-.preview-foto svg {
-    width: 39px;
-    height: 39px;
-    color: var(--verde-principal);
-}
+        label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #344238;
+        }
 
-.preview-foto img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
+        input,
+        select,
+        textarea {
+            width: 100%;
+            min-height: 45px;
+            padding: 11px 12px;
+            border: 1px solid var(--borda);
+            border-radius: 8px;
+            background: white;
+            color: var(--texto);
+            font-size: 14px;
+            outline: none;
+            transition: .2s;
+        }
 
-.texto-foto {
-    color: var(--cinza);
-    font-size: 11px;
-    margin-top: 9px;
-}
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--verde);
+            box-shadow: 0 0 0 3px #07852f15;
+        }
 
-.botao-foto {
-    margin-top: 11px;
-    background: var(--verde-fundo);
-    color: var(--verde-escuro);
-    border: 1px solid #d5e7ce;
-    padding: 10px 15px;
-    border-radius: 9px;
-    font-size: 12px;
-    font-weight: bold;
-    cursor: pointer;
-}
+        input:disabled {
+            background: #edf0ed;
+            cursor: not-allowed;
+        }
 
-#fotoAnimal {
-    display: none;
-}
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
 
-.campo {
-    margin-bottom: 15px;
-}
+        .ajuda {
+            color: #7b867d;
+            font-size: 11px;
+            line-height: 1.4;
+        }
 
-.campo label {
-    display: block;
-    font-size: 12px;
-    font-weight: bold;
-    color: var(--texto);
-    margin-bottom: 7px;
-}
+        .campo-oculto {
+            display: none;
+        }
 
-.obrigatorio {
-    color: #d64545;
-}
+        .foto-area {
+            border: 2px dashed #cbd9cc;
+            background: #f9fcf9;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+        }
 
-.campo input,
-.campo select,
-.campo textarea {
-    width: 100%;
-    border: 1px solid var(--borda);
-    background: white;
-    padding: 13px 12px;
-    border-radius: 10px;
-    outline: none;
-    font-size: 13px;
-    color: var(--texto);
-}
+        .foto-area input {
+            border: none;
+            padding: 10px 0;
+            min-height: auto;
+        }
 
-.campo input:focus,
-.campo select:focus,
-.campo textarea:focus {
-    border-color: var(--verde-principal);
-    box-shadow: 0 0 0 2px #398b2d12;
-}
+        #previewFoto {
+            display: none;
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin: 15px auto 0;
+            border: 2px solid var(--verde);
+        }
 
-.campo textarea {
-    resize: vertical;
-    min-height: 90px;
-    line-height: 1.5;
-}
+        .botoes {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
 
-.linha {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 11px;
-}
+        button {
+            border: none;
+            cursor: pointer;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            padding: 13px 22px;
+            transition: .2s;
+        }
 
-.acoes {
-    margin-top: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 11px;
-}
+        .btn-cancelar {
+            background: #edf0ed;
+            color: #465248;
+        }
 
-.botao-cadastrar {
-    width: 100%;
-    border: none;
-    background: var(--verde-principal);
-    color: white;
-    padding: 15px;
-    border-radius: 11px;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-}
+        .btn-cancelar:hover {
+            background: #dfe5df;
+        }
 
-.botao-cadastrar:disabled {
-    opacity: .7;
-    cursor: wait;
-}
+        .btn-salvar {
+            background: var(--verde);
+            color: white;
+            min-width: 160px;
+        }
 
-.botao-cancelar {
-    width: 100%;
-    text-align: center;
-    text-decoration: none;
-    color: var(--cinza);
-    padding: 12px;
-    font-size: 13px;
-}
+        .btn-salvar:hover {
+            background: var(--verde-escuro);
+        }
 
-.mensagem-status {
-    display: none;
-    padding: 12px;
-    margin-bottom: 15px;
-    border-radius: 10px;
-    font-size: 12px;
-    line-height: 1.5;
-}
+        .btn-salvar:disabled {
+            opacity: .65;
+            cursor: wait;
+        }
 
-.mensagem-status.erro {
-    display: block;
-    background: #fff0f0;
-    color: #a52c2c;
-    border: 1px solid #f1cccc;
-}
+        .mensagem {
+            display: none;
+            padding: 13px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
 
-.mensagem-status.sucesso {
-    display: block;
-    background: var(--verde-fundo);
-    color: var(--verde-escuro);
-    border: 1px solid #d5e7ce;
-}
+        .mensagem.erro {
+            display: block;
+            background: #fff0ef;
+            color: #a32119;
+            border: 1px solid #ffd1cd;
+        }
 
-.rodape {
-    text-align: center;
-    color: #9aa399;
-    font-size: 10px;
-    padding: 8px 15px 15px;
-}
+        .mensagem.sucesso {
+            display: block;
+            background: #eaf7ec;
+            color: #176b2d;
+            border: 1px solid #c6e9cd;
+        }
 
-@media (max-width: 360px) {
-    body {
-        padding: 0;
-    }
+        @media (max-width: 600px) {
+            header {
+                padding: 13px 15px;
+            }
 
-    .pagina {
-        border-radius: 0;
-    }
+            .logo-area img {
+                width: 40px;
+                height: 40px;
+            }
 
-    .linha {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
-}
-</style>
+            .logo-area h1 {
+                font-size: 17px;
+            }
+
+            .voltar {
+                padding: 9px 11px;
+                font-size: 12px;
+            }
+
+            main {
+                margin: 25px auto;
+                padding: 0 12px;
+            }
+
+            .titulo-pagina h2 {
+                font-size: 23px;
+            }
+
+            .formulario {
+                padding: 20px 15px;
+            }
+
+            .grade {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .campo.completo {
+                grid-column: auto;
+            }
+
+            .botoes {
+                flex-direction: column-reverse;
+            }
+
+            .botoes button {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<div class="pagina">
+    <header>
+        <div class="logo-area">
+            <img src="AgroGestor.png" alt="Logo AgroGestor+">
 
-<header class="topo">
-
-    <div class="topo-superior">
-
-        <div class="marca">
-
-            <div class="logo">
-                <img
-                    src="./AgroGestor.png"
-                    alt="Logo AgroGestor+"
-                    onerror="this.style.display='none'"
-                >
+            <div>
+                <h1>AgroGestor+</h1>
+                <span>Gestão inteligente da sua fazenda</span>
             </div>
-
-            AgroGestor+
-
         </div>
 
-        <a href="./rebanho.html" class="voltar">
-            ‹ Voltar
-        </a>
+        <a href="./rebanho.html" class="voltar">← Voltar</a>
+    </header>
 
-    </div>
+    <main>
 
-    <div class="titulo-area">
-        <h1>Adicionar Animal</h1>
+        <div class="titulo-pagina">
+            <h2>Adicionar Animal</h2>
+            <p>Preencha as informações abaixo para cadastrar um novo animal no seu rebanho.</p>
+        </div>
 
-        <p>
-            Cadastre um novo animal e mantenha<br>
-            seu rebanho organizado.
-        </p>
-    </div>
+        <div id="mensagem" class="mensagem"></div>
 
-</header>
+        <form id="formAnimal" class="formulario">
 
-<main class="conteudo">
+            <!-- IDENTIFICAÇÃO -->
+            <section class="secao">
 
-    <div class="informacao">
+                <h3>Identificação do animal</h3>
 
-        <svg viewBox="0 0 24 24" fill="none"
-        stroke="currentColor" stroke-width="1.8">
+                <div class="grade">
 
-            <circle cx="12" cy="12" r="9"/>
-            <path d="M12 11v5m0-8h.01"/>
+                    <div class="campo">
+                        <label for="identificacao">Identificação / Brinco *</label>
+                        <input
+                            type="text"
+                            id="identificacao"
+                            placeholder="Ex.: 001, BR-025"
+                            required
+                        >
+                    </div>
 
-        </svg>
+                    <div class="campo">
+                        <label for="especie">Espécie *</label>
 
-        <p>
-            Preencha as informações do animal.
-            Os campos identificados com * são obrigatórios.
-        </p>
+                        <select id="especie" required>
+                            <option value="">Selecione a espécie</option>
+                            <option value="Bovino">Bovino</option>
+                            <option value="Ovino">Ovino</option>
+                            <option value="Caprino">Caprino</option>
+                            <option value="Suíno">Suíno</option>
+                            <option value="Equino">Equino</option>
+                            <option value="Asinino">Asinino</option>
+                            <option value="Muar">Muar</option>
+                            <option value="Aves">Aves</option>
+                            <option value="Outro">Outro</option>
+                        </select>
+                    </div>
 
-    </div>
+                    <div class="campo campo-oculto" id="campoOutraEspecie">
+                        <label for="outraEspecie">Informe a espécie</label>
+                        <input
+                            type="text"
+                            id="outraEspecie"
+                            placeholder="Digite a espécie"
+                        >
+                    </div>
 
-    <div id="mensagemStatus"
-    class="mensagem-status"
-    role="status"
-    aria-live="polite"></div>
+                    <div class="campo">
+                        <label for="sexo">Sexo *</label>
 
-    <form id="formAnimal">
+                        <select id="sexo" required>
+                            <option value="">Selecione</option>
+                            <option value="Macho">Macho</option>
+                            <option value="Fêmea">Fêmea</option>
+                        </select>
+                    </div>
 
-        <section class="secao">
+                    <div class="campo">
+                        <label for="categoria">Categoria / Classificação *</label>
 
-            <h2 class="titulo-secao">
-                Foto do animal
-            </h2>
+                        <select id="categoria" required disabled>
+                            <option value="">Selecione primeiro a espécie</option>
+                        </select>
+                    </div>
 
-            <div class="area-foto">
+                    <div class="campo">
+                        <label for="raca">Raça</label>
 
-                <div class="preview-foto" id="previewFoto">
+                        <select id="raca">
+                            <option value="">Selecione primeiro a espécie</option>
+                        </select>
+                    </div>
 
-                    <svg viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="1.7">
+                    <div class="campo campo-oculto" id="campoOutraRaca">
+                        <label for="outraRaca">Informe a raça</label>
+                        <input
+                            type="text"
+                            id="outraRaca"
+                            placeholder="Digite a raça"
+                        >
+                    </div>
 
-                        <rect x="3" y="4" width="18" height="16" rx="3"/>
-                        <circle cx="9" cy="10" r="2"/>
-                        <path d="m4 17 5-4 3 3 3-4 5 5"/>
+                </div>
+            </section>
 
-                    </svg>
+            <!-- INFORMAÇÕES -->
+            <section class="secao">
+
+                <h3>Informações do animal</h3>
+
+                <div class="grade">
+
+                    <div class="campo">
+                        <label for="idade">Idade</label>
+
+                        <input
+                            type="number"
+                            id="idade"
+                            min="0"
+                            placeholder="Idade em anos"
+                        >
+
+                        <span class="ajuda">
+                            Se informar a data de nascimento, a idade será calculada automaticamente.
+                        </span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="dataNascimento">Data de nascimento</label>
+
+                        <input
+                            type="date"
+                            id="dataNascimento"
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="peso">Peso (kg)</label>
+
+                        <input
+                            type="number"
+                            id="peso"
+                            min="0"
+                            step="0.01"
+                            placeholder="Ex.: 250"
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="dataCadastro">Data do cadastro *</label>
+
+                        <input
+                            type="date"
+                            id="dataCadastro"
+                            required
+                        >
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- FOTO -->
+            <section class="secao">
+
+                <h3>Foto do animal</h3>
+
+                <div class="foto-area">
+
+                    <label for="foto">Selecione uma fotografia</label>
+
+                    <input
+                        type="file"
+                        id="foto"
+                        accept="image/jpeg,image/png,image/webp"
+                    >
+
+                    <span class="ajuda">
+                        Formatos aceitos: JPG, PNG e WEBP. Tamanho máximo: 5 MB.
+                    </span>
+
+                    <img id="previewFoto" alt="Pré-visualização da foto">
 
                 </div>
 
-                <p class="texto-foto">
-                    A foto é opcional
-                </p>
+            </section>
 
-                <input
-                    type="file"
-                    id="fotoAnimal"
-                    accept="image/*"
-                >
+            <!-- OBSERVAÇÕES -->
+            <section class="secao">
+
+                <h3>Observações</h3>
+
+                <div class="campo">
+                    <label for="observacoes">Informações adicionais</label>
+
+                    <textarea
+                        id="observacoes"
+                        placeholder="Adicione informações importantes sobre o animal..."
+                    ></textarea>
+                </div>
+
+            </section>
+
+            <div class="botoes">
 
                 <button
                     type="button"
-                    class="botao-foto"
-                    id="botaoFoto"
+                    class="btn-cancelar"
+                    onclick="window.location.href='./rebanho.html'"
                 >
-                    Adicionar fotografia
+                    Cancelar
+                </button>
+
+                <button type="submit" class="btn-salvar" id="btnSalvar">
+                    Cadastrar animal
                 </button>
 
             </div>
 
-        </section>
+        </form>
+
+    </main>
+
+    <script>
+        // ============================================
+        // CONEXÃO COM O SUPABASE
+        // ============================================
+
+        const bancoAgro = window.agroSupabase;
+
+        // ============================================
+        // ELEMENTOS DA PÁGINA
+        // ============================================
+
+        const formAnimal = document.getElementById("formAnimal");
+
+        const especie = document.getElementById("especie");
+        const categoria = document.getElementById("categoria");
+        const raca = document.getElementById("raca");
+
+        const campoOutraEspecie = document.getElementById("campoOutraEspecie");
+        const campoOutraRaca = document.getElementById("campoOutraRaca");
+
+        const outraEspecie = document.getElementById("outraEspecie");
+        const outraRaca = document.getElementById("outraRaca");
+
+        const idade = document.getElementById("idade");
+        const dataNascimento = document.getElementById("dataNascimento");
+
+        const foto = document.getElementById("foto");
+        const previewFoto = document.getElementById("previewFoto");
+
+        const mensagem = document.getElementById("mensagem");
+        const btnSalvar = document.getElementById("btnSalvar");
+
+        let usuarioAtual = null;
+
+        // ============================================
+        // RAÇAS POR ESPÉCIE
+        // ============================================
+
+        const racas = {
+
+            Bovino: [
+    "Curraleiro Pé-Duro",
+    "Nelore",
+    "Guzerá",
+    "Sindi",
+    "Gir",
+    "Girolando",
+    "Holandês",
+    "Jersey",
+    "Angus",
+    "Red Angus",
+    "Brahman",
+    "Tabapuã",
+    "Simental",
+    "Senepol",
+    "Brangus",
+    "Braford",
+    "Canchim",
+    "Caracu",
+    "Pardo-Suíço",
+    "SRD (Sem Raça Definida)",
+    "Outro"
+],
+
+           Ovino: [
+    "Santa Inês",
+    "berganês",
+    "Morada Nova",
+    "Somalis Brasileira",
+    "Dorper",
+    "White Dorper",
+    "Rabo Largo",
+    "Cariri",
+    "Dâmara",
+    "Berganês",
+    "Soinga",
+    "Suffolk",
+    "Hampshire Down",
+    "Texel",
+    "Ile de France",
+    "Bergamácia",
+    "SRD (Sem Raça Definida)",
+    "Outro"
+],
+
+            Caprino: [
+    "Marota",
+    "Moxotó",
+    "Canindé",
+    "Repartida",
+    "Gurguéia",
+    "Azul",
+    "Savana",
+    "Boer",
+    "Anglo-Nubiana",
+    "Kalahari",
+    "Saanen",
+    "Parda Alpina",
+    "Toggenburg",
+    "Alpina",
+    "SRD (Sem Raça Definida)",
+    "Outro"
+],
+
+            "Suíno": [
+                "Large White",
+                "Landrace",
+                "Duroc",
+                "Pietrain",
+                "Hampshire",
+                "Moura",
+                "Piau",
+                "Canastra",
+                "Outro"
+            ],
+
+            "Equino": [
+                "Quarto de Milha",
+                "Mangalarga Marchador",
+                "Crioulo",
+                "Mangalarga",
+                "Campolina",
+                "Árabe",
+                "Paint Horse",
+                "Pampa",
+                "Brasileiro de Hipismo",
+                "Pantaneiro",
+                "Appaloosa",
+                "Puro-Sangue Inglês",
+                "Lusitano",
+                "Pônei",
+                "Outro"
+            ],
+
+            "Asinino": [
+                "Pêga",
+                "Jumento Nordestino",
+                "Outro"
+            ],
+
+            "Muar": [
+                "Sem raça definida",
+                "Outro"
+            ],
+
+            "Aves": [
+                "Caipira",
+                "Rhode Island Red",
+                "Plymouth Rock",
+                "Leghorn",
+                "New Hampshire",
+                "Embrapa 051",
+                "Outro"
+            ],
+
+            "Outro": [
+                "Outro"
+            ]
+        };
+
+        // ============================================
+        // CATEGORIAS POR ESPÉCIE
+        // ============================================
+
+        const categorias = {
+
+            "Bovino": [
+                "Boi",
+                "Vaca",
+                "Bezerro",
+                "Bezerra",
+                "Novilho",
+                "Novilha",
+                "Touro",
+                "Vaca leiteira"
+            ],
+
+            "Ovino": [
+                "Carneiro",
+                "Ovelha",
+                "Cordeiro",
+                "Cordeira",
+                "Borrego",
+                "Borrega"
+            ],
+
+            "Caprino": [
+                "Bode",
+                "Cabra",
+                "Cabrito",
+                "Cabrita",
+                "Reprodutor",
+                "Matriz"
+            ],
+
+            "Suíno": [
+                "Porco",
+                "Porca",
+                "Leitão",
+                "Leitoa",
+                "Cachaço",
+                "Matriz suína"
+            ],
+
+            "Equino": [
+                "Cavalo",
+                "Égua",
+                "Potro",
+                "Potra",
+                "Pônei"
+            ],
+
+            "Asinino": [
+                "Jumento",
+                "Jumenta",
+                "Jegue"
+            ],
+
+            "Muar": [
+                "Burro",
+                "Mula",
+                "Bardoto"
+            ],
+
+            "Aves": [
+                "Galinha",
+                "Galo",
+                "Frango",
+                "Franga",
+                "Pintinho",
+                "Codorna",
+                "Pato",
+                "Pata",
+                "Marreco",
+                "Marreca",
+                "Peru",
+                "Perua",
+                "Ganso",
+                "Gansa",
+                "Faisão"
+            ],
+
+            "Outro": [
+                "Outro"
+            ]
+        };
+
+        // ============================================
+        // VERIFICAR USUÁRIO LOGADO
+        // ============================================
+
+        async function verificarUsuario() {
+
+            if (!bancoAgro) {
+                mostrarMensagem(
+                    "Não foi possível conectar ao Supabase. Verifique o arquivo supabase.js.",
+                    "erro"
+                );
+
+                btnSalvar.disabled = true;
+                return;
+            }
+
+            try {
+
+                const { data, error } = await bancoAgro.auth.getUser();
+
+                if (error || !data.user) {
+
+                    mostrarMensagem(
+                        "Sua sessão não foi encontrada. Faça login novamente.",
+                        "erro"
+                    );
+
+                    btnSalvar.disabled = true;
+
+                    return;
+                }
+
+                usuarioAtual = data.user;
+
+            } catch (erro) {
+
+                console.error("Erro ao verificar usuário:", erro);
+
+                mostrarMensagem(
+                    "Erro ao verificar sua conta. Tente entrar novamente.",
+                    "erro"
+                );
+
+                btnSalvar.disabled = true;
+            }
+        }
+
+        // ============================================
+        // ATUALIZAR RAÇAS
+        // ============================================
+
+        function atualizarRacas() {
+
+            const especieSelecionada = especie.value;
+
+            raca.innerHTML = "";
+
+            const opcaoInicial = document.createElement("option");
+
+            opcaoInicial.value = "";
+            opcaoInicial.textContent = especieSelecionada
+                ? "Selecione a raça"
+                : "Selecione primeiro a espécie";
+
+            raca.appendChild(opcaoInicial);
+
+            if (!especieSelecionada) {
+                raca.disabled = true;
+                return;
+            }
 
-        <section class="secao">
+            const listaRacas = racas[especieSelecionada] || [];
 
-            <h2 class="titulo-secao">
-                Identificação
-            </h2>
+            listaRacas.forEach(function(nomeRaca) {
 
-            <div class="campo">
+                const opcao = document.createElement("option");
 
-                <label for="identificacao">
-                    Identificação do animal
-                    <span class="obrigatorio">*</span>
-                </label>
+                opcao.value = nomeRaca;
+                opcao.textContent = nomeRaca;
 
-                <input
-                    id="identificacao"
-                    type="text"
-                    maxlength="60"
-                    placeholder="Ex.: BOI-001, VACA-025..."
-                    required
-                >
+                raca.appendChild(opcao);
 
-            </div>
+            });
 
-            <div class="linha">
+            raca.disabled = false;
 
-                <div class="campo">
+            campoOutraRaca.classList.add("campo-oculto");
+            outraRaca.value = "";
+        }
 
-                    <label for="especie">
-                        Espécie
-                        <span class="obrigatorio">*</span>
-                    </label>
+        // ============================================
+        // ATUALIZAR CATEGORIAS
+        // ============================================
 
-                    <select id="especie" required>
+        function atualizarCategorias() {
 
-                        <option value="">Selecione</option>
-                        <option>Bovino</option>
-                        <option>Caprino</option>
-                        <option>Ovino</option>
-                        <option>Suíno</option>
-                        <option>Equino</option>
-                        <option>Asinino</option>
-                        <option>Aves</option>
-                        <option>Outro</option>
+            const especieSelecionada = especie.value;
 
-                    </select>
+            categoria.innerHTML = "";
 
-                </div>
+            const opcaoInicial = document.createElement("option");
 
-                <div class="campo">
+            opcaoInicial.value = "";
+            opcaoInicial.textContent = especieSelecionada
+                ? "Selecione a categoria"
+                : "Selecione primeiro a espécie";
 
-                    <label for="raca">Raça</label>
+            categoria.appendChild(opcaoInicial);
 
-                    <input
-                        id="raca"
-                        maxlength="60"
-                        placeholder="Ex.: Nelore"
-                    >
+            if (!especieSelecionada) {
+                categoria.disabled = true;
+                return;
+            }
 
-                </div>
+            const listaCategorias = categorias[especieSelecionada] || [];
 
-            </div>
+            listaCategorias.forEach(function(nomeCategoria) {
 
-        </section>
+                const opcao = document.createElement("option");
 
-        <section class="secao">
+                opcao.value = nomeCategoria;
+                opcao.textContent = nomeCategoria;
 
-            <h2 class="titulo-secao">
-                Características
-            </h2>
+                categoria.appendChild(opcao);
 
-            <div class="linha">
+            });
 
-                <div class="campo">
+            categoria.disabled = false;
+        }
 
-                    <label for="sexo">
-                        Sexo
-                        <span class="obrigatorio">*</span>
-                    </label>
+        // ============================================
+        // EVENTO DE MUDANÇA DA ESPÉCIE
+        // ============================================
 
-                    <select id="sexo" required>
+        especie.addEventListener("change", function() {
 
-                        <option value="">Selecione</option>
-                        <option>Macho</option>
-                        <option>Fêmea</option>
+            atualizarRacas();
+            atualizarCategorias();
 
-                    </select>
+            if (especie.value === "Outro") {
 
-                </div>
+                campoOutraEspecie.classList.remove("campo-oculto");
 
-                <div class="campo">
+                outraEspecie.required = true;
 
-                    <label for="idade">Idade</label>
+            } else {
 
-                    <input
-                        id="idade"
-                        maxlength="30"
-                        placeholder="Ex.: 2 anos"
-                    >
+                campoOutraEspecie.classList.add("campo-oculto");
 
-                </div>
+                outraEspecie.required = false;
+                outraEspecie.value = "";
 
-            </div>
+            }
 
-            <div class="linha">
+        });
 
-                <div class="campo">
+        // ============================================
+        // MOSTRAR CAMPO DE OUTRA RAÇA
+        // ============================================
 
-                    <label for="peso">Peso (kg)</label>
+        raca.addEventListener("change", function() {
 
-                    <input
-                        id="peso"
-                        type="number"
-                        min="0"
-                        step="0.1"
-                        placeholder="Ex.: 350"
-                    >
+            if (raca.value === "Outro") {
 
-                </div>
+                campoOutraRaca.classList.remove("campo-oculto");
 
-                <div class="campo">
+                outraRaca.required = true;
 
-                    <label for="dataCadastro">
-                        Data do cadastro
-                    </label>
+            } else {
 
-                    <input
-                        id="dataCadastro"
-                        type="date"
-                    >
+                campoOutraRaca.classList.add("campo-oculto");
 
-                </div>
+                outraRaca.required = false;
+                outraRaca.value = "";
 
-            </div>
+            }
 
-        </section>
+        });
 
-        <section class="secao">
+        // ============================================
+        // IDADE E DATA DE NASCIMENTO
+        // ============================================
 
-            <h2 class="titulo-secao">
-                Informações adicionais
-            </h2>
+        idade.addEventListener("input", function() {
 
-            <div class="campo">
+            if (idade.value !== "") {
 
-                <label for="observacoes">
-                    Observações
-                </label>
+                dataNascimento.value = "";
+                dataNascimento.disabled = true;
 
-                <textarea
-                    id="observacoes"
-                    maxlength="1000"
-                    placeholder="Adicione informações importantes sobre o animal..."
-                ></textarea>
+            } else {
 
-            </div>
+                dataNascimento.disabled = false;
 
-        </section>
+            }
 
-        <div class="acoes">
+        });
 
-            <button
-                type="submit"
-                class="botao-cadastrar"
-                id="botaoCadastrar"
-            >
-                ＋ Cadastrar animal
-            </button>
+        dataNascimento.addEventListener("change", function() {
 
-            <a href="./rebanho.html" class="botao-cancelar">
-                Cancelar e voltar
-            </a>
+            if (dataNascimento.value !== "") {
 
-        </div>
+                idade.value = "";
+                idade.disabled = true;
 
-    </form>
+            } else {
 
-</main>
+                idade.disabled = false;
 
-<footer class="rodape">
-    AgroGestor+ • Gestão inteligente da sua propriedade
-</footer>
+            }
 
-</div>
+        });
 
-<!-- SUPABASE -->
+        // ============================================
+        // PRÉ-VISUALIZAÇÃO DA FOTO
+        // ============================================
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./supabase.js"></script>
+        foto.addEventListener("change", function() {
 
-<script>
+            const arquivo = foto.files[0];
 
-"use strict";
+            if (!arquivo) {
 
-const db = window.agroSupabase;
-const BUCKET_FOTOS = "animais";
+                previewFoto.style.display = "none";
+                previewFoto.removeAttribute("src");
 
-const formulario = document.getElementById("formAnimal");
-const botao = document.getElementById("botaoCadastrar");
-const inputFoto = document.getElementById("fotoAnimal");
-const preview = document.getElementById("previewFoto");
-const statusEl = document.getElementById("mensagemStatus");
+                return;
+            }
 
-let usuarioAtual = null;
-let fotoSelecionada = null;
+            const formatosPermitidos = [
+                "image/jpeg",
+                "image/png",
+                "image/webp"
+            ];
 
-function mostrarMensagem(msg, tipo = "erro") {
+            if (!formatosPermitidos.includes(arquivo.type)) {
 
-    statusEl.textContent = msg;
-    statusEl.className = "mensagem-status " + tipo;
+                mostrarMensagem(
+                    "Formato de imagem não permitido. Utilize JPG, PNG ou WEBP.",
+                    "erro"
+                );
 
-}
+                foto.value = "";
+                previewFoto.style.display = "none";
 
-function dataAtual() {
+                return;
+            }
 
-    const d = new Date();
+            if (arquivo.size > 5 * 1024 * 1024) {
 
-    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+                mostrarMensagem(
+                    "A imagem ultrapassa o limite de 5 MB.",
+                    "erro"
+                );
 
-}
+                foto.value = "";
+                previewFoto.style.display = "none";
 
-document.getElementById("dataCadastro").value = dataAtual();
+                return;
+            }
 
-async function verificarUsuario() {
+            previewFoto.src = URL.createObjectURL(arquivo);
+            previewFoto.style.display = "block";
 
-    if (!db) {
+            esconderMensagem();
+        });
 
-        mostrarMensagem(
-            "Supabase não inicializado. Confira supabase.js e a biblioteca JavaScript."
-        );
+        // ============================================
+        // MENSAGENS
+        // ============================================
 
-        botao.disabled = true;
+        function mostrarMensagem(texto, tipo) {
 
-        return false;
+            mensagem.textContent = texto;
 
-    }
+            mensagem.className = "mensagem " + tipo;
 
-    const { data, error } = await db.auth.getUser();
+            mensagem.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+        }
 
-    if (error || !data.user) {
+        function esconderMensagem() {
 
-        window.location.href = "login.html";
-
-        return false;
-
-    }
-
-    usuarioAtual = data.user;
-
-    return true;
-
-}
-
-function redimensionarImagem(arquivo) {
-
-    return new Promise((resolve, reject) => {
-
-        if (!arquivo || !arquivo.type.startsWith("image/")) {
-
-            return reject(new Error("Selecione uma imagem válida."));
+            mensagem.textContent = "";
+            mensagem.className = "mensagem";
 
         }
 
-        const leitor = new FileReader();
+        // ============================================
+        // ENVIAR FOTO PARA O SUPABASE STORAGE
+        // ============================================
 
-        leitor.onerror = () => reject(
-            new Error("Erro ao ler a fotografia.")
-        );
+        async function enviarFoto(arquivo) {
 
-        leitor.onload = () => {
+            if (!arquivo) {
+                return null;
+            }
 
-            const img = new Image();
+            const extensao = arquivo.name.split(".").pop().toLowerCase();
 
-            img.onerror = () => reject(
-                new Error("Não foi possível abrir a imagem.")
-            );
+            const nomeArquivo =
+                usuarioAtual.id + "/" +
+                Date.now() + "." + extensao;
 
-            img.onload = () => {
+            const { error } = await bancoAgro
+                .storage
+                .from("animais")
+                .upload(nomeArquivo, arquivo, {
+                    cacheControl: "3600",
+                    upsert: false,
+                    contentType: arquivo.type
+                });
 
-                const fator = Math.min(
-                    1,
-                    1000 / Math.max(img.width, img.height)
+            if (error) {
+                throw new Error(
+                    "Erro ao enviar a foto: " + error.message
+                );
+            }
+
+            const { data } = bancoAgro
+                .storage
+                .from("animais")
+                .getPublicUrl(nomeArquivo);
+
+            return data.publicUrl;
+        }
+
+        // ============================================
+        // CADASTRAR ANIMAL
+        // ============================================
+
+        formAnimal.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            esconderMensagem();
+
+            if (!bancoAgro) {
+
+                mostrarMensagem(
+                    "Conexão com o Supabase não encontrada.",
+                    "erro"
                 );
 
-                const canvas = document.createElement("canvas");
+                return;
+            }
 
-                canvas.width = Math.round(img.width * fator);
-                canvas.height = Math.round(img.height * fator);
+            if (!usuarioAtual) {
 
-                canvas.getContext("2d").drawImage(
-                    img,
-                    0,
-                    0,
-                    canvas.width,
-                    canvas.height
+                mostrarMensagem(
+                    "Usuário não autenticado. Entre novamente na sua conta.",
+                    "erro"
                 );
 
-                canvas.toBlob(blob => {
+                return;
+            }
 
-                    blob
-                        ? resolve(blob)
-                        : reject(new Error("Erro ao processar a imagem."));
+            // Conferir espécie
+            let especieFinal = especie.value;
 
-                }, "image/jpeg", 0.82);
+            if (especieFinal === "Outro") {
 
-            };
+                if (!outraEspecie.value.trim()) {
 
-            img.src = leitor.result;
+                    mostrarMensagem(
+                        "Informe o nome da espécie.",
+                        "erro"
+                    );
 
-        };
+                    outraEspecie.focus();
+                    return;
+                }
 
-        leitor.readAsDataURL(arquivo);
+                especieFinal = outraEspecie.value.trim();
+            }
 
-    });
+            // Conferir raça
+            let racaFinal = raca.value || null;
 
-}
+            if (racaFinal === "Outro") {
 
-document.getElementById("botaoFoto").addEventListener("click", () => {
+                if (!outraRaca.value.trim()) {
 
-    inputFoto.click();
+                    mostrarMensagem(
+                        "Informe o nome da raça.",
+                        "erro"
+                    );
 
-});
+                    outraRaca.focus();
+                    return;
+                }
 
-inputFoto.addEventListener("change", async () => {
+                racaFinal = outraRaca.value.trim();
+            }
 
-    const arquivo = inputFoto.files[0];
+            // Conferir nascimento
+            let nascimentoFinal = dataNascimento.value || null;
 
-    if (!arquivo) return;
+            let idadeFinal = idade.value === ""
+                ? null
+                : Number(idade.value);
 
-    try {
+            if (nascimentoFinal) {
 
-        fotoSelecionada = await redimensionarImagem(arquivo);
+                const nascimento = new Date(
+                    nascimentoFinal + "T00:00:00"
+                );
 
-        const url = URL.createObjectURL(fotoSelecionada);
+                const hoje = new Date();
+                hoje.setHours(0, 0, 0, 0);
 
-        preview.innerHTML = "";
+                if (
+                    Number.isNaN(nascimento.getTime()) ||
+                    nascimento > hoje
+                ) {
 
-        const img = document.createElement("img");
+                    mostrarMensagem(
+                        "A data de nascimento não pode ser futura.",
+                        "erro"
+                    );
 
-        img.src = url;
-        img.alt = "Prévia da foto do animal";
+                    return;
+                }
 
-        preview.appendChild(img);
+                idadeFinal = null;
+            }
 
-        document.getElementById("botaoFoto").textContent =
-            "Alterar fotografia";
+            if (idadeFinal !== null && idadeFinal < 0) {
 
-        statusEl.className = "mensagem-status";
+                mostrarMensagem(
+                    "A idade não pode ser negativa.",
+                    "erro"
+                );
 
-    } catch (err) {
+                return;
+            }
 
-        fotoSelecionada = null;
-        inputFoto.value = "";
+            // Conferir peso
+            const pesoFinal = document.getElementById("peso").value === ""
+                ? null
+                : Number(document.getElementById("peso").value);
 
-        mostrarMensagem(err.message);
+            if (pesoFinal !== null && pesoFinal < 0) {
 
-    }
+                mostrarMensagem(
+                    "O peso não pode ser negativo.",
+                    "erro"
+                );
 
-});
+                return;
+            }
 
-async function enviarFoto(blob) {
+            btnSalvar.disabled = true;
+            btnSalvar.textContent = "Salvando...";
 
-    const caminho =
-        `${usuarioAtual.id}/${crypto.randomUUID()}.jpg`;
+            try {
 
-    const { error } = await db.storage
-        .from(BUCKET_FOTOS)
-        .upload(caminho, blob, {
-            contentType: "image/jpeg",
-            upsert: false
+                // Enviar foto, se existir
+                let fotoUrl = null;
+
+                const arquivoFoto = foto.files[0];
+
+                if (arquivoFoto) {
+                    fotoUrl = await enviarFoto(arquivoFoto);
+                }
+
+                // Dados do animal
+                const animal = {
+
+                    user_id: usuarioAtual.id,
+
+                    identificacao:
+                        document.getElementById("identificacao").value.trim(),
+
+                    especie: especieFinal,
+
+                    raca: racaFinal,
+
+                    sexo:
+                        document.getElementById("sexo").value,
+
+                    categoria:
+                        categoria.value,
+
+                    idade: idadeFinal,
+
+                    data_nascimento: nascimentoFinal,
+
+                    peso: pesoFinal,
+
+                    data_cadastro:
+                        document.getElementById("dataCadastro").value,
+
+                    observacoes:
+                        document.getElementById("observacoes").value.trim(),
+
+                    foto_url: fotoUrl
+
+                };
+
+                // Inserir no banco de dados
+                const { error } = await bancoAgro
+                    .from("animais")
+                    .insert([animal]);
+
+                if (error) {
+                    throw error;
+                }
+
+                mostrarMensagem(
+                    "Animal cadastrado com sucesso!",
+                    "sucesso"
+                );
+
+                formAnimal.reset();
+
+                previewFoto.style.display = "none";
+                previewFoto.removeAttribute("src");
+
+                campoOutraEspecie.classList.add("campo-oculto");
+                campoOutraRaca.classList.add("campo-oculto");
+
+                outraEspecie.required = false;
+                outraRaca.required = false;
+
+                categoria.innerHTML =
+                    '<option value="">Selecione primeiro a espécie</option>';
+
+                categoria.disabled = true;
+
+                raca.innerHTML =
+                    '<option value="">Selecione primeiro a espécie</option>';
+
+                raca.disabled = true;
+
+                idade.disabled = false;
+                dataNascimento.disabled = false;
+
+                document.getElementById("dataCadastro").value =
+                    new Date().toLocaleDateString("en-CA");
+
+                setTimeout(function() {
+
+                    window.location.href = "./rebanho.html";
+
+                }, 1500);
+
+            } catch (erro) {
+
+                console.error("Erro ao cadastrar animal:", erro);
+
+                mostrarMensagem(
+                    "Não foi possível cadastrar o animal. " +
+                    (erro.message || "Verifique sua conexão e as configurações do banco de dados."),
+                    "erro"
+                );
+
+            } finally {
+
+                btnSalvar.disabled = false;
+                btnSalvar.textContent = "Cadastrar animal";
+
+            }
+
         });
 
-    if (error) throw error;
+        // ============================================
+        // INICIALIZAÇÃO
+        // ============================================
 
-    return db.storage
-        .from(BUCKET_FOTOS)
-        .getPublicUrl(caminho)
-        .data.publicUrl;
+        document.getElementById("dataCadastro").value =
+            new Date().toLocaleDateString("en-CA");
 
-}
+        verificarUsuario();
 
-formulario.addEventListener("submit", async event => {
-
-    event.preventDefault();
-
-    statusEl.className = "mensagem-status";
-
-    if (!formulario.reportValidity()) return;
-
-    if (!usuarioAtual) {
-
-        mostrarMensagem(
-            "Sua sessão não está ativa. Entre novamente."
-        );
-
-        return;
-
-    }
-
-    const identificacao =
-        document.getElementById("identificacao").value.trim();
-
-    const especie =
-        document.getElementById("especie").value;
-
-    const sexo =
-        document.getElementById("sexo").value;
-
-    const pesoTexto =
-        document.getElementById("peso").value.trim();
-
-    const peso =
-        pesoTexto === "" ? null : Number(pesoTexto);
-
-    if (peso !== null && (!Number.isFinite(peso) || peso < 0)) {
-
-        mostrarMensagem("Informe um peso válido.");
-
-        return;
-
-    }
-
-    botao.disabled = true;
-    botao.textContent = "Salvando cadastro...";
-
-    try {
-
-        const fotoUrl = fotoSelecionada
-            ? await enviarFoto(fotoSelecionada)
-            : null;
-
-        const novoAnimal = {
-
-            user_id: usuarioAtual.id,
-
-            identificacao: identificacao,
-
-            especie: especie,
-
-            raca:
-                document.getElementById("raca").value.trim() || null,
-
-            sexo: sexo,
-
-            idade:
-                document.getElementById("idade").value.trim() || null,
-
-            peso: peso,
-
-            data_cadastro:
-                document.getElementById("dataCadastro").value || dataAtual(),
-
-            observacoes:
-                document.getElementById("observacoes").value.trim() || null,
-
-            foto_url: fotoUrl
-
-        };
-
-        const { error } = await db
-            .from("animais")
-            .insert(novoAnimal);
-
-        if (error) throw error;
-
-        mostrarMensagem(
-            "Animal cadastrado com sucesso!",
-            "sucesso"
-        );
-
-        botao.textContent = "Cadastro concluído!";
-
-        setTimeout(() => {
-
-            window.location.href = "rebanho.html";
-
-        }, 900);
-
-    } catch (err) {
-
-        console.error("Erro ao cadastrar animal:", err);
-
-        mostrarMensagem(
-            "Não foi possível cadastrar o animal: " + err.message
-        );
-
-        botao.disabled = false;
-
-        botao.textContent = "＋ Cadastrar animal";
-
-    }
-
-});
-
-(async () => {
-
-    await verificarUsuario();
-
-})();
-
-</script>
+    </script>
 
 </body>
 </html>

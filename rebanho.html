@@ -2,620 +2,635 @@
 <html lang="pt-BR">
 
 <head>
-
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Animais - AgroGestor+</title>
-
-<style>
-
-:root {
-    --verde-principal: #398b2d;
-    --verde-escuro: #176321;
-    --verde-claro: #62ad3d;
-    --verde-fundo: #edf6e9;
-    --texto: #263326;
-    --cinza: #718071;
-    --borda: #e3ebdf;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
-
-body {
-    background: #eeeeee;
-    color: var(--texto);
-    padding: 12px;
-}
-
-.pagina {
-    max-width: 430px;
-    min-height: 800px;
-    margin: auto;
-    background: #fff;
-    border-radius: 22px;
-    overflow: hidden;
-    box-shadow: 0 4px 18px #00000012;
-    position: relative;
-    padding-bottom: 85px;
-}
-
-/* CABEÇALHO */
-
-.topo {
-    background: var(--verde-escuro);
-    color: white;
-    padding: 24px 21px 30px;
-    position: relative;
-    overflow: hidden;
-}
-
-.topo::after {
-    content: "";
-    position: absolute;
-    width: 170px;
-    height: 170px;
-    border-radius: 50%;
-    background: #ffffff0c;
-    right: -65px;
-    top: -65px;
-    pointer-events: none;
-}
-
-.topo-superior {
-    display: flex;
-    align-items: center;
-    position: relative;
-    z-index: 1;
-}
-
-.marca {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 17px;
-    font-weight: bold;
-}
-
-.logo-icone {
-    width: 48px;
-    height: 48px;
-    border: 1px dashed #ffffff80;
-    background: #ffffff15;
-    border-radius: 13px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    flex-shrink: 0;
-}
-
-.logo-icone img {
-    width: 110%;
-    height: 110%;
-    object-fit: contain;
-}
-
-.logo-input,
-.imagem-input {
-    display: none;
-}
-
-.titulo-area {
-    margin-top: 28px;
-    position: relative;
-    z-index: 1;
-}
-
-.titulo-area h1 {
-    font-size: 27px;
-    margin-bottom: 7px;
-}
-
-.titulo-area p {
-    font-size: 13px;
-    opacity: .88;
-    line-height: 1.5;
-}
-
-/* CONTEÚDO */
-
-.conteudo {
-    padding: 20px 17px;
-}
-
-/* RESUMO */
-
-.resumo {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-top: -42px;
-    position: relative;
-    z-index: 2;
-}
-
-.card-resumo {
-    background: white;
-    border: 1px solid var(--borda);
-    border-radius: 16px;
-    padding: 15px;
-    box-shadow: 0 4px 13px #00000009;
-    min-width: 0;
-}
-
-.resumo-imagem {
-    width: 48px;
-    height: 48px;
-    border-radius: 13px;
-    background: var(--verde-fundo);
-    border: 1px dashed #b8d5ad;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 12px;
-    cursor: pointer;
-    color: var(--verde-principal);
-}
-
-.resumo-imagem img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.resumo-imagem svg {
-    width: 23px;
-    height: 23px;
-}
-
-.numero {
-    color: var(--verde-escuro);
-    font-size: 27px;
-    font-weight: bold;
-}
-
-.descricao-resumo {
-    color: var(--cinza);
-    font-size: 12px;
-    margin-top: 4px;
-}
-
-/* TÍTULO DA LISTA */
-
-.titulo-lista {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin: 25px 0 12px;
-}
-
-.titulo-lista h2 {
-    font-size: 19px;
-    color: var(--verde-escuro);
-}
-
-.botao-adicionar {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    background: var(--verde-principal);
-    color: white;
-    padding: 11px 13px;
-    border-radius: 11px;
-    text-decoration: none;
-    font-size: 12px;
-    font-weight: bold;
-    box-shadow: 0 3px 8px #398b2d30;
-}
-
-.botao-adicionar svg {
-    width: 17px;
-    height: 17px;
-}
-
-.quantidade {
-    font-size: 12px;
-    color: var(--cinza);
-    margin-bottom: 13px;
-}
-
-/* PESQUISA */
-
-.busca {
-    position: relative;
-    margin-bottom: 15px;
-}
-
-.busca svg {
-    position: absolute;
-    left: 13px;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 18px;
-    height: 18px;
-    color: #829080;
-}
-
-.busca input {
-    width: 100%;
-    border: 1px solid var(--borda);
-    border-radius: 11px;
-    padding: 13px 12px 13px 40px;
-    font-size: 13px;
-    outline: none;
-}
-
-.busca input:focus {
-    border-color: var(--verde-principal);
-}
-
-/* CARTÃO DO ANIMAL */
-
-.animal-card {
-    border: 1px solid var(--borda);
-    border-radius: 17px;
-    padding: 15px;
-    margin-bottom: 14px;
-    background: white;
-    box-shadow: 0 3px 12px #00000008;
-}
-
-.animal-cabecalho {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-}
-
-.animal-foto {
-    width: 68px;
-    height: 68px;
-    border-radius: 14px;
-    background: #f4f8f1;
-    border: 1px dashed #bdd4b5;
-    overflow: hidden;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-}
-
-.animal-foto img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.animal-foto-vazia {
-    text-align: center;
-    color: #82947c;
-    font-size: 9px;
-    padding: 5px;
-}
-
-.animal-identificacao {
-    flex: 1;
-    min-width: 0;
-}
-
-.animal-identificacao h3 {
-    font-size: 15px;
-    color: var(--verde-escuro);
-    overflow-wrap: anywhere;
-}
-
-.animal-identificacao p {
-    font-size: 12px;
-    color: var(--cinza);
-    margin-top: 5px;
-}
-
-.etiqueta {
-    background: var(--verde-fundo);
-    color: var(--verde-escuro);
-    font-size: 10px;
-    font-weight: bold;
-    padding: 6px 8px;
-    border-radius: 20px;
-    max-width: 75px;
-    text-align: center;
-    overflow-wrap: anywhere;
-}
-
-.animal-detalhes {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    border-top: 1px solid #edf1eb;
-    margin-top: 14px;
-    padding-top: 13px;
-}
-
-.detalhe {
-    font-size: 11px;
-    color: var(--cinza);
-}
-
-.detalhe strong {
-    display: block;
-    font-size: 13px;
-    color: var(--texto);
-    margin-top: 4px;
-    font-weight: 600;
-    overflow-wrap: anywhere;
-}
-
-.observacao {
-    border-top: 1px solid #edf1eb;
-    padding-top: 11px;
-    margin-top: 12px;
-    font-size: 12px;
-    color: var(--cinza);
-    line-height: 1.5;
-}
-
-.acoes-animal {
-    display: flex;
-    justify-content: flex-end;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 14px;
-}
-
-.botao-acao {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    border: 0;
-    border-radius: 9px;
-    padding: 9px 11px;
-    font-size: 11px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.botao-editar {
-    background: #edf3ff;
-    color: #315eaa;
-}
-
-.botao-excluir {
-    background: #fff0ef;
-    color: #c0392b;
-}
-
-/* ESTADO VAZIO */
-
-.vazio {
-    background: #f8fbf6;
-    border: 1px dashed #c9dec2;
-    border-radius: 16px;
-    text-align: center;
-    padding: 28px 20px;
-}
-
-.vazio-icone {
-    width: 65px;
-    height: 65px;
-    margin: 0 auto 13px;
-    border-radius: 20px;
-    background: var(--verde-fundo);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--verde-principal);
-}
-
-.vazio-icone svg {
-    width: 34px;
-    height: 34px;
-}
-
-.vazio h3 {
-    color: var(--verde-escuro);
-    font-size: 16px;
-    margin-bottom: 8px;
-}
-
-.vazio p {
-    font-size: 12px;
-    color: var(--cinza);
-    line-height: 1.6;
-}
-
-/* MODAL DE EDIÇÃO */
-
-.modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: #00000080;
-    z-index: 1000;
-    align-items: center;
-    justify-content: center;
-    padding: 15px;
-}
-
-.modal.aberto {
-    display: flex;
-}
-
-.modal-conteudo {
-    background: white;
-    width: 100%;
-    max-width: 420px;
-    max-height: 90vh;
-    overflow-y: auto;
-    border-radius: 19px;
-    padding: 20px;
-    box-shadow: 0 8px 30px #00000030;
-}
-
-.modal-topo {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 18px;
-}
-
-.modal-topo h2 {
-    color: var(--verde-escuro);
-    font-size: 19px;
-}
-
-.fechar-modal {
-    border: 0;
-    background: #f1f4ef;
-    width: 32px;
-    height: 32px;
-    border-radius: 9px;
-    font-size: 20px;
-    cursor: pointer;
-    color: var(--texto);
-}
-
-.campo {
-    margin-bottom: 13px;
-}
-
-.campo label {
-    display: block;
-    font-size: 12px;
-    font-weight: bold;
-    color: var(--texto);
-    margin-bottom: 6px;
-}
-
-.campo input,
-.campo select,
-.campo textarea {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid var(--borda);
-    border-radius: 10px;
-    outline: none;
-    font-size: 13px;
-    background: white;
-    color: var(--texto);
-}
-
-.campo input:focus,
-.campo select:focus,
-.campo textarea:focus {
-    border-color: var(--verde-principal);
-}
-
-.campo textarea {
-    min-height: 75px;
-    resize: vertical;
-}
-
-.linha-campos {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-}
-
-.preview-foto {
-    width: 100px;
-    height: 100px;
-    border-radius: 13px;
-    border: 1px dashed #bdd4b5;
-    background: #f4f8f1;
-    overflow: hidden;
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--cinza);
-    font-size: 11px;
-    text-align: center;
-}
-
-.preview-foto img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.botao-salvar {
-    width: 100%;
-    border: 0;
-    background: var(--verde-principal);
-    color: white;
-    border-radius: 11px;
-    padding: 14px;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 5px;
-}
-
-/* NAVEGAÇÃO */
-
-.navegacao {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    background: white;
-    border-top: 1px solid var(--borda);
-    display: flex;
-    justify-content: space-around;
-    padding: 12px 5px 14px;
-}
-
-.nav-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
-    color: #849083;
-    text-decoration: none;
-    font-size: 10px;
-}
-
-.nav-item svg {
-    width: 21px;
-    height: 21px;
-}
-
-.nav-item.ativo {
-    color: var(--verde-principal);
-    font-weight: bold;
-}
-
-@media (max-width: 360px) {
-
-    body {
-        padding: 0;
-    }
-
-    .pagina {
-        border-radius: 0;
-    }
-
-    .animal-foto {
-        width: 58px;
-        height: 58px;
-    }
-
-    .etiqueta {
-        font-size: 9px;
-    }
-
-}
-
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Animais - AgroGestor+</title>
+
+    <style>
+        :root {
+            --verde-principal: #398b2d;
+            --verde-escuro: #176321;
+            --verde-claro: #62ad3d;
+            --verde-fundo: #edf6e9;
+            --texto: #263326;
+            --cinza: #718071;
+            --borda: #e3ebdf;
+            --vermelho: #c0392b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #eeeeee;
+            color: var(--texto);
+            padding: 12px;
+        }
+
+        .pagina {
+            max-width: 430px;
+            min-height: calc(100vh - 24px);
+            margin: auto;
+            background: #fff;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 4px 18px #00000012;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* CABEÇALHO */
+
+        .topo {
+            background: var(--verde-escuro);
+            color: white;
+            padding: 24px 21px 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .topo::after {
+            content: "";
+            position: absolute;
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            background: #ffffff0c;
+            right: -65px;
+            top: -65px;
+            pointer-events: none;
+        }
+
+        .topo-superior {
+            display: flex;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .marca {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .logo-icone {
+            width: 48px;
+            height: 48px;
+            background: white;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .logo-icone img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .titulo-area {
+            margin-top: 28px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .titulo-area h1 {
+            font-size: 27px;
+            margin-bottom: 7px;
+        }
+
+        .titulo-area p {
+            font-size: 13px;
+            opacity: .88;
+            line-height: 1.5;
+        }
+
+        /* CONTEÚDO */
+
+        .conteudo {
+            padding: 20px 17px;
+            flex: 1;
+        }
+
+        /* RESUMO */
+
+        .resumo {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: -42px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card-resumo {
+            background: white;
+            border: 1px solid var(--borda);
+            border-radius: 16px;
+            padding: 15px;
+            box-shadow: 0 4px 13px #00000009;
+            min-width: 0;
+        }
+
+        .resumo-imagem {
+            width: 48px;
+            height: 48px;
+            border-radius: 13px;
+            background: var(--verde-fundo);
+            border: 1px solid #b8d5ad;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            color: var(--verde-principal);
+        }
+
+        .resumo-imagem svg {
+            width: 23px;
+            height: 23px;
+        }
+
+        .numero {
+            color: var(--verde-escuro);
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .descricao-resumo {
+            color: var(--cinza);
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        /* TÍTULO DA LISTA */
+
+        .titulo-lista {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin: 25px 0 12px;
+        }
+
+        .titulo-lista h2 {
+            font-size: 19px;
+            color: var(--verde-escuro);
+        }
+
+        .botao-adicionar {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            background: var(--verde-principal);
+            color: white;
+            padding: 11px 13px;
+            border-radius: 11px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+            box-shadow: 0 3px 8px #398b2d30;
+        }
+
+        .botao-adicionar:hover {
+            background: var(--verde-escuro);
+        }
+
+        .botao-adicionar svg {
+            width: 17px;
+            height: 17px;
+        }
+
+        .quantidade {
+            font-size: 12px;
+            color: var(--cinza);
+            margin-bottom: 13px;
+        }
+
+        /* PESQUISA */
+
+        .busca {
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        .busca svg {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            color: #829080;
+        }
+
+        .busca input {
+            width: 100%;
+            border: 1px solid var(--borda);
+            border-radius: 11px;
+            padding: 13px 12px 13px 40px;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .busca input:focus {
+            border-color: var(--verde-principal);
+        }
+
+        /* FILTRO */
+
+        .filtro {
+            width: 100%;
+            margin-bottom: 16px;
+            padding: 11px 12px;
+            border: 1px solid var(--borda);
+            border-radius: 10px;
+            background: white;
+            color: var(--texto);
+            font-size: 13px;
+            outline: none;
+        }
+
+        /* CARTÃO DO ANIMAL */
+
+        .animal-card {
+            border: 1px solid var(--borda);
+            border-radius: 17px;
+            padding: 15px;
+            margin-bottom: 14px;
+            background: white;
+            box-shadow: 0 3px 12px #00000008;
+        }
+
+        .animal-cabecalho {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .animal-foto {
+            width: 68px;
+            height: 68px;
+            border-radius: 14px;
+            background: #f4f8f1;
+            border: 1px solid #bdd4b5;
+            overflow: hidden;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .animal-foto img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .animal-foto-vazia {
+            text-align: center;
+            color: #82947c;
+            font-size: 10px;
+            padding: 5px;
+        }
+
+        .animal-identificacao {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .animal-identificacao h3 {
+            font-size: 15px;
+            color: var(--verde-escuro);
+            overflow-wrap: anywhere;
+        }
+
+        .animal-identificacao p {
+            font-size: 12px;
+            color: var(--cinza);
+            margin-top: 5px;
+        }
+
+        .etiqueta {
+            background: var(--verde-fundo);
+            color: var(--verde-escuro);
+            font-size: 10px;
+            font-weight: bold;
+            padding: 6px 8px;
+            border-radius: 20px;
+            max-width: 75px;
+            text-align: center;
+            overflow-wrap: anywhere;
+        }
+
+        .animal-detalhes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            border-top: 1px solid #edf1eb;
+            margin-top: 14px;
+            padding-top: 13px;
+        }
+
+        .detalhe {
+            font-size: 11px;
+            color: var(--cinza);
+        }
+
+        .detalhe strong {
+            display: block;
+            font-size: 13px;
+            color: var(--texto);
+            margin-top: 4px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .observacao {
+            border-top: 1px solid #edf1eb;
+            padding-top: 11px;
+            margin-top: 12px;
+            font-size: 12px;
+            color: var(--cinza);
+            line-height: 1.5;
+        }
+
+        .acoes-animal {
+            display: flex;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .botao-acao {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            border: 0;
+            border-radius: 9px;
+            padding: 9px 11px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .botao-editar {
+            background: #edf3ff;
+            color: #315eaa;
+        }
+
+        .botao-excluir {
+            background: #fff0ef;
+            color: var(--vermelho);
+        }
+
+        .botao-acao:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        /* ESTADO VAZIO */
+
+        .vazio {
+            background: #f8fbf6;
+            border: 1px dashed #c9dec2;
+            border-radius: 16px;
+            text-align: center;
+            padding: 28px 20px;
+        }
+
+        .vazio-icone {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 13px;
+            border-radius: 20px;
+            background: var(--verde-fundo);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--verde-principal);
+        }
+
+        .vazio-icone svg {
+            width: 34px;
+            height: 34px;
+        }
+
+        .vazio h3 {
+            color: var(--verde-escuro);
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .vazio p {
+            font-size: 12px;
+            color: var(--cinza);
+            line-height: 1.6;
+        }
+
+        /* MODAL */
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #00000080;
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .modal.aberto {
+            display: flex;
+        }
+
+        .modal-conteudo {
+            background: white;
+            width: 100%;
+            max-width: 420px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 19px;
+            padding: 20px;
+            box-shadow: 0 8px 30px #00000030;
+        }
+
+        .modal-topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .modal-topo h2 {
+            color: var(--verde-escuro);
+            font-size: 19px;
+        }
+
+        .fechar-modal {
+            border: 0;
+            background: #f1f4ef;
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            font-size: 20px;
+            cursor: pointer;
+            color: var(--texto);
+        }
+
+        .campo {
+            margin-bottom: 13px;
+        }
+
+        .campo label {
+            display: block;
+            font-size: 12px;
+            font-weight: bold;
+            color: var(--texto);
+            margin-bottom: 6px;
+        }
+
+        .campo input,
+        .campo select,
+        .campo textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--borda);
+            border-radius: 10px;
+            outline: none;
+            font-size: 13px;
+            background: white;
+            color: var(--texto);
+        }
+
+        .campo input:focus,
+        .campo select:focus,
+        .campo textarea:focus {
+            border-color: var(--verde-principal);
+        }
+
+        .campo textarea {
+            min-height: 75px;
+            resize: vertical;
+        }
+
+        .linha-campos {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .preview-foto {
+            width: 100px;
+            height: 100px;
+            border-radius: 13px;
+            border: 1px dashed #bdd4b5;
+            background: #f4f8f1;
+            overflow: hidden;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--cinza);
+            font-size: 11px;
+            text-align: center;
+        }
+
+        .preview-foto img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .botao-salvar {
+            width: 100%;
+            border: 0;
+            background: var(--verde-principal);
+            color: white;
+            border-radius: 11px;
+            padding: 14px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .botao-salvar:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        /* NAVEGAÇÃO */
+
+        .navegacao {
+            width: 100%;
+            background: white;
+            border-top: 1px solid var(--borda);
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 5px 14px;
+            margin-top: auto;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            color: #849083;
+            text-decoration: none;
+            font-size: 10px;
+        }
+
+        .nav-item svg {
+            width: 21px;
+            height: 21px;
+        }
+
+        .nav-item.ativo {
+            color: var(--verde-principal);
+            font-weight: bold;
+        }
+
+        @media (max-width: 360px) {
+            body {
+                padding: 0;
+            }
+
+            .pagina {
+                border-radius: 0;
+                min-height: 100vh;
+            }
+
+            .animal-foto {
+                width: 58px;
+                height: 58px;
+            }
+
+            .etiqueta {
+                font-size: 9px;
+            }
+
+            .linha-campos {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -629,12 +644,7 @@ body {
             <div class="marca">
 
                 <div class="logo-icone">
-
-                    <img
-                        src="./AgroGestor2.png"
-                        alt="Logo AgroGestor+"
-                    >
-
+                    <img src="./AgroGestor.png" alt="Logo AgroGestor+">
                 </div>
 
                 AgroGestor+
@@ -664,38 +674,20 @@ body {
 
             <div class="card-resumo">
 
-                <label class="resumo-imagem" for="imagemTotalInput">
+                <div class="resumo-imagem">
 
-                    <img
-                        id="imagemTotalPreview"
-                        alt="Imagem de animais"
-                        style="display:none;"
-                    >
-
-                    <svg
-                        id="iconeTotal"
-                        viewBox="0 0 24 24"
+                    <svg viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
-                        stroke-width="1.8"
-                    >
+                        stroke-width="1.8">
 
                         <path d="M7 10V7a2 2 0 0 1 4 0v3M13 10V7a2 2 0 0 1 4 0v3"/>
-
                         <path d="M5 10h14l1 8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2l1-8Z"/>
-
                         <path d="M9 14v2m6-2v2"/>
 
                     </svg>
 
-                </label>
-
-                <input
-                    type="file"
-                    id="imagemTotalInput"
-                    class="imagem-input"
-                    accept="image/*"
-                >
+                </div>
 
                 <div class="numero" id="totalAnimais">0</div>
 
@@ -707,36 +699,19 @@ body {
 
             <div class="card-resumo">
 
-                <label class="resumo-imagem" for="imagemEspeciesInput">
+                <div class="resumo-imagem">
 
-                    <img
-                        id="imagemEspeciesPreview"
-                        alt="Imagem de espécies"
-                        style="display:none;"
-                    >
-
-                    <svg
-                        id="iconeEspecies"
-                        viewBox="0 0 24 24"
+                    <svg viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"
-                        stroke-width="1.8"
-                    >
+                        stroke-width="1.8">
 
                         <path d="M12 3 3 8l9 5 9-5-9-5Z"/>
-
                         <path d="m3 12 9 5 9-5M3 16l9 5 9-5"/>
 
                     </svg>
 
-                </label>
-
-                <input
-                    type="file"
-                    id="imagemEspeciesInput"
-                    class="imagem-input"
-                    accept="image/*"
-                >
+                </div>
 
                 <div class="numero" id="totalEspecies">0</div>
 
@@ -756,8 +731,10 @@ body {
 
             <a href="adicionaranimal.html" class="botao-adicionar">
 
-                <svg viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2">
+                <svg viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2">
 
                     <path d="M12 5v14M5 12h14"/>
 
@@ -775,8 +752,10 @@ body {
 
         <div class="busca">
 
-            <svg viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2">
+            <svg viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2">
 
                 <circle cx="11" cy="11" r="7"/>
                 <path d="m16 16 4 4"/>
@@ -786,22 +765,26 @@ body {
             <input
                 type="search"
                 id="pesquisa"
-                placeholder="Buscar animal por identificação..."
+                placeholder="Buscar por identificação, espécie ou raça..."
             >
 
         </div>
+
+        <select id="filtroEspecie" class="filtro">
+            <option value="">Todas as espécies</option>
+        </select>
 
         <section id="estadoVazio" class="vazio">
 
             <div class="vazio-icone">
 
-                <svg viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="1.7">
+                <svg viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7">
 
                     <path d="M7 10V7a2 2 0 0 1 4 0v3M13 10V7a2 2 0 0 1 4 0v3"/>
-
                     <path d="M5 10h14l1 8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2l1-8Z"/>
-
                     <path d="M9 14v2m6-2v2"/>
 
                 </svg>
@@ -828,7 +811,7 @@ body {
         <a href="principal.html" class="nav-item">
 
             <svg viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="1.8">
+                stroke="currentColor" stroke-width="1.8">
 
                 <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1V10Z"/>
 
@@ -841,10 +824,9 @@ body {
         <a href="rebanho.html" class="nav-item ativo">
 
             <svg viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="1.8">
+                stroke="currentColor" stroke-width="1.8">
 
                 <path d="M7 10V7a2 2 0 0 1 4 0v3M13 10V7a2 2 0 0 1 4 0v3"/>
-
                 <path d="M5 10h14l1 8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2l1-8Z"/>
 
             </svg>
@@ -856,7 +838,7 @@ body {
         <a href="fazenda.html" class="nav-item">
 
             <svg viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="1.8">
+                stroke="currentColor" stroke-width="1.8">
 
                 <path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/>
 
@@ -869,10 +851,9 @@ body {
         <a href="ajustes.html" class="nav-item">
 
             <svg viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="1.8">
+                stroke="currentColor" stroke-width="1.8">
 
                 <circle cx="12" cy="12" r="3"/>
-
                 <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 1.7-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.2h-2.4v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1L8 17l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H6.7v-2.4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9L8 8.6l1.7-1.7.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5v-.2h2.4v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.7 1.7-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.2V14h-.2a1.7 1.7 0 0 0-1.5 1Z"/>
 
             </svg>
@@ -899,6 +880,7 @@ body {
                 type="button"
                 class="fechar-modal"
                 id="fecharModal"
+                aria-label="Fechar"
             >
                 ×
             </button>
@@ -918,22 +900,16 @@ body {
                 <input
                     type="file"
                     id="fotoAnimalInput"
-                    accept="image/*"
+                    accept="image/jpeg,image/png,image/webp"
                 >
 
             </div>
 
             <div class="campo">
 
-                <label for="editIdentificacao">
-                    Identificação
-                </label>
+                <label for="editIdentificacao">Identificação</label>
 
-                <input
-                    type="text"
-                    id="editIdentificacao"
-                    required
-                >
+                <input type="text" id="editIdentificacao" required>
 
             </div>
 
@@ -943,15 +919,15 @@ body {
 
                     <label for="editEspecie">Espécie</label>
 
-                    <input type="text" id="editEspecie">
+                    <input type="text" id="editEspecie" required>
 
                 </div>
 
                 <div class="campo">
 
-                    <label for="editRaca">Raça</label>
+                    <label for="editCategoria">Categoria</label>
 
-                    <input type="text" id="editRaca">
+                    <input type="text" id="editCategoria">
 
                 </div>
 
@@ -961,9 +937,17 @@ body {
 
                 <div class="campo">
 
+                    <label for="editRaca">Raça</label>
+
+                    <input type="text" id="editRaca">
+
+                </div>
+
+                <div class="campo">
+
                     <label for="editSexo">Sexo</label>
 
-                    <select id="editSexo">
+                    <select id="editSexo" required>
 
                         <option value="">Selecione</option>
                         <option value="Macho">Macho</option>
@@ -973,11 +957,28 @@ body {
 
                 </div>
 
+            </div>
+
+            <div class="linha-campos">
+
                 <div class="campo">
 
-                    <label for="editIdade">Idade</label>
+                    <label for="editIdade">Idade (anos)</label>
 
-                    <input type="text" id="editIdade">
+                    <input
+                        type="number"
+                        id="editIdade"
+                        min="0"
+                        step="1"
+                    >
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="editDataNascimento">Nascimento</label>
+
+                    <input type="date" id="editDataNascimento">
 
                 </div>
 
@@ -993,16 +994,14 @@ body {
                         type="number"
                         id="editPeso"
                         min="0"
-                        step="0.1"
+                        step="0.01"
                     >
 
                 </div>
 
                 <div class="campo">
 
-                    <label for="editData">
-                        Data do cadastro
-                    </label>
+                    <label for="editData">Data do cadastro</label>
 
                     <input type="date" id="editData">
 
@@ -1012,9 +1011,7 @@ body {
 
             <div class="campo">
 
-                <label for="editObservacoes">
-                    Observações
-                </label>
+                <label for="editObservacoes">Observações</label>
 
                 <textarea id="editObservacoes"></textarea>
 
@@ -1030,14 +1027,17 @@ body {
 
 </div>
 
-<!-- SUPABASE -->
+<!-- SUPABASE: CARREGAR APENAS UMA VEZ -->
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./supabase.js"></script>
 
 <script>
-
 "use strict";
+
+// ============================================
+// CONFIGURAÇÕES
+// ============================================
 
 const db = window.agroSupabase;
 const BUCKET_FOTOS = "animais";
@@ -1051,66 +1051,159 @@ const el = id => document.getElementById(id);
 
 const listaAnimais = el("listaAnimais");
 const pesquisa = el("pesquisa");
+const filtroEspecie = el("filtroEspecie");
 const formEdicao = el("formEdicao");
 const fotoAnimalInput = el("fotoAnimalInput");
 
-/* PROTEGER TEXTOS EXIBIDOS */
+// ============================================
+// PROTEÇÃO DE TEXTOS
+// ============================================
 
 function escaparHTML(valor) {
 
     return String(valor ?? "").replace(/[&<>"']/g, c => ({
-
         "&": "&amp;",
         "<": "&lt;",
         ">": "&gt;",
         '"': "&quot;",
         "'": "&#039;"
-
     }[c]));
 
 }
 
-/* DATA ATUAL */
+// ============================================
+// DATA ATUAL
+// ============================================
 
 function dataAtual() {
 
     const d = new Date();
 
-    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+    return [
+        d.getFullYear(),
+        String(d.getMonth() + 1).padStart(2, "0"),
+        String(d.getDate()).padStart(2, "0")
+    ].join("-");
 
 }
 
-/* AUTENTICAÇÃO */
+// ============================================
+// CALCULAR IDADE PELA DATA DE NASCIMENTO
+// ============================================
+
+function calcularIdade(data) {
+
+    if (!data) return null;
+
+    const nascimento = new Date(data + "T00:00:00");
+
+    if (Number.isNaN(nascimento.getTime())) return null;
+
+    const hoje = new Date();
+
+    let anos = hoje.getFullYear() - nascimento.getFullYear();
+
+    const aniversarioAindaNaoChegou =
+        hoje.getMonth() < nascimento.getMonth() ||
+        (
+            hoje.getMonth() === nascimento.getMonth() &&
+            hoje.getDate() < nascimento.getDate()
+        );
+
+    if (aniversarioAindaNaoChegou) {
+        anos--;
+    }
+
+    if (anos < 0) return null;
+
+    if (anos > 0) {
+        return anos + (anos === 1 ? " ano" : " anos");
+    }
+
+    let meses =
+        (hoje.getFullYear() - nascimento.getFullYear()) * 12 +
+        hoje.getMonth() - nascimento.getMonth();
+
+    if (hoje.getDate() < nascimento.getDate()) {
+        meses--;
+    }
+
+    if (meses <= 0) {
+        return "Menos de 1 mês";
+    }
+
+    return meses + (meses === 1 ? " mês" : " meses");
+}
+
+// ============================================
+// MOSTRAR IDADE
+// ============================================
+
+function mostrarIdade(animal) {
+
+    if (animal.data_nascimento) {
+
+        return calcularIdade(animal.data_nascimento) || "Não informada";
+
+    }
+
+    if (animal.idade !== null && animal.idade !== undefined && animal.idade !== "") {
+
+        return animal.idade + (Number(animal.idade) === 1 ? " ano" : " anos");
+
+    }
+
+    return "Não informada";
+
+}
+
+// ============================================
+// AUTENTICAÇÃO
+// ============================================
 
 async function verificarUsuario() {
 
     if (!db) {
 
         alert(
-            "Supabase não foi inicializado. Confira supabase.js e a biblioteca."
+            "Supabase não foi inicializado. Confira o arquivo supabase.js."
         );
 
         return false;
 
     }
 
-    const { data, error } = await db.auth.getUser();
+    try {
 
-    if (error || !data.user) {
+        const { data, error } = await db.auth.getUser();
 
-        window.location.href = "login.html";
+        if (error || !data.user) {
+
+            window.location.href = "login.html";
+
+            return false;
+
+        }
+
+        usuarioAtual = data.user;
+
+        return true;
+
+    } catch (erro) {
+
+        console.error("Erro na autenticação:", erro);
+
+        alert("Não foi possível verificar sua sessão.");
 
         return false;
 
     }
 
-    usuarioAtual = data.user;
-
-    return true;
-
 }
 
-/* CARREGAR ANIMAIS */
+// ============================================
+// CARREGAR ANIMAIS
+// ============================================
 
 async function carregarAnimais() {
 
@@ -1124,7 +1217,7 @@ async function carregarAnimais() {
 
     if (error) {
 
-        console.error(error);
+        console.error("Erro ao carregar animais:", error);
 
         alert(
             "Não foi possível carregar os animais: " + error.message
@@ -1134,37 +1227,19 @@ async function carregarAnimais() {
 
     }
 
-    animais = (data || []).map(a => ({
-
-        id: a.id,
-
-        identificacao: a.identificacao || "",
-
-        especie: a.especie || "",
-
-        raca: a.raca || "",
-
-        sexo: a.sexo || "",
-
-        idade: a.idade || "",
-
-        peso: a.peso ?? "",
-
-        dataCadastro: a.data_cadastro || "",
-
-        observacoes: a.observacoes || "",
-
-        foto: a.foto_url || ""
-
-    }));
+    animais = data || [];
 
     atualizarResumo();
+
+    atualizarFiltroEspecies();
 
     renderizarAnimais();
 
 }
 
-/* ATUALIZAR INDICADORES */
+// ============================================
+// ATUALIZAR RESUMO
+// ============================================
 
 function atualizarResumo() {
 
@@ -1173,7 +1248,7 @@ function atualizarResumo() {
     const especies = new Set(
 
         animais
-            .map(a => a.especie.trim().toLocaleLowerCase("pt-BR"))
+            .map(a => (a.especie || "").trim().toLocaleLowerCase("pt-BR"))
             .filter(Boolean)
 
     );
@@ -1187,26 +1262,79 @@ function atualizarResumo() {
 
 }
 
-/* EXIBIR ANIMAIS */
+// ============================================
+// FILTRO DE ESPÉCIES
+// ============================================
+
+function atualizarFiltroEspecies() {
+
+    const valorAtual = filtroEspecie.value;
+
+    const especies = [...new Set(
+
+        animais
+            .map(a => a.especie)
+            .filter(Boolean)
+
+    )].sort((a, b) => a.localeCompare(b, "pt-BR"));
+
+    filtroEspecie.innerHTML =
+        '<option value="">Todas as espécies</option>';
+
+    especies.forEach(nome => {
+
+        const option = document.createElement("option");
+
+        option.value = nome;
+        option.textContent = nome;
+
+        filtroEspecie.appendChild(option);
+
+    });
+
+    if (especies.includes(valorAtual)) {
+        filtroEspecie.value = valorAtual;
+    }
+
+}
+
+// ============================================
+// RENDERIZAR ANIMAIS
+// ============================================
 
 function renderizarAnimais() {
 
-    const termo = (pesquisa?.value || "")
+    const termo = pesquisa.value
         .trim()
         .toLocaleLowerCase("pt-BR");
 
-    const filtrados = animais.filter(a => [
+    const especieSelecionada = filtroEspecie.value;
 
-        a.identificacao,
-        a.especie,
-        a.raca,
-        a.sexo
+    const filtrados = animais.filter(a => {
 
-    ].some(v =>
+        const correspondeBusca = [
 
-        String(v).toLocaleLowerCase("pt-BR").includes(termo)
+            a.identificacao,
+            a.especie,
+            a.raca,
+            a.sexo,
+            a.categoria
 
-    ));
+        ].some(valor =>
+
+            String(valor || "")
+                .toLocaleLowerCase("pt-BR")
+                .includes(termo)
+
+        );
+
+        const correspondeEspecie =
+            !especieSelecionada ||
+            a.especie === especieSelecionada;
+
+        return correspondeBusca && correspondeEspecie;
+
+    });
 
     listaAnimais.innerHTML = "";
 
@@ -1223,7 +1351,7 @@ function renderizarAnimais() {
                 <h3>Nenhum resultado encontrado</h3>
 
                 <p>
-                    Tente outra identificação, espécie ou raça.
+                    Tente outra identificação, espécie, categoria ou raça.
                 </p>
 
             </div>
@@ -1239,12 +1367,24 @@ function renderizarAnimais() {
 
         card.className = "animal-card";
 
-        const foto = a.foto
+        const foto = a.foto_url
 
-            ? `<img src="${escaparHTML(a.foto)}"
-                alt="Foto de ${escaparHTML(a.identificacao)}">`
+            ? `
+                <img
+                    src="${escaparHTML(a.foto_url)}"
+                    alt="Foto do animal ${escaparHTML(a.identificacao)}"
+                    loading="lazy"
+                    onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=&quot;animal-foto-vazia&quot;>Sem foto</div>';"
+                >
+            `
 
-            : `<div class="animal-foto-vazia">🐄<br>Sem foto</div>`;
+            : `
+                <div class="animal-foto-vazia">
+                    🐄<br>Sem foto
+                </div>
+            `;
+
+        const idadeTexto = mostrarIdade(a);
 
         card.innerHTML = `
 
@@ -1276,16 +1416,23 @@ function renderizarAnimais() {
             <div class="animal-detalhes">
 
                 <div class="detalhe">
+                    Categoria
+                    <strong>
+                        ${escaparHTML(a.categoria || "Não informada")}
+                    </strong>
+                </div>
+
+                <div class="detalhe">
                     Idade
                     <strong>
-                        ${escaparHTML(a.idade || "Não informada")}
+                        ${escaparHTML(idadeTexto)}
                     </strong>
                 </div>
 
                 <div class="detalhe">
                     Peso
                     <strong>
-                        ${a.peso !== "" && a.peso !== null
+                        ${a.peso !== null && a.peso !== undefined && a.peso !== ""
                             ? escaparHTML(a.peso) + " kg"
                             : "Não informado"}
                     </strong>
@@ -1294,24 +1441,20 @@ function renderizarAnimais() {
                 <div class="detalhe">
                     Cadastro
                     <strong>
-                        ${escaparHTML(a.dataCadastro || "Não informado")}
-                    </strong>
-                </div>
-
-                <div class="detalhe">
-                    Raça
-                    <strong>
-                        ${escaparHTML(a.raca || "Não informada")}
+                        ${escaparHTML(a.data_cadastro || "Não informado")}
                     </strong>
                 </div>
 
             </div>
 
             ${a.observacoes
-                ? `<div class="observacao">
-                    ${escaparHTML(a.observacoes)}
-                   </div>`
-                : ""}
+                ? `
+                    <div class="observacao">
+                        ${escaparHTML(a.observacoes)}
+                    </div>
+                `
+                : ""
+            }
 
             <div class="acoes-animal">
 
@@ -1341,7 +1484,9 @@ function renderizarAnimais() {
 
 }
 
-/* CLIQUES NOS BOTÕES */
+// ============================================
+// CLIQUES NOS BOTÕES
+// ============================================
 
 listaAnimais.addEventListener("click", e => {
 
@@ -1363,7 +1508,9 @@ listaAnimais.addEventListener("click", e => {
 
 });
 
-/* ABRIR EDIÇÃO */
+// ============================================
+// ABRIR EDIÇÃO
+// ============================================
 
 function abrirEdicao(id) {
 
@@ -1377,25 +1524,30 @@ function abrirEdicao(id) {
 
     fotoAnimalInput.value = "";
 
-    el("editIdentificacao").value = a.identificacao;
+    el("editIdentificacao").value = a.identificacao || "";
 
-    el("editEspecie").value = a.especie;
+    el("editEspecie").value = a.especie || "";
 
-    el("editRaca").value = a.raca;
+    el("editCategoria").value = a.categoria || "";
 
-    el("editSexo").value = a.sexo;
+    el("editRaca").value = a.raca || "";
 
-    el("editIdade").value = a.idade;
+    el("editSexo").value = a.sexo || "";
 
-    el("editPeso").value = a.peso;
+    el("editIdade").value =
+        a.data_nascimento ? "" : (a.idade ?? "");
 
-    el("editData").value = a.dataCadastro || "";
+    el("editDataNascimento").value = a.data_nascimento || "";
 
-    el("editObservacoes").value = a.observacoes;
+    el("editPeso").value = a.peso ?? "";
 
-    el("previewFoto").innerHTML = a.foto
+    el("editData").value = a.data_cadastro || "";
 
-        ? `<img src="${escaparHTML(a.foto)}" alt="Foto atual">`
+    el("editObservacoes").value = a.observacoes || "";
+
+    el("previewFoto").innerHTML = a.foto_url
+
+        ? `<img src="${escaparHTML(a.foto_url)}" alt="Foto atual">`
 
         : "Nenhuma foto";
 
@@ -1403,7 +1555,9 @@ function abrirEdicao(id) {
 
 }
 
-/* FECHAR EDIÇÃO */
+// ============================================
+// FECHAR EDIÇÃO
+// ============================================
 
 function fecharEdicao() {
 
@@ -1420,35 +1574,82 @@ el("fecharModal").addEventListener("click", fecharEdicao);
 el("modalEdicao").addEventListener("click", e => {
 
     if (e.target === el("modalEdicao")) {
-
         fecharEdicao();
-
     }
 
 });
 
-/* SELECIONAR NOVA FOTO */
+// ============================================
+// IDADE E NASCIMENTO NA EDIÇÃO
+// ============================================
+
+el("editIdade").addEventListener("input", () => {
+
+    if (el("editIdade").value !== "") {
+        el("editDataNascimento").value = "";
+    }
+
+});
+
+el("editDataNascimento").addEventListener("change", () => {
+
+    if (el("editDataNascimento").value !== "") {
+        el("editIdade").value = "";
+    }
+
+});
+
+// ============================================
+// SELECIONAR NOVA FOTO
+// ============================================
 
 fotoAnimalInput.addEventListener("change", () => {
 
     fotoSelecionada = fotoAnimalInput.files[0] || null;
 
-    if (fotoSelecionada) {
+    if (!fotoSelecionada) return;
 
-        el("previewFoto").innerHTML = `
+    const tiposPermitidos = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+    ];
 
-            <img
-                src="${URL.createObjectURL(fotoSelecionada)}"
-                alt="Nova foto"
-            >
+    if (!tiposPermitidos.includes(fotoSelecionada.type)) {
 
-        `;
+        alert("Selecione uma imagem JPG, PNG ou WEBP.");
+
+        fotoAnimalInput.value = "";
+
+        fotoSelecionada = null;
+
+        return;
 
     }
 
+    if (fotoSelecionada.size > 5 * 1024 * 1024) {
+
+        alert("A imagem deve ter no máximo 5 MB.");
+
+        fotoAnimalInput.value = "";
+
+        fotoSelecionada = null;
+
+        return;
+
+    }
+
+    const url = URL.createObjectURL(fotoSelecionada);
+
+    el("previewFoto").innerHTML = `
+        <img src="${url}" alt="Nova foto">
+    `;
+
 });
 
-/* REDIMENSIONAR IMAGEM */
+// ============================================
+// REDIMENSIONAR IMAGEM
+// ============================================
 
 function redimensionarImagem(arquivo) {
 
@@ -1489,7 +1690,9 @@ function redimensionarImagem(arquivo) {
 
                 canvas.height = Math.round(img.height * fator);
 
-                canvas.getContext("2d").drawImage(
+                const contexto = canvas.getContext("2d");
+
+                contexto.drawImage(
                     img,
                     0,
                     0,
@@ -1519,14 +1722,20 @@ function redimensionarImagem(arquivo) {
 
 }
 
-/* ENVIAR FOTO */
+// ============================================
+// ENVIAR FOTO PARA O STORAGE
+// ============================================
 
 async function enviarFoto(arquivo) {
 
     const blob = await redimensionarImagem(arquivo);
 
+    const identificador = crypto.randomUUID
+        ? crypto.randomUUID()
+        : Date.now() + "-" + Math.random().toString(36).slice(2);
+
     const caminho =
-        `${usuarioAtual.id}/${crypto.randomUUID()}.jpg`;
+        `${usuarioAtual.id}/${identificador}.jpg`;
 
     const { error } = await db.storage
         .from(BUCKET_FOTOS)
@@ -1544,7 +1753,9 @@ async function enviarFoto(arquivo) {
 
 }
 
-/* SALVAR EDIÇÃO */
+// ============================================
+// SALVAR EDIÇÃO
+// ============================================
 
 formEdicao.addEventListener("submit", async e => {
 
@@ -1567,9 +1778,7 @@ formEdicao.addEventListener("submit", async e => {
         );
 
         if (!atual) {
-
             throw new Error("Animal não encontrado.");
-
         }
 
         const pesoTexto = el("editPeso").value.trim();
@@ -1579,17 +1788,29 @@ formEdicao.addEventListener("submit", async e => {
             : Number(pesoTexto);
 
         if (peso !== null && (!Number.isFinite(peso) || peso < 0)) {
-
             throw new Error("Informe um peso válido.");
+        }
+
+        const nascimento = el("editDataNascimento").value || null;
+
+        let idadeValor = el("editIdade").value.trim();
+
+        if (nascimento) {
+
+            const data = new Date(nascimento + "T00:00:00");
+
+            if (Number.isNaN(data.getTime()) || data > new Date()) {
+                throw new Error("Informe uma data de nascimento válida.");
+            }
+
+            idadeValor = null;
 
         }
 
-        let fotoUrl = atual.foto;
+        let fotoUrl = atual.foto_url || null;
 
         if (fotoSelecionada) {
-
             fotoUrl = await enviarFoto(fotoSelecionada);
-
         }
 
         const dados = {
@@ -1600,6 +1821,9 @@ formEdicao.addEventListener("submit", async e => {
             especie:
                 el("editEspecie").value.trim(),
 
+            categoria:
+                el("editCategoria").value.trim() || null,
+
             raca:
                 el("editRaca").value.trim() || null,
 
@@ -1607,7 +1831,12 @@ formEdicao.addEventListener("submit", async e => {
                 el("editSexo").value,
 
             idade:
-                el("editIdade").value.trim() || null,
+                idadeValor === "" || idadeValor === null
+                    ? null
+                    : Number(idadeValor),
+
+            data_nascimento:
+                nascimento,
 
             peso: peso,
 
@@ -1621,11 +1850,24 @@ formEdicao.addEventListener("submit", async e => {
 
         };
 
-        if (!dados.identificacao || !dados.especie || !dados.sexo) {
+        if (
+            !dados.identificacao ||
+            !dados.especie ||
+            !dados.sexo
+        ) {
 
             throw new Error(
                 "Preencha identificação, espécie e sexo."
             );
+
+        }
+
+        if (
+            dados.idade !== null &&
+            (!Number.isInteger(dados.idade) || dados.idade < 0)
+        ) {
+
+            throw new Error("Informe uma idade válida em anos.");
 
         }
 
@@ -1645,7 +1887,7 @@ formEdicao.addEventListener("submit", async e => {
 
     } catch (err) {
 
-        console.error(err);
+        console.error("Erro ao atualizar animal:", err);
 
         alert(
             "Não foi possível atualizar: " + err.message
@@ -1661,14 +1903,16 @@ formEdicao.addEventListener("submit", async e => {
 
 });
 
-/* EXCLUIR ANIMAL */
+// ============================================
+// EXCLUIR ANIMAL
+// ============================================
 
 async function excluirAnimal(id) {
 
     if (!usuarioAtual) return;
 
     const confirmar = confirm(
-        "Tem certeza de que deseja excluir este animal?"
+        "Tem certeza de que deseja excluir este animal? Essa ação não poderá ser desfeita."
     );
 
     if (!confirmar) return;
@@ -1681,7 +1925,7 @@ async function excluirAnimal(id) {
 
     if (error) {
 
-        console.error(error);
+        console.error("Erro ao excluir:", error);
 
         alert(
             "Não foi possível excluir: " + error.message
@@ -1693,13 +1937,21 @@ async function excluirAnimal(id) {
 
     await carregarAnimais();
 
+    alert("Animal excluído com sucesso!");
+
 }
 
-/* PESQUISA */
+// ============================================
+// PESQUISA E FILTRO
+// ============================================
 
 pesquisa.addEventListener("input", renderizarAnimais);
 
-/* INICIALIZAÇÃO */
+filtroEspecie.addEventListener("change", renderizarAnimais);
+
+// ============================================
+// INICIALIZAÇÃO
+// ============================================
 
 async function iniciarRebanho() {
 
