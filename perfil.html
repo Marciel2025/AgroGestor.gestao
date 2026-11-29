@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Meu Perfil - AgroGestor+</title>
+
+    <!-- Biblioteca Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Conexão do projeto com Supabase -->
+    <script src="./supabase.js"></script>
+
+    <style>
+        :root {
+            --verde-principal: #07852f;
+            --verde-escuro: #056522;
+            --verde-claro: #62ad3d;
+            --verde-fundo: #edf6e9;
+            --cinza: #777;
+            --fundo: #f5f7f4;
+            --branco: #ffffff;
+            --borda: #e4e9e2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: var(--fundo);
+            color: #333;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        /* CABEÇALHO */
+
+        .cabecalho {
+            width: 100%;
+            min-height: 75px;
+            background: var(--branco);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 6%;
+            border-bottom: 1px solid var(--borda);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .logo-topo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-topo img {
+            width: 175px;
+            max-height: 55px;
+            object-fit: contain;
+        }
+
+        .botao-voltar {
+            text-decoration: none;
+            color: var(--verde-escuro);
+            font-weight: bold;
+            font-size: 14px;
+            padding: 10px 18px;
+            border: 1px solid var(--verde-principal);
+            border-radius: 9px;
+            transition: 0.2s;
+        }
+
+        .botao-voltar:hover {
+            background: var(--verde-principal);
+            color: white;
+        }
+
+        /* CONTEÚDO */
+
+        .container {
+            width: 100%;
+            max-width: 1050px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .titulo-pagina {
+            margin-bottom: 25px;
+        }
+
+        .titulo-pagina h1 {
+            color: var(--verde-escuro);
+            font-size: 29px;
+            margin-bottom: 8px;
+        }
+
+        .titulo-pagina p {
+            color: var(--cinza);
+            font-size: 14px;
+        }
+
+        /* CARTÕES */
+
+        .cartao {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 22px;
+            border: 1px solid var(--borda);
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .titulo-secao {
+            color: var(--verde-escuro);
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* PERFIL */
+
+        .perfil-superior {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            margin-bottom: 25px;
+        }
+
+        .foto-perfil {
+            width: 95px;
+            height: 95px;
+            border-radius: 50%;
+            background: var(--verde-fundo);
+            border: 3px solid #d8ebd0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--verde-principal);
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .dados-resumo h2 {
+            font-size: 22px;
+            color: var(--verde-escuro);
+            margin-bottom: 7px;
+        }
+
+        .dados-resumo p {
+            color: var(--cinza);
+            font-size: 14px;
+        }
+
+        /* INFORMAÇÕES */
+
+        .grade-informacoes {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .campo label {
+            font-size: 13px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .campo input {
+            width: 100%;
+            height: 45px;
+            border: 1px solid var(--borda);
+            border-radius: 9px;
+            padding: 0 13px;
+            background: #fafafa;
+            outline: none;
+            color: #444;
+        }
+
+        .campo input:focus {
+            border-color: var(--verde-principal);
+            background: white;
+        }
+
+        .campo input:disabled {
+            color: #666;
+            cursor: not-allowed;
+        }
+
+        /* BOTÕES */
+
+        .acoes {
+            display: flex;
+            gap: 12px;
+            margin-top: 22px;
+            flex-wrap: wrap;
+        }
+
+        .botao {
+            border: none;
+            border-radius: 9px;
+            padding: 12px 22px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .botao-verde {
+            background: var(--verde-principal);
+            color: white;
+        }
+
+        .botao-verde:hover {
+            background: var(--verde-escuro);
+        }
+
+        .botao-cinza {
+            background: #eeeeee;
+            color: #555;
+        }
+
+        .botao-cinza:hover {
+            background: #dddddd;
+        }
+
+        .botao-sair {
+            background: #fff0f0;
+            color: #c62828;
+        }
+
+        .botao-sair:hover {
+            background: #ffe0e0;
+        }
+
+        /* PROPRIEDADE */
+
+        .propriedade-destaque {
+            display: flex;
+            align-items: center;
+            gap: 17px;
+            padding: 18px;
+            background: var(--verde-fundo);
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .icone-fazenda {
+            width: 55px;
+            height: 55px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--verde-principal);
+            font-size: 28px;
+        }
+
+        .propriedade-destaque h3 {
+            color: var(--verde-escuro);
+            margin-bottom: 5px;
+        }
+
+        .propriedade-destaque p {
+            font-size: 13px;
+            color: #667;
+        }
+
+        /* SOBRE */
+
+        .sobre-conteudo {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .marca-agrogestor {
+            width: 115px;
+            height: 115px;
+            background: #f7faf6;
+            border: 1px dashed #b8d4ae;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .marca-agrogestor img {
+            width: 90%;
+            height: 90%;
+            object-fit: contain;
+        }
+
+        .sobre-texto h3 {
+            color: var(--verde-escuro);
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .sobre-texto p {
+            color: var(--cinza);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .versao {
+            margin-top: 10px;
+            font-size: 12px !important;
+            color: var(--verde-principal) !important;
+            font-weight: bold;
+        }
+
+        /* CONTATOS */
+
+        .descricao-contato {
+            color: var(--cinza);
+            font-size: 14px;
+            margin-top: -10px;
+            margin-bottom: 22px;
+            line-height: 1.5;
+        }
+
+        .lista-contatos {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+        }
+
+        .item-contato {
+            min-height: 115px;
+            background: #fafcf9;
+            border: 1px solid var(--borda);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--verde-escuro);
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .item-contato:hover {
+            background: var(--verde-fundo);
+            border-color: var(--verde-claro);
+            transform: translateY(-3px);
+        }
+
+        .item-contato img {
+            width: 43px;
+            height: 43px;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* RODAPÉ */
+
+        .rodape {
+            text-align: center;
+            padding: 25px 15px;
+            color: #888;
+            font-size: 12px;
+        }
+
+        .rodape strong {
+            color: var(--verde-escuro);
+        }
+
+        /* MENSAGEM */
+
+        .mensagem {
+            padding: 12px 15px;
+            border-radius: 9px;
+            margin-bottom: 18px;
+            display: none;
+            font-size: 13px;
+        }
+
+        .mensagem.sucesso {
+            display: block;
+            color: #176321;
+            background: #e7f5e5;
+        }
+
+        .mensagem.erro {
+            display: block;
+            color: #a32323;
+            background: #ffeaea;
+        }
+
+        /* RESPONSIVIDADE */
+
+        @media (max-width: 700px) {
+
+            .cabecalho {
+                padding: 12px 18px;
+            }
+
+            .logo-topo img {
+                width: 135px;
+            }
+
+            .container {
+                margin: 25px auto;
+                padding: 0 14px;
+            }
+
+            .titulo-pagina h1 {
+                font-size: 25px;
+            }
+
+            .cartao {
+                padding: 19px;
+            }
+
+            .grade-informacoes {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .lista-contatos {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+            }
+
+            .item-contato {
+                min-height: 100px;
+            }
+
+            .item-contato img {
+                width: 38px;
+                height: 38px;
+            }
+
+            .sobre-conteudo {
+                align-items: flex-start;
+            }
+
+            .marca-agrogestor {
+                width: 90px;
+                height: 90px;
+            }
+
+            .sobre-texto h3 {
+                font-size: 19px;
+            }
+
+            .perfil-superior {
+                gap: 15px;
+            }
+
+            .foto-perfil {
+                width: 75px;
+                height: 75px;
+            }
+        }
+
+        @media (max-width: 380px) {
+
+            .lista-contatos {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .botao-voltar {
+                padding: 9px 12px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header class="cabecalho">
+
+        <div class="logo-topo">
+            <img src="AgroGestor.png" alt="AgroGestor+">
+        </div>
+
+        <a href="principal.html" class="botao-voltar">
+            ← Voltar
+        </a>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- TÍTULO -->
+
+        <div class="titulo-pagina">
+            <h1>Meu perfil</h1>
+            <p>Gerencie suas informações e conheça mais sobre o AgroGestor+.</p>
+        </div>
+
+
+        <div id="mensagem" class="mensagem"></div>
+
+
+        <!-- DADOS PESSOAIS -->
+
+        <section class="cartao">
+
+            <h2 class="titulo-secao">Informações pessoais</h2>
+
+            <div class="perfil-superior">
+
+                <div class="foto-perfil" id="inicialUsuario">
+                    A
+                </div>
+
+                <div class="dados-resumo">
+
+                    <h2 id="nomeResumo">Carregando...</h2>
+
+                    <p id="emailResumo">Carregando e-mail...</p>
+
+                </div>
+
+            </div>
+
+
+            <form id="formPerfil">
+
+                <div class="grade-informacoes">
+
+                    <div class="campo">
+
+                        <label for="nome">Nome completo</label>
+
+                        <input
+                            type="text"
+                            id="nome"
+                            placeholder="Seu nome"
+                            required
+                            disabled
+                        >
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label for="email">E-mail</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            disabled
+                        >
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label for="telefone">Telefone</label>
+
+                        <input
+                            type="tel"
+                            id="telefone"
+                            placeholder="Seu telefone"
+                            disabled
+                        >
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label for="cidade">Cidade</label>
+
+                        <input
+                            type="text"
+                            id="cidade"
+                            placeholder="Sua cidade"
+                            disabled
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="acoes">
+
+                    <button
+                        type="button"
+                        class="botao botao-verde"
+                        id="editarPerfil"
+                    >
+                        Editar informações
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="botao botao-verde"
+                        id="salvarPerfil"
+                        style="display:none;"
+                    >
+                        Salvar alterações
+                    </button>
+
+                    <button
+                        type="button"
+                        class="botao botao-cinza"
+                        id="cancelarEdicao"
+                        style="display:none;"
+                    >
+                        Cancelar
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+
+        <!-- PROPRIEDADE -->
+
+        <section class="cartao">
+
+            <h2 class="titulo-secao">Minha propriedade</h2>
+
+            <div class="propriedade-destaque">
+
+                <div class="icone-fazenda">
+                    🏡
+                </div>
+
+                <div>
+
+                    <h3 id="nomeFazendaResumo">
+                        Minha propriedade
+                    </h3>
+
+                    <p>Propriedade cadastrada no AgroGestor+</p>
+
+                </div>
+
+            </div>
+
+
+            <div class="grade-informacoes">
+
+                <div class="campo">
+
+                    <label for="fazenda">Nome da fazenda</label>
+
+                    <input
+                        type="text"
+                        id="fazenda"
+                        placeholder="Nome da propriedade"
+                        disabled
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="cidadePropriedade">Cidade</label>
+
+                    <input
+                        type="text"
+                        id="cidadePropriedade"
+                        placeholder="Cidade da propriedade"
+                        disabled
+                    >
+
+                </div>
+
+
+                <div class="campo">
+
+                    <label for="telefonePropriedade">Telefone</label>
+
+                    <input
+                        type="tel"
+                        id="telefonePropriedade"
+                        placeholder="Telefone da propriedade"
+                        disabled
+                    >
+
+                </div>
+
+            </div>
+
+            <div class="acoes">
+
+                <button
+                    type="button"
+                    class="botao botao-verde"
+                    id="editarPropriedade"
+                >
+                    Editar propriedade
+                </button>
+
+                <button
+                    type="button"
+                    class="botao botao-verde"
+                    id="salvarPropriedade"
+                    style="display:none;"
+                >
+                    Salvar propriedade
+                </button>
+
+                <button
+                    type="button"
+                    class="botao botao-cinza"
+                    id="cancelarPropriedade"
+                    style="display:none;"
+                >
+                    Cancelar
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- SOBRE O APLICATIVO -->
+
+        <section class="cartao">
+
+            <h2 class="titulo-secao">Sobre o aplicativo</h2>
+
+            <div class="sobre-conteudo">
+
+                <div class="marca-agrogestor">
+
+                    <img
+                        src="AgroGestor.png"
+                        alt="Marca AgroGestor+"
+                    >
+
+                </div>
+
+
+                <div class="sobre-texto">
+
+                    <h3>AgroGestor+</h3>
+
+                    <p>
+                        O AgroGestor+ é um sistema desenvolvido para
+                        facilitar o gerenciamento de propriedades rurais,
+                        reunindo informações importantes da fazenda em
+                        um único lugar.
+                    </p>
+
+                    <p>
+                        Gerencie sua fazenda de forma inteligente.
+                    </p>
+
+                    <p class="versao">
+                        Versão 1.0.0
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- CONTATOS -->
+
+        <section class="cartao secao-contato">
+
+            <h2 class="titulo-secao">Contato e redes sociais</h2>
+
+            <p class="descricao-contato">
+                Conheça nossos canais de comunicação e acompanhe
+                as novidades do AgroGestor+.
+            </p>
+
+
+            <div class="lista-contatos">
+
+                <!-- E-MAIL -->
+
+                <a
+                    href="mailto:agrogestorgestaorural@gmail.com"
+                    class="item-contato"
+                    target="_blank"
+                >
+
+                    <img src="Email.png" alt="E-mail">
+
+                    <span>E-mail</span>
+
+                </a>
+
+
+                <!-- WHATSAPP -->
+
+                <a
+                    href="https://wa.me/89994638561"
+                    class="item-contato"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+
+                    <img src="WhatsApp.png" alt="WhatsApp">
+
+                    <span>WhatsApp</span>
+
+                </a>
+
+
+                <!-- INSTAGRAM -->
+
+                <a
+                    href="https://www.instagram.com/_agrogestor_?cnvx=Nzg1YzdiNXVteHhr"
+                    class="item-contato"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+
+                    <img src="Instagram.png" alt="Instagram">
+
+                    <span>Instagram</span>
+
+                </a>
+
+
+                <!-- SITE -->
+
+                <a
+                    href=""
+                    class="item-contato"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+
+                    <img src="Site.png" alt="Site">
+
+                    <span>Site oficial</span>
+
+                </a>
+
+
+                <!-- GITHUB -->
+
+                <a
+                    href="https://github.com/Marciel2025"
+                    class="item-contato"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+
+                    <img src="GitHub.png" alt="GitHub">
+
+                    <span>GitHub</span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- CONTA -->
+
+        <section class="cartao">
+
+            <h2 class="titulo-secao">Minha conta</h2>
+
+            <p style="font-size:14px; color:#777; line-height:1.6;">
+                Ao sair da sua conta, será necessário entrar novamente
+                utilizando seu e-mail e sua senha.
+            </p>
+
+            <div class="acoes">
+
+                <button
+                    type="button"
+                    class="botao botao-sair"
+                    id="sairConta"
+                >
+                    Sair da conta
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+
+    <footer class="rodape">
+
+        <p>
+            © 2026 <strong>AgroGestor+</strong>.
+            Todos os direitos reservados.
+        </p>
+
+        <p style="margin-top:6px;">
+            Gerencie sua fazenda de forma inteligente.
+        </p>
+
+    </footer>
+
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // ==========================================
+        // CONFIGURAÇÃO DO SUPABASE
+        // ==========================================
+
+        const db = window.agroSupabase;
+
+        let usuarioAtual = null;
+
+        let dadosOriginais = {};
+
+
+        // ==========================================
+        // ELEMENTOS
+        // ==========================================
+
+        const elementos = {
+
+            nome: document.getElementById("nome"),
+            email: document.getElementById("email"),
+            telefone: document.getElementById("telefone"),
+            cidade: document.getElementById("cidade"),
+
+            fazenda: document.getElementById("fazenda"),
+            cidadePropriedade: document.getElementById("cidadePropriedade"),
+            telefonePropriedade: document.getElementById("telefonePropriedade"),
+
+            nomeResumo: document.getElementById("nomeResumo"),
+            emailResumo: document.getElementById("emailResumo"),
+            inicialUsuario: document.getElementById("inicialUsuario"),
+
+            nomeFazendaResumo: document.getElementById("nomeFazendaResumo"),
+
+            mensagem: document.getElementById("mensagem")
+
+        };
+
+
+        // ==========================================
+        // MENSAGENS
+        // ==========================================
+
+        function mostrarMensagem(texto, tipo) {
+
+            elementos.mensagem.textContent = texto;
+
+            elementos.mensagem.className = "mensagem " + tipo;
+
+            elementos.mensagem.style.display = "block";
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+            setTimeout(() => {
+
+                elementos.mensagem.style.display = "none";
+
+            }, 5000);
+
+        }
+
+
+        // ==========================================
+        // VERIFICAR USUÁRIO
+        // ==========================================
+
+        async function verificarUsuario() {
+
+            if (!db) {
+
+                mostrarMensagem(
+                    "Erro na conexão com o Supabase. Confira o arquivo supabase.js.",
+                    "erro"
+                );
+
+                return false;
+
+            }
+
+            const { data, error } = await db.auth.getUser();
+
+            if (error || !data.user) {
+
+                window.location.href = "login.html";
+
+                return false;
+
+            }
+
+            usuarioAtual = data.user;
+
+            return true;
+
+        }
+
+
+        // ==========================================
+        // CARREGAR DADOS DO USUÁRIO
+        // ==========================================
+
+        async function carregarPerfil() {
+
+            const metadata = usuarioAtual.user_metadata || {};
+
+            const nome = metadata.nome || "";
+
+            elementos.nome.value = nome;
+
+            elementos.email.value = usuarioAtual.email || "";
+
+            elementos.nomeResumo.textContent =
+                nome || "Usuário AgroGestor+";
+
+            elementos.emailResumo.textContent =
+                usuarioAtual.email || "";
+
+            elementos.inicialUsuario.textContent =
+                nome ? nome.charAt(0).toUpperCase() : "A";
+
+
+            // Carregar propriedade do Supabase
+
+            const { data, error } = await db
+                .from("propriedades")
+                .select("nome, cidade, telefone")
+                .eq("user_id", usuarioAtual.id)
+                .maybeSingle();
+
+
+            if (error) {
+
+                console.error("Erro ao carregar propriedade:", error);
+
+                mostrarMensagem(
+                    "Não foi possível carregar os dados da propriedade. Verifique as permissões da tabela.",
+                    "erro"
+                );
+
+                return;
+
+            }
+
+
+            if (data) {
+
+                elementos.fazenda.value = data.nome || "";
+
+                elementos.cidade.value = data.cidade || "";
+
+                elementos.telefone.value = data.telefone || "";
+
+                elementos.cidadePropriedade.value = data.cidade || "";
+
+                elementos.telefonePropriedade.value = data.telefone || "";
+
+                elementos.nomeFazendaResumo.textContent =
+                    data.nome || "Minha propriedade";
+
+            } else {
+
+                elementos.fazenda.value =
+                    metadata.fazenda || "";
+
+                elementos.cidade.value =
+                    metadata.cidade || "";
+
+                elementos.telefone.value =
+                    metadata.telefone || "";
+
+                elementos.cidadePropriedade.value =
+                    metadata.cidade || "";
+
+                elementos.telefonePropriedade.value =
+                    metadata.telefone || "";
+
+                elementos.nomeFazendaResumo.textContent =
+                    metadata.fazenda || "Minha propriedade";
+
+            }
+
+
+            guardarDadosOriginais();
+
+        }
+
+
+        // ==========================================
+        // GUARDAR DADOS ORIGINAIS
+        // ==========================================
+
+        function guardarDadosOriginais() {
+
+            dadosOriginais = {
+
+                nome: elementos.nome.value,
+                telefone: elementos.telefone.value,
+                cidade: elementos.cidade.value,
+
+                fazenda: elementos.fazenda.value,
+                cidadePropriedade: elementos.cidadePropriedade.value,
+                telefonePropriedade: elementos.telefonePropriedade.value
+
+            };
+
+        }
+
+
+        // ==========================================
+        // EDITAR PERFIL
+        // ==========================================
+
+        document
+            .getElementById("editarPerfil")
+            .addEventListener("click", function () {
+
+                elementos.nome.disabled = false;
+
+                elementos.telefone.disabled = false;
+
+                elementos.cidade.disabled = false;
+
+
+                document.getElementById("editarPerfil").style.display = "none";
+
+                document.getElementById("salvarPerfil").style.display = "inline-block";
+
+                document.getElementById("cancelarEdicao").style.display = "inline-block";
+
+            });
+
+
+        // ==========================================
+        // CANCELAR EDIÇÃO DO PERFIL
+        // ==========================================
+
+        document
+            .getElementById("cancelarEdicao")
+            .addEventListener("click", function () {
+
+                elementos.nome.value = dadosOriginais.nome;
+
+                elementos.telefone.value = dadosOriginais.telefone;
+
+                elementos.cidade.value = dadosOriginais.cidade;
+
+
+                elementos.nome.disabled = true;
+
+                elementos.telefone.disabled = true;
+
+                elementos.cidade.disabled = true;
+
+
+                document.getElementById("editarPerfil").style.display = "inline-block";
+
+                document.getElementById("salvarPerfil").style.display = "none";
+
+                document.getElementById("cancelarEdicao").style.display = "none";
+
+            });
+
+
+        // ==========================================
+        // SALVAR PERFIL
+        // ==========================================
+
+        document
+            .getElementById("formPerfil")
+            .addEventListener("submit", async function (event) {
+
+                event.preventDefault();
+
+                const nome = elementos.nome.value.trim();
+
+                const telefone = elementos.telefone.value.trim();
+
+                const cidade = elementos.cidade.value.trim();
+
+
+                if (!nome) {
+
+                    mostrarMensagem(
+                        "Informe seu nome completo.",
+                        "erro"
+                    );
+
+                    return;
+
+                }
+
+
+                const botao = document.getElementById("salvarPerfil");
+
+                botao.disabled = true;
+
+                botao.textContent = "Salvando...";
+
+
+                try {
+
+                    // Atualizar nome nos metadados do usuário
+
+                    const { error: erroAuth } = await db.auth.updateUser({
+
+                        data: {
+                            ...usuarioAtual.user_metadata,
+                            nome: nome
+                        }
+
+                    });
+
+
+                    if (erroAuth) {
+
+                        throw erroAuth;
+
+                    }
+
+
+                    // Atualizar telefone e cidade na propriedade
+
+                    const { error: erroBanco } = await db
+                        .from("propriedades")
+                        .update({
+
+                            telefone: telefone,
+                            cidade: cidade
+
+                        })
+                        .eq("user_id", usuarioAtual.id);
+
+
+                    if (erroBanco) {
+
+                        throw erroBanco;
+
+                    }
+
+
+                    elementos.nomeResumo.textContent = nome;
+
+                    elementos.inicialUsuario.textContent =
+                        nome.charAt(0).toUpperCase();
+
+
+                    elementos.nome.disabled = true;
+
+                    elementos.telefone.disabled = true;
+
+                    elementos.cidade.disabled = true;
+
+
+                    document.getElementById("editarPerfil").style.display = "inline-block";
+
+                    document.getElementById("salvarPerfil").style.display = "none";
+
+                    document.getElementById("cancelarEdicao").style.display = "none";
+
+
+                    const { data: usuarioAtualizado } = await db.auth.getUser();
+
+                    if (usuarioAtualizado.user) {
+
+                        usuarioAtual = usuarioAtualizado.user;
+
+                    }
+
+
+                    guardarDadosOriginais();
+
+                    mostrarMensagem(
+                        "Informações pessoais atualizadas com sucesso!",
+                        "sucesso"
+                    );
+
+                } catch (error) {
+
+                    console.error(error);
+
+                    mostrarMensagem(
+                        "Não foi possível atualizar o perfil: " + error.message,
+                        "erro"
+                    );
+
+                } finally {
+
+                    botao.disabled = false;
+
+                    botao.textContent = "Salvar alterações";
+
+                }
+
+            });
+
+
+
+        // ==========================================
+        // EDITAR PROPRIEDADE
+        // ==========================================
+
+        document
+            .getElementById("editarPropriedade")
+            .addEventListener("click", function () {
+
+                elementos.fazenda.disabled = false;
+
+                elementos.cidadePropriedade.disabled = false;
+
+                elementos.telefonePropriedade.disabled = false;
+
+
+                document.getElementById("editarPropriedade").style.display = "none";
+
+                document.getElementById("salvarPropriedade").style.display = "inline-block";
+
+                document.getElementById("cancelarPropriedade").style.display = "inline-block";
+
+            });
+
+
+
+        // ==========================================
+        // CANCELAR EDIÇÃO DA PROPRIEDADE
+        // ==========================================
+
+        document
+            .getElementById("cancelarPropriedade")
+            .addEventListener("click", function () {
+
+                elementos.fazenda.value = dadosOriginais.fazenda;
+
+                elementos.cidadePropriedade.value =
+                    dadosOriginais.cidadePropriedade;
+
+                elementos.telefonePropriedade.value =
+                    dadosOriginais.telefonePropriedade;
+
+
+                elementos.fazenda.disabled = true;
+
+                elementos.cidadePropriedade.disabled = true;
+
+                elementos.telefonePropriedade.disabled = true;
+
+
+                document.getElementById("editarPropriedade").style.display = "inline-block";
+
+                document.getElementById("salvarPropriedade").style.display = "none";
+
+                document.getElementById("cancelarPropriedade").style.display = "none";
+
+            });
+
+
+
+        // ==========================================
+        // SALVAR PROPRIEDADE
+        // ==========================================
+
+        document
+            .getElementById("salvarPropriedade")
+            .addEventListener("click", async function () {
+
+                const nome = elementos.fazenda.value.trim();
+
+                const cidade = elementos.cidadePropriedade.value.trim();
+
+                const telefone = elementos.telefonePropriedade.value.trim();
+
+
+                if (!nome) {
+
+                    mostrarMensagem(
+                        "Informe o nome da propriedade.",
+                        "erro"
+                    );
+
+                    return;
+
+                }
+
+
+                const botao = this;
+
+                botao.disabled = true;
+
+                botao.textContent = "Salvando...";
+
+
+                try {
+
+                    const { error } = await db
+                        .from("propriedades")
+                        .update({
+
+                            nome: nome,
+                            cidade: cidade,
+                            telefone: telefone
+
+                        })
+                        .eq("user_id", usuarioAtual.id);
+
+
+                    if (error) {
+
+                        throw error;
+
+                    }
+
+
+                    elementos.cidade.value = cidade;
+
+                    elementos.telefone.value = telefone;
+
+                    elementos.nomeFazendaResumo.textContent = nome;
+
+
+                    elementos.fazenda.disabled = true;
+
+                    elementos.cidadePropriedade.disabled = true;
+
+                    elementos.telefonePropriedade.disabled = true;
+
+
+                    document.getElementById("editarPropriedade").style.display = "inline-block";
+
+                    document.getElementById("salvarPropriedade").style.display = "none";
+
+                    document.getElementById("cancelarPropriedade").style.display = "none";
+
+
+                    guardarDadosOriginais();
+
+                    mostrarMensagem(
+                        "Dados da propriedade atualizados com sucesso!",
+                        "sucesso"
+                    );
+
+                } catch (error) {
+
+                    console.error(error);
+
+                    mostrarMensagem(
+                        "Erro ao atualizar propriedade: " + error.message,
+                        "erro"
+                    );
+
+                } finally {
+
+                    botao.disabled = false;
+
+                    botao.textContent = "Salvar propriedade";
+
+                }
+
+            });
+
+
+
+        // ==========================================
+        // SAIR DA CONTA
+        // ==========================================
+
+        document
+            .getElementById("sairConta")
+            .addEventListener("click", async function () {
+
+                const confirmar = confirm(
+                    "Deseja realmente sair da sua conta?"
+                );
+
+                if (!confirmar) return;
+
+
+                const { error } = await db.auth.signOut();
+
+
+                if (error) {
+
+                    mostrarMensagem(
+                        "Não foi possível sair da conta.",
+                        "erro"
+                    );
+
+                    return;
+
+                }
+
+
+                window.location.href = "entrar.html";
+
+            });
+
+
+
+        // ==========================================
+        // INICIALIZAÇÃO
+        // ==========================================
+
+        async function iniciarPagina() {
+
+            const autenticado = await verificarUsuario();
+
+            if (!autenticado) return;
+
+            await carregarPerfil();
+
+        }
+
+
+        iniciarPagina();
+
+    </script>
+
+</body>
+
+</html>

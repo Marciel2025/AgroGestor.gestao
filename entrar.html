@@ -354,8 +354,12 @@
         }
 
 
-        .botao-entrar:active {
-            transform: scale(0.98);
+        \1
+
+        .botao-entrar:disabled {
+            opacity: 0.7;
+            cursor: wait;
+            transform: none;
         }
 
 
@@ -813,6 +817,8 @@
 
 
                     <input
+                        id="email"
+                        name="email"
                         type="email"
                         placeholder="E-mail"
                         autocomplete="email"
@@ -838,6 +844,7 @@
 
                     <input
                         id="senha"
+                        name="password"
                         type="password"
                         placeholder="Senha"
                         autocomplete="current-password"
@@ -974,8 +981,13 @@
          JAVASCRIPT
          ===================================================== -->
 
-    <script>
+    <!-- Biblioteca oficial do Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+    <!-- Configuração da conexão do AgroGestor Mais -->
+    <script src="supabase.js"></script>
+
+    <script>
         function mostrarSenha() {
 
             const senha =
@@ -994,16 +1006,54 @@
         }
 
 
-        function entrar(event) {
+        async function entrar(event) {
 
             event.preventDefault();
 
-            /*
-             * COLOQUE AQUI A PÁGINA QUE DEVE ABRIR
-             * DEPOIS QUE A PESSOA CLICAR EM ENTRAR.
-             */
+            const email = document.getElementById("email").value.trim();
+            const senha = document.getElementById("senha").value;
+            const botao = document.querySelector(".botao-entrar");
+            const textoBotao = botao.querySelector("span:last-child");
 
-            window.location.href = "ncipal.html";
+            if (!window.agroSupabase) {
+                alert("A conexão com o Supabase não foi carregada. Atualize a página e tente novamente.");
+                return;
+            }
+
+            botao.disabled = true;
+            textoBotao.textContent = "Verificando...";
+
+            try {
+
+                const { data, error } = await window.agroSupabase.auth.signInWithPassword({
+                    email: email,
+                    password: senha
+                });
+
+                if (error) {
+                    console.error("Erro de autenticação:", error);
+                    alert("Não foi possível entrar. Confira seu e-mail e sua senha. Se sua conta exigir confirmação de e-mail, confirme-a antes de entrar.");
+                    return;
+                }
+
+                if (!data.session) {
+                    alert("O login não foi concluído. Tente novamente.");
+                    return;
+                }
+
+                window.location.href = "principal.html";
+
+            } catch (erro) {
+
+                console.error("Erro inesperado no login:", erro);
+                alert("Não foi possível conectar ao servidor. Verifique sua internet e tente novamente.");
+
+            } finally {
+
+                botao.disabled = false;
+                textoBotao.textContent = "Entrar";
+
+            }
 
         }
 

@@ -1,17 +1,14 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Adicionar Animal - AgroGestor+</title>
 
 <style>
 :root {
     --verde-principal: #398b2d;
     --verde-escuro: #176321;
-    --verde-claro: #62ad3d;
     --verde-fundo: #edf6e9;
     --texto: #263326;
     --cinza: #718071;
@@ -26,7 +23,7 @@
 }
 
 body {
-    background: #eeeeee;
+    background: #eee;
     color: var(--texto);
     padding: 12px;
 }
@@ -42,8 +39,6 @@ body {
     padding-bottom: 25px;
 }
 
-/* CABEÇALHO */
-
 .topo {
     background: var(--verde-escuro);
     color: white;
@@ -52,7 +47,7 @@ body {
     overflow: hidden;
 }
 
-.topo::after {
+.topo:after {
     content: "";
     position: absolute;
     width: 170px;
@@ -87,25 +82,20 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
 }
 
-.logo svg {
-    width: 27px;
-    height: 27px;
+.logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 3px;
 }
 
 .voltar {
     color: white;
     text-decoration: none;
     font-size: 13px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.voltar svg {
-    width: 19px;
-    height: 19px;
 }
 
 .titulo-area {
@@ -124,8 +114,6 @@ body {
     line-height: 1.5;
     opacity: .9;
 }
-
-/* CONTEÚDO */
 
 .conteudo {
     padding: 21px 18px;
@@ -155,8 +143,6 @@ body {
     line-height: 1.5;
 }
 
-/* SEÇÕES */
-
 .secao {
     margin-bottom: 23px;
 }
@@ -167,18 +153,7 @@ body {
     margin-bottom: 15px;
     padding-bottom: 10px;
     border-bottom: 1px solid var(--borda);
-    display: flex;
-    align-items: center;
-    gap: 8px;
 }
-
-.titulo-secao svg {
-    width: 20px;
-    height: 20px;
-    color: var(--verde-principal);
-}
-
-/* FOTO */
 
 .area-foto {
     display: flex;
@@ -216,7 +191,6 @@ body {
     color: var(--cinza);
     font-size: 11px;
     margin-top: 9px;
-    text-align: center;
 }
 
 .botao-foto {
@@ -234,8 +208,6 @@ body {
 #fotoAnimal {
     display: none;
 }
-
-/* FORMULÁRIO */
 
 .campo {
     margin-bottom: 15px;
@@ -273,11 +245,6 @@ body {
     box-shadow: 0 0 0 2px #398b2d12;
 }
 
-.campo input::placeholder,
-.campo textarea::placeholder {
-    color: #a0aaa0;
-}
-
 .campo textarea {
     resize: vertical;
     min-height: 90px;
@@ -289,8 +256,6 @@ body {
     grid-template-columns: 1fr 1fr;
     gap: 11px;
 }
-
-/* BOTÕES */
 
 .acoes {
     margin-top: 24px;
@@ -309,21 +274,11 @@ body {
     font-size: 14px;
     font-weight: bold;
     cursor: pointer;
-    box-shadow: 0 4px 10px #398b2d30;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
 }
 
 .botao-cadastrar:disabled {
     opacity: .7;
     cursor: wait;
-}
-
-.botao-cadastrar svg {
-    width: 19px;
-    height: 19px;
 }
 
 .botao-cancelar {
@@ -335,7 +290,28 @@ body {
     font-size: 13px;
 }
 
-/* RODAPÉ */
+.mensagem-status {
+    display: none;
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.mensagem-status.erro {
+    display: block;
+    background: #fff0f0;
+    color: #a52c2c;
+    border: 1px solid #f1cccc;
+}
+
+.mensagem-status.sucesso {
+    display: block;
+    background: var(--verde-fundo);
+    color: var(--verde-escuro);
+    border: 1px solid #d5e7ce;
+}
 
 .rodape {
     text-align: center;
@@ -365,428 +341,418 @@ body {
 
 <div class="pagina">
 
-    <!-- CABEÇALHO -->
+<header class="topo">
 
-    <header class="topo">
+    <div class="topo-superior">
 
-        <div class="topo-superior">
+        <div class="marca">
 
-            <div class="marca">
+            <div class="logo">
+                <img
+                    src="./AgroGestor.png"
+                    alt="Logo AgroGestor+"
+                    onerror="this.style.display='none'"
+                >
+            </div>
 
-                <div class="logo">
+            AgroGestor+
+
+        </div>
+
+        <a href="./rebanho.html" class="voltar">
+            ‹ Voltar
+        </a>
+
+    </div>
+
+    <div class="titulo-area">
+        <h1>Adicionar Animal</h1>
+
+        <p>
+            Cadastre um novo animal e mantenha<br>
+            seu rebanho organizado.
+        </p>
+    </div>
+
+</header>
+
+<main class="conteudo">
+
+    <div class="informacao">
+
+        <svg viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="1.8">
+
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 11v5m0-8h.01"/>
+
+        </svg>
+
+        <p>
+            Preencha as informações do animal.
+            Os campos identificados com * são obrigatórios.
+        </p>
+
+    </div>
+
+    <div id="mensagemStatus"
+    class="mensagem-status"
+    role="status"
+    aria-live="polite"></div>
+
+    <form id="formAnimal">
+
+        <section class="secao">
+
+            <h2 class="titulo-secao">
+                Foto do animal
+            </h2>
+
+            <div class="area-foto">
+
+                <div class="preview-foto" id="previewFoto">
+
                     <svg viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2">
-                        <path d="M20 4c-8 0-14 3-14 10a6 6 0 0 0 6 6c7 0 8-8 8-16Z"/>
-                        <path d="M4 21c3-6 7-9 13-13"/>
+                    stroke="currentColor" stroke-width="1.7">
+
+                        <rect x="3" y="4" width="18" height="16" rx="3"/>
+                        <circle cx="9" cy="10" r="2"/>
+                        <path d="m4 17 5-4 3 3 3-4 5 5"/>
+
                     </svg>
+
                 </div>
 
-                AgroGestor+
+                <p class="texto-foto">
+                    A foto é opcional
+                </p>
+
+                <input
+                    type="file"
+                    id="fotoAnimal"
+                    accept="image/*"
+                >
+
+                <button
+                    type="button"
+                    class="botao-foto"
+                    id="botaoFoto"
+                >
+                    Adicionar fotografia
+                </button>
 
             </div>
 
-            <a href="./rebanho.html" class="voltar">
-                <svg viewBox="0 0 24 24" fill="none"
-                stroke="currentColor" stroke-width="2">
-                    <path d="m15 18-6-6 6-6"/>
-                </svg>
-                Voltar
+        </section>
+
+        <section class="secao">
+
+            <h2 class="titulo-secao">
+                Identificação
+            </h2>
+
+            <div class="campo">
+
+                <label for="identificacao">
+                    Identificação do animal
+                    <span class="obrigatorio">*</span>
+                </label>
+
+                <input
+                    id="identificacao"
+                    type="text"
+                    maxlength="60"
+                    placeholder="Ex.: BOI-001, VACA-025..."
+                    required
+                >
+
+            </div>
+
+            <div class="linha">
+
+                <div class="campo">
+
+                    <label for="especie">
+                        Espécie
+                        <span class="obrigatorio">*</span>
+                    </label>
+
+                    <select id="especie" required>
+
+                        <option value="">Selecione</option>
+                        <option>Bovino</option>
+                        <option>Caprino</option>
+                        <option>Ovino</option>
+                        <option>Suíno</option>
+                        <option>Equino</option>
+                        <option>Asinino</option>
+                        <option>Aves</option>
+                        <option>Outro</option>
+
+                    </select>
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="raca">Raça</label>
+
+                    <input
+                        id="raca"
+                        maxlength="60"
+                        placeholder="Ex.: Nelore"
+                    >
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="secao">
+
+            <h2 class="titulo-secao">
+                Características
+            </h2>
+
+            <div class="linha">
+
+                <div class="campo">
+
+                    <label for="sexo">
+                        Sexo
+                        <span class="obrigatorio">*</span>
+                    </label>
+
+                    <select id="sexo" required>
+
+                        <option value="">Selecione</option>
+                        <option>Macho</option>
+                        <option>Fêmea</option>
+
+                    </select>
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="idade">Idade</label>
+
+                    <input
+                        id="idade"
+                        maxlength="30"
+                        placeholder="Ex.: 2 anos"
+                    >
+
+                </div>
+
+            </div>
+
+            <div class="linha">
+
+                <div class="campo">
+
+                    <label for="peso">Peso (kg)</label>
+
+                    <input
+                        id="peso"
+                        type="number"
+                        min="0"
+                        step="0.1"
+                        placeholder="Ex.: 350"
+                    >
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="dataCadastro">
+                        Data do cadastro
+                    </label>
+
+                    <input
+                        id="dataCadastro"
+                        type="date"
+                    >
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="secao">
+
+            <h2 class="titulo-secao">
+                Informações adicionais
+            </h2>
+
+            <div class="campo">
+
+                <label for="observacoes">
+                    Observações
+                </label>
+
+                <textarea
+                    id="observacoes"
+                    maxlength="1000"
+                    placeholder="Adicione informações importantes sobre o animal..."
+                ></textarea>
+
+            </div>
+
+        </section>
+
+        <div class="acoes">
+
+            <button
+                type="submit"
+                class="botao-cadastrar"
+                id="botaoCadastrar"
+            >
+                ＋ Cadastrar animal
+            </button>
+
+            <a href="./rebanho.html" class="botao-cancelar">
+                Cancelar e voltar
             </a>
 
         </div>
 
-        <div class="titulo-area">
+    </form>
 
-            <h1>Adicionar Animal</h1>
+</main>
 
-            <p>
-                Cadastre um novo animal e mantenha<br>
-                seu rebanho organizado.
-            </p>
-
-        </div>
-
-    </header>
-
-    <!-- FORMULÁRIO -->
-
-    <main class="conteudo">
-
-        <div class="informacao">
-
-            <svg viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="1.8">
-                <circle cx="12" cy="12" r="9"/>
-                <path d="M12 11v5m0-8h.01"/>
-            </svg>
-
-            <p>
-                Preencha as informações do animal.
-                Os campos identificados com * são obrigatórios.
-            </p>
-
-        </div>
-
-        <form id="formAnimal">
-
-            <!-- FOTO -->
-
-            <section class="secao">
-
-                <h2 class="titulo-secao">
-
-                    <svg viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="1.8">
-                        <rect x="3" y="4" width="18" height="16" rx="3"/>
-                        <circle cx="9" cy="10" r="2"/>
-                        <path d="m4 17 5-4 3 3 3-4 5 5"/>
-                    </svg>
-
-                    Foto do animal
-
-                </h2>
-
-                <div class="area-foto">
-
-                    <div class="preview-foto" id="previewFoto">
-
-                        <svg viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="1.7">
-                            <rect x="3" y="4" width="18" height="16" rx="3"/>
-                            <circle cx="9" cy="10" r="2"/>
-                            <path d="m4 17 5-4 3 3 3-4 5 5"/>
-                        </svg>
-
-                    </div>
-
-                    <p class="texto-foto">
-                        A foto é opcional
-                    </p>
-
-                    <input
-                        type="file"
-                        id="fotoAnimal"
-                        accept="image/*"
-                    >
-
-                    <button
-                        type="button"
-                        class="botao-foto"
-                        id="botaoFoto"
-                    >
-                        Adicionar fotografia
-                    </button>
-
-                </div>
-
-            </section>
-
-            <!-- IDENTIFICAÇÃO -->
-
-            <section class="secao">
-
-                <h2 class="titulo-secao">
-
-                    <svg viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="1.8">
-                        <circle cx="12" cy="8" r="4"/>
-                        <path d="M5 21v-2a7 7 0 0 1 14 0v2"/>
-                    </svg>
-
-                    Identificação
-
-                </h2>
-
-                <div class="campo">
-
-                    <label for="identificacao">
-                        Identificação do animal <span class="obrigatorio">*</span>
-                    </label>
-
-                    <input
-                        type="text"
-                        id="identificacao"
-                        placeholder="Ex.: BOI-001, VACA-025..."
-                        required
-                        maxlength="60"
-                    >
-
-                </div>
-
-                <div class="linha">
-
-                    <div class="campo">
-
-                        <label for="especie">
-                            Espécie <span class="obrigatorio">*</span>
-                        </label>
-
-                        <select id="especie" required>
-
-                            <option value="">Selecione</option>
-                            <option value="Bovino">Bovino</option>
-                            <option value="Caprino">Caprino</option>
-                            <option value="Ovino">Ovino</option>
-                            <option value="Suíno">Suíno</option>
-                            <option value="Equino">Equino</option>
-                            <option value="Asinino">Asinino</option>
-                            <option value="Aves">Aves</option>
-                            <option value="Outro">Outro</option>
-
-                        </select>
-
-                    </div>
-
-                    <div class="campo">
-
-                        <label for="raca">Raça</label>
-
-                        <input
-                            type="text"
-                            id="raca"
-                            placeholder="Ex.: Nelore"
-                            maxlength="60"
-                        >
-
-                    </div>
-
-                </div>
-
-            </section>
-
-            <!-- CARACTERÍSTICAS -->
-
-            <section class="secao">
-
-                <h2 class="titulo-secao">
-
-                    <svg viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="1.8">
-                        <path d="M12 3v18M3 12h18"/>
-                        <circle cx="12" cy="12" r="8"/>
-                    </svg>
-
-                    Características
-
-                </h2>
-
-                <div class="linha">
-
-                    <div class="campo">
-
-                        <label for="sexo">
-                            Sexo <span class="obrigatorio">*</span>
-                        </label>
-
-                        <select id="sexo" required>
-
-                            <option value="">Selecione</option>
-                            <option value="Macho">Macho</option>
-                            <option value="Fêmea">Fêmea</option>
-
-                        </select>
-
-                    </div>
-
-                    <div class="campo">
-
-                        <label for="idade">Idade</label>
-
-                        <input
-                            type="text"
-                            id="idade"
-                            placeholder="Ex.: 2 anos"
-                            maxlength="30"
-                        >
-
-                    </div>
-
-                </div>
-
-                <div class="linha">
-
-                    <div class="campo">
-
-                        <label for="peso">Peso (kg)</label>
-
-                        <input
-                            type="number"
-                            id="peso"
-                            placeholder="Ex.: 350"
-                            min="0"
-                            step="0.1"
-                        >
-
-                    </div>
-
-                    <div class="campo">
-
-                        <label for="dataCadastro">
-                            Data do cadastro
-                        </label>
-
-                        <input
-                            type="date"
-                            id="dataCadastro"
-                        >
-
-                    </div>
-
-                </div>
-
-            </section>
-
-            <!-- OBSERVAÇÕES -->
-
-            <section class="secao">
-
-                <h2 class="titulo-secao">
-
-                    <svg viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="1.8">
-                        <path d="M4 4h16v16H4z"/>
-                        <path d="M8 9h8M8 13h8M8 17h5"/>
-                    </svg>
-
-                    Informações adicionais
-
-                </h2>
-
-                <div class="campo">
-
-                    <label for="observacoes">
-                        Observações
-                    </label>
-
-                    <textarea
-                        id="observacoes"
-                        placeholder="Adicione informações importantes sobre o animal..."
-                        maxlength="1000"
-                    ></textarea>
-
-                </div>
-
-            </section>
-
-            <!-- BOTÕES -->
-
-            <div class="acoes">
-
-                <button
-                    type="submit"
-                    class="botao-cadastrar"
-                    id="botaoCadastrar"
-                >
-
-                    <svg viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2">
-                        <path d="M12 5v14M5 12h14"/>
-                    </svg>
-
-                    Cadastrar animal
-
-                </button>
-
-                <a href="./rebanho.html" class="botao-cancelar">
-                    Cancelar e voltar
-                </a>
-
-            </div>
-
-        </form>
-
-    </main>
-
-    <footer class="rodape">
-        AgroGestor+ • Gestão inteligente da sua propriedade
-    </footer>
+<footer class="rodape">
+    AgroGestor+ • Gestão inteligente da sua propriedade
+</footer>
 
 </div>
 
+<!-- SUPABASE -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase.js"></script>
+
 <script>
 
-/* CONFIGURAÇÕES */
+"use strict";
 
-const CHAVE_ANIMAIS = "agro_animais";
+const db = window.agroSupabase;
+const BUCKET_FOTOS = "animais";
 
+const formulario = document.getElementById("formAnimal");
+const botao = document.getElementById("botaoCadastrar");
+const inputFoto = document.getElementById("fotoAnimal");
+const preview = document.getElementById("previewFoto");
+const statusEl = document.getElementById("mensagemStatus");
+
+let usuarioAtual = null;
 let fotoSelecionada = null;
 
-/* DATA ATUAL */
+function mostrarMensagem(msg, tipo = "erro") {
 
-function obterDataAtual() {
+    statusEl.textContent = msg;
+    statusEl.className = "mensagem-status " + tipo;
 
-    const agora = new Date();
-
-    const ano = agora.getFullYear();
-    const mes = String(agora.getMonth() + 1).padStart(2, "0");
-    const dia = String(agora.getDate()).padStart(2, "0");
-
-    return `${ano}-${mes}-${dia}`;
 }
 
-document.getElementById("dataCadastro").value = obterDataAtual();
+function dataAtual() {
 
-/* REDIMENSIONAR FOTO */
+    const d = new Date();
+
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+
+}
+
+document.getElementById("dataCadastro").value = dataAtual();
+
+async function verificarUsuario() {
+
+    if (!db) {
+
+        mostrarMensagem(
+            "Supabase não inicializado. Confira supabase.js e a biblioteca JavaScript."
+        );
+
+        botao.disabled = true;
+
+        return false;
+
+    }
+
+    const { data, error } = await db.auth.getUser();
+
+    if (error || !data.user) {
+
+        window.location.href = "login.html";
+
+        return false;
+
+    }
+
+    usuarioAtual = data.user;
+
+    return true;
+
+}
 
 function redimensionarImagem(arquivo) {
 
     return new Promise((resolve, reject) => {
 
         if (!arquivo || !arquivo.type.startsWith("image/")) {
-            reject(new Error("Arquivo inválido."));
-            return;
+
+            return reject(new Error("Selecione uma imagem válida."));
+
         }
 
         const leitor = new FileReader();
 
-        leitor.onload = function() {
+        leitor.onerror = () => reject(
+            new Error("Erro ao ler a fotografia.")
+        );
 
-            const imagem = new Image();
+        leitor.onload = () => {
 
-            imagem.onload = function() {
+            const img = new Image();
 
-                const tamanhoMaximo = 900;
+            img.onerror = () => reject(
+                new Error("Não foi possível abrir a imagem.")
+            );
 
-                const proporcao = Math.min(
+            img.onload = () => {
+
+                const fator = Math.min(
                     1,
-                    tamanhoMaximo / Math.max(
-                        imagem.width,
-                        imagem.height
-                    )
+                    1000 / Math.max(img.width, img.height)
                 );
-
-                const largura = Math.round(imagem.width * proporcao);
-                const altura = Math.round(imagem.height * proporcao);
 
                 const canvas = document.createElement("canvas");
 
-                canvas.width = largura;
-                canvas.height = altura;
+                canvas.width = Math.round(img.width * fator);
+                canvas.height = Math.round(img.height * fator);
 
-                const contexto = canvas.getContext("2d");
-
-                contexto.drawImage(
-                    imagem,
+                canvas.getContext("2d").drawImage(
+                    img,
                     0,
                     0,
-                    largura,
-                    altura
+                    canvas.width,
+                    canvas.height
                 );
 
-                resolve(canvas.toDataURL("image/jpeg", 0.75));
+                canvas.toBlob(blob => {
+
+                    blob
+                        ? resolve(blob)
+                        : reject(new Error("Erro ao processar a imagem."));
+
+                }, "image/jpeg", 0.82);
 
             };
 
-            imagem.onerror = function() {
-                reject(new Error("Não foi possível abrir a imagem."));
-            };
+            img.src = leitor.result;
 
-            imagem.src = leitor.result;
-
-        };
-
-        leitor.onerror = function() {
-            reject(new Error("Erro ao ler o arquivo."));
         };
 
         leitor.readAsDataURL(arquivo);
@@ -795,18 +761,15 @@ function redimensionarImagem(arquivo) {
 
 }
 
-/* SELEÇÃO DA FOTO */
+document.getElementById("botaoFoto").addEventListener("click", () => {
 
-const inputFoto = document.getElementById("fotoAnimal");
-const previewFoto = document.getElementById("previewFoto");
-
-document.getElementById("botaoFoto").addEventListener("click", function() {
     inputFoto.click();
+
 });
 
-inputFoto.addEventListener("change", async function() {
+inputFoto.addEventListener("change", async () => {
 
-    const arquivo = this.files[0];
+    const arquivo = inputFoto.files[0];
 
     if (!arquivo) return;
 
@@ -814,182 +777,172 @@ inputFoto.addEventListener("change", async function() {
 
         fotoSelecionada = await redimensionarImagem(arquivo);
 
-        previewFoto.innerHTML = "";
+        const url = URL.createObjectURL(fotoSelecionada);
 
-        const imagem = document.createElement("img");
+        preview.innerHTML = "";
 
-        imagem.src = fotoSelecionada;
-        imagem.alt = "Foto do animal";
+        const img = document.createElement("img");
 
-        previewFoto.appendChild(imagem);
+        img.src = url;
+        img.alt = "Prévia da foto do animal";
+
+        preview.appendChild(img);
 
         document.getElementById("botaoFoto").textContent =
             "Alterar fotografia";
 
-    } catch (erro) {
+        statusEl.className = "mensagem-status";
 
-        alert("Não foi possível carregar essa imagem.");
+    } catch (err) {
 
         fotoSelecionada = null;
+        inputFoto.value = "";
+
+        mostrarMensagem(err.message);
 
     }
 
 });
 
-/* LER ANIMAIS EXISTENTES */
+async function enviarFoto(blob) {
 
-function obterAnimais() {
+    const caminho =
+        `${usuarioAtual.id}/${crypto.randomUUID()}.jpg`;
 
-    try {
+    const { error } = await db.storage
+        .from(BUCKET_FOTOS)
+        .upload(caminho, blob, {
+            contentType: "image/jpeg",
+            upsert: false
+        });
 
-        const dados = JSON.parse(
-            localStorage.getItem(CHAVE_ANIMAIS)
-        );
+    if (error) throw error;
 
-        return Array.isArray(dados) ? dados : [];
-
-    } catch (erro) {
-
-        return [];
-
-    }
-
-}
-
-/* GERAR IDENTIFICADOR */
-
-function gerarId() {
-
-    if (window.crypto && crypto.randomUUID) {
-        return crypto.randomUUID();
-    }
-
-    return "animal-" + Date.now() + "-" +
-        Math.random().toString(36).substring(2, 10);
+    return db.storage
+        .from(BUCKET_FOTOS)
+        .getPublicUrl(caminho)
+        .data.publicUrl;
 
 }
 
-/* SALVAR ANIMAL */
-
-document.getElementById("formAnimal").addEventListener("submit", function(event) {
+formulario.addEventListener("submit", async event => {
 
     event.preventDefault();
 
-    const botao = document.getElementById("botaoCadastrar");
+    statusEl.className = "mensagem-status";
 
-    if (!this.reportValidity()) {
-        return;
-    }
+    if (!formulario.reportValidity()) return;
 
-    const identificacao = document
-        .getElementById("identificacao")
-        .value.trim();
+    if (!usuarioAtual) {
 
-    const especie = document
-        .getElementById("especie")
-        .value;
+        mostrarMensagem(
+            "Sua sessão não está ativa. Entre novamente."
+        );
 
-    const raca = document
-        .getElementById("raca")
-        .value.trim();
-
-    const sexo = document
-        .getElementById("sexo")
-        .value;
-
-    const idade = document
-        .getElementById("idade")
-        .value.trim();
-
-    const peso = document
-        .getElementById("peso")
-        .value;
-
-    const dataCadastro = document
-        .getElementById("dataCadastro")
-        .value || obterDataAtual();
-
-    const observacoes = document
-        .getElementById("observacoes")
-        .value.trim();
-
-    if (!identificacao || !especie || !sexo) {
-
-        alert("Preencha todos os campos obrigatórios.");
         return;
 
     }
 
-    const animal = {
+    const identificacao =
+        document.getElementById("identificacao").value.trim();
 
-        id: gerarId(),
+    const especie =
+        document.getElementById("especie").value;
 
-        identificacao: identificacao,
+    const sexo =
+        document.getElementById("sexo").value;
 
-        especie: especie,
+    const pesoTexto =
+        document.getElementById("peso").value.trim();
 
-        raca: raca,
+    const peso =
+        pesoTexto === "" ? null : Number(pesoTexto);
 
-        sexo: sexo,
+    if (peso !== null && (!Number.isFinite(peso) || peso < 0)) {
 
-        idade: idade,
+        mostrarMensagem("Informe um peso válido.");
 
-        peso: peso,
+        return;
 
-        dataCadastro: dataCadastro,
-
-        observacoes: observacoes,
-
-        foto: fotoSelecionada
-
-    };
-
-    const animais = obterAnimais();
-
-    animais.push(animal);
+    }
 
     botao.disabled = true;
     botao.textContent = "Salvando cadastro...";
 
     try {
 
-        /*
-         * SALVA NA MESMA CHAVE UTILIZADA
-         * PELA PÁGINA rebanho.html
-         */
+        const fotoUrl = fotoSelecionada
+            ? await enviarFoto(fotoSelecionada)
+            : null;
 
-        localStorage.setItem(
-            CHAVE_ANIMAIS,
-            JSON.stringify(animais)
+        const novoAnimal = {
+
+            user_id: usuarioAtual.id,
+
+            identificacao: identificacao,
+
+            especie: especie,
+
+            raca:
+                document.getElementById("raca").value.trim() || null,
+
+            sexo: sexo,
+
+            idade:
+                document.getElementById("idade").value.trim() || null,
+
+            peso: peso,
+
+            data_cadastro:
+                document.getElementById("dataCadastro").value || dataAtual(),
+
+            observacoes:
+                document.getElementById("observacoes").value.trim() || null,
+
+            foto_url: fotoUrl
+
+        };
+
+        const { error } = await db
+            .from("animais")
+            .insert(novoAnimal);
+
+        if (error) throw error;
+
+        mostrarMensagem(
+            "Animal cadastrado com sucesso!",
+            "sucesso"
         );
 
-        localStorage.setItem(
-            "agro_total_animais",
-            animais.length
+        botao.textContent = "Cadastro concluído!";
+
+        setTimeout(() => {
+
+            window.location.href = "rebanho.html";
+
+        }, 900);
+
+    } catch (err) {
+
+        console.error("Erro ao cadastrar animal:", err);
+
+        mostrarMensagem(
+            "Não foi possível cadastrar o animal: " + err.message
         );
-
-        alert("Animal cadastrado com sucesso!");
-
-        /*
-         * REDIRECIONA PARA A LISTA
-         */
-
-        window.location.href = "rebanho.html";
-
-    } catch (erro) {
 
         botao.disabled = false;
-        botao.textContent = "Cadastrar animal";
 
-        alert(
-            "Não foi possível salvar o animal. " +
-            "O armazenamento do navegador pode estar cheio. " +
-            "Tente utilizar uma foto menor."
-        );
+        botao.textContent = "＋ Cadastrar animal";
 
     }
 
 });
+
+(async () => {
+
+    await verificarUsuario();
+
+})();
 
 </script>
 

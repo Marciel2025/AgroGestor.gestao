@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -9,7 +8,6 @@
     <title>Criar Conta - AgroGestor+</title>
 
     <style>
-
         * {
             margin: 0;
             padding: 0;
@@ -28,21 +26,17 @@
             min-height: 100vh;
         }
 
-        /* CONTAINER PRINCIPAL */
-
         .pagina {
             width: 100%;
             max-width: 430px;
             min-height: 100vh;
             margin: auto;
-            background: #ffffff;
+            background: #fff;
             position: relative;
             overflow: hidden;
             display: flex;
             flex-direction: column;
         }
-
-        /* CONTEÚDO */
 
         .conteudo {
             width: 100%;
@@ -52,8 +46,6 @@
             position: relative;
             z-index: 3;
         }
-
-        /* VOLTAR */
 
         .voltar {
             display: flex;
@@ -76,8 +68,6 @@
             stroke-linejoin: round;
         }
 
-        /* LOGO */
-
         .logo-area {
             display: flex;
             justify-content: center;
@@ -90,8 +80,6 @@
             height: auto;
             object-fit: contain;
         }
-
-        /* TÍTULO */
 
         .titulo {
             text-align: center;
@@ -109,8 +97,6 @@
             margin-top: 6px;
         }
 
-        /* FORMULÁRIO */
-
         .formulario {
             width: 100%;
             display: flex;
@@ -118,8 +104,6 @@
             gap: 9px;
             margin-top: 20px;
         }
-
-        /* CAMPOS */
 
         .campo {
             width: 100%;
@@ -174,8 +158,6 @@
             color: #777;
         }
 
-        /* SENHA */
-
         .botao-olho {
             width: 30px;
             height: 30px;
@@ -197,8 +179,6 @@
             stroke-linecap: round;
             stroke-linejoin: round;
         }
-
-        /* CADASTRAR */
 
         .botao-cadastrar {
             width: 100%;
@@ -227,6 +207,12 @@
             transform: scale(0.98);
         }
 
+        .botao-cadastrar:disabled {
+            opacity: 0.7;
+            cursor: wait;
+            transform: none;
+        }
+
         .icone-cadastrar svg {
             width: 27px;
             height: 27px;
@@ -237,7 +223,28 @@
             stroke-linejoin: round;
         }
 
-        /* RODAPÉ */
+        .mensagem {
+            display: none;
+            padding: 11px;
+            border-radius: 9px;
+            font-size: 13px;
+            line-height: 1.5;
+            margin-top: 5px;
+        }
+
+        .mensagem.sucesso {
+            display: block;
+            color: #155724;
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+        }
+
+        .mensagem.erro {
+            display: block;
+            color: #721c24;
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+        }
 
         .fazenda-area {
             width: 100%;
@@ -270,10 +277,7 @@
             z-index: 2;
         }
 
-        /* CELULARES PEQUENOS */
-
         @media (max-width: 380px) {
-
             .conteudo {
                 padding-left: 19px;
                 padding-right: 19px;
@@ -303,13 +307,9 @@
             .botao-cadastrar {
                 height: 47px;
             }
-
         }
 
-        /* TELAS COM POUCA ALTURA */
-
         @media (max-height: 750px) {
-
             .conteudo {
                 padding-top: 9px;
                 padding-bottom: 115px;
@@ -345,13 +345,9 @@
             .fazenda-area {
                 height: 90px;
             }
-
         }
 
-        /* COMPUTADORES E TABLETS */
-
         @media (min-width: 600px) {
-
             body {
                 padding: 20px 0;
             }
@@ -361,11 +357,8 @@
                 border-radius: 18px;
                 box-shadow: 0 5px 25px rgba(0,0,0,0.10);
             }
-
         }
-
     </style>
-
 </head>
 
 <body>
@@ -375,15 +368,12 @@
     <main class="conteudo">
 
         <a href="inicio.html" class="voltar">
-
             <span class="icone-voltar">
                 <svg viewBox="0 0 24 24">
                     <polyline points="15 18 9 12 15 6"></polyline>
                 </svg>
             </span>
-
             <span>Voltar</span>
-
         </a>
 
         <div class="logo-area">
@@ -401,10 +391,7 @@
 
         <form class="formulario" id="formularioCadastro">
 
-            <!-- NOME -->
-
             <div class="campo">
-
                 <span class="icone-campo">
                     <svg viewBox="0 0 24 24">
                         <circle cx="12" cy="7" r="4"></circle>
@@ -413,17 +400,15 @@
                 </span>
 
                 <input id="nome"
+                       name="nome"
                        type="text"
-                       placeholder="Nome"
+                       placeholder="Nome completo"
                        autocomplete="name"
+                       maxlength="100"
                        required>
-
             </div>
 
-            <!-- EMAIL -->
-
             <div class="campo">
-
                 <span class="icone-campo">
                     <svg viewBox="0 0 24 24">
                         <rect x="3" y="5" width="18" height="14" rx="1"></rect>
@@ -432,35 +417,34 @@
                 </span>
 
                 <input id="email"
+                       name="email"
                        type="email"
                        placeholder="E-mail"
                        autocomplete="email"
+                       maxlength="254"
                        required>
-
             </div>
 
-            <!-- TELEFONE -->
+            <div class="campo">
+    <span class="icone-campo">
+        <svg viewBox="0 0 24 24">
+            <path d="M6.5 3.5l3 2.5-2 3c1 2.2 2.3 3.5 4.5 4.5l3-2 2.5 3c.5.6.4 1.5-.2 2l-1.5 1c-.8.5-1.8.7-2.7.4-3.2-1-6-3.2-7.9-6.1-1.9-2.9-2.8-6-2.3-8.2.2-.9.8-1.6 1.6-2l1.5-.8c.7-.4 1.5-.2 2 .4z"></path>
+        </svg>
+    </span>
+
+    <input
+        id="telefone"
+        name="telefone"
+        type="tel"
+        placeholder="(89) 99463-8561"
+        autocomplete="tel"
+        inputmode="numeric"
+        maxlength="15"
+        required
+    >
+</div>
 
             <div class="campo">
-
-                <span class="icone-campo">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M6.5 3.5l3 2.5-2 3c1 2.2 2.3 3.5 4.5 4.5l3-2 2.5 3c.5.6.4 1.5-.2 2l-1.5 1c-.8.5-1.8.7-2.7.4-3.2-1-6-3.2-7.9-6.1-1.9-2.9-2.8-6-2.3-8.2.2-.9.8-1.6 1.6-2l1.5-.8c.7-.4 1.5-.2 2 .4z"></path>
-                    </svg>
-                </span>
-
-                <input id="telefone"
-                       type="tel"
-                       placeholder="Telefone"
-                       autocomplete="tel"
-                       required>
-
-            </div>
-
-            <!-- FAZENDA -->
-
-            <div class="campo">
-
                 <span class="icone-campo">
                     <svg viewBox="0 0 24 24">
                         <path d="M3 10.5L12 3l9 7.5"></path>
@@ -470,16 +454,14 @@
                 </span>
 
                 <input id="fazenda"
+                       name="fazenda"
                        type="text"
                        placeholder="Nome da Fazenda"
+                       maxlength="120"
                        required>
-
             </div>
 
-            <!-- CIDADE -->
-
             <div class="campo">
-
                 <span class="icone-campo">
                     <svg viewBox="0 0 24 24">
                         <path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"></path>
@@ -488,17 +470,15 @@
                 </span>
 
                 <input id="cidade"
+                       name="cidade"
                        type="text"
-                       placeholder="Cidade"
+                       placeholder="Cidade / Estado"
                        autocomplete="address-level2"
+                       maxlength="100"
                        required>
-
             </div>
 
-            <!-- SENHA -->
-
             <div class="campo">
-
                 <span class="icone-campo">
                     <svg viewBox="0 0 24 24">
                         <rect x="5" y="10" width="14" height="11" rx="2"></rect>
@@ -507,29 +487,25 @@
                 </span>
 
                 <input id="senha"
+                       name="password"
                        type="password"
-                       placeholder="Senha"
+                       placeholder="Senha (mínimo 6 caracteres)"
                        autocomplete="new-password"
+                       minlength="6"
                        required>
 
                 <button type="button"
                         class="botao-olho"
                         onclick="mostrarSenha('senha', this)"
                         aria-label="Mostrar senha">
-
                     <svg viewBox="0 0 24 24">
                         <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"></path>
                         <circle cx="12" cy="12" r="2.5"></circle>
                     </svg>
-
                 </button>
-
             </div>
 
-            <!-- CONFIRMAR SENHA -->
-
             <div class="campo">
-
                 <span class="icone-campo">
                     <svg viewBox="0 0 24 24">
                         <rect x="5" y="10" width="14" height="11" rx="2"></rect>
@@ -538,26 +514,28 @@
                 </span>
 
                 <input id="confirmarSenha"
+                       name="confirmarSenha"
                        type="password"
                        placeholder="Confirmar Senha"
                        autocomplete="new-password"
+                       minlength="6"
                        required>
 
                 <button type="button"
                         class="botao-olho"
                         onclick="mostrarSenha('confirmarSenha', this)"
-                        aria-label="Mostrar senha">
-
+                        aria-label="Mostrar confirmação de senha">
                     <svg viewBox="0 0 24 24">
                         <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"></path>
                         <circle cx="12" cy="12" r="2.5"></circle>
                     </svg>
-
                 </button>
-
             </div>
 
-            <!-- CADASTRAR -->
+            <div id="mensagemCadastro"
+                 class="mensagem"
+                 role="status"
+                 aria-live="polite"></div>
 
             <button type="submit" class="botao-cadastrar">
 
@@ -570,7 +548,7 @@
                     </svg>
                 </span>
 
-                Cadastrar
+                <span class="texto-botao">Cadastrar</span>
 
             </button>
 
@@ -578,87 +556,183 @@
 
     </main>
 
-    <!-- IMAGEM DA FAZENDA -->
-
     <section class="fazenda-area">
-
         <div class="curva"></div>
 
         <img src="fazenda.png"
              alt="Ilustração de uma fazenda"
              class="fazenda">
-
     </section>
 
 </div>
 
+<!-- Biblioteca oficial do Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- Conexão do projeto -->
+<script src="supabase.js"></script>
+
 <script>
-
-    /* MOSTRAR E OCULTAR SENHA */
-
+    // MOSTRAR E OCULTAR SENHA
     function mostrarSenha(id, botao) {
-
         const campo = document.getElementById(id);
 
         if (campo.type === "password") {
-
             campo.type = "text";
             botao.style.opacity = "0.55";
-
+            botao.setAttribute("aria-label", "Ocultar senha");
         } else {
-
             campo.type = "password";
             botao.style.opacity = "1";
-
+            botao.setAttribute("aria-label", "Mostrar senha");
         }
-
     }
 
+    // EXIBIR MENSAGENS
+    function mostrarMensagem(texto, tipo) {
+        const mensagem = document.getElementById("mensagemCadastro");
+        mensagem.textContent = texto;
+        mensagem.className = "mensagem " + tipo;
+    }
 
-    /* CADASTRO */
-
+    // CADASTRO
     document.getElementById("formularioCadastro")
-    .addEventListener("submit", function(event) {
+    .addEventListener("submit", async function(event) {
 
         event.preventDefault();
 
         const nome = document.getElementById("nome").value.trim();
-        const email = document.getElementById("email").value.trim();
+        const email = document.getElementById("email").value.trim().toLowerCase();
         const telefone = document.getElementById("telefone").value.trim();
         const fazenda = document.getElementById("fazenda").value.trim();
         const cidade = document.getElementById("cidade").value.trim();
+
         const senha = document.getElementById("senha").value;
         const confirmarSenha = document.getElementById("confirmarSenha").value;
 
-        if (senha !== confirmarSenha) {
+        const formulario = document.getElementById("formularioCadastro");
+        const botao = document.querySelector(".botao-cadastrar");
+        const textoBotao = botao.querySelector(".texto-botao");
 
-            alert("As senhas não são iguais.");
+        let redirecionando = false;
+
+        // VERIFICAR CAMPOS
+        if (!nome || !email || !telefone || !fazenda || !cidade || !senha || !confirmarSenha) {
+            mostrarMensagem("Preencha todos os campos antes de continuar.", "erro");
             return;
+        }
+
+        // VERIFICAR SENHA
+        if (senha.length < 6) {
+            mostrarMensagem("A senha precisa ter pelo menos 6 caracteres.", "erro");
+            return;
+        }
+
+        if (senha !== confirmarSenha) {
+            mostrarMensagem("As senhas não são iguais. Confira os dois campos.", "erro");
+            return;
+        }
+
+        // VERIFICAR SUPABASE
+        if (!window.agroSupabase) {
+            mostrarMensagem("Erro de conexão. Confira o arquivo supabase.js.", "erro");
+            return;
+        }
+
+        // INICIAR CADASTRO
+        botao.disabled = true;
+        textoBotao.textContent = "Verificando dados...";
+
+        try {
+
+            // CRIAR CONTA NO SUPABASE
+            const { data, error } = await window.agroSupabase.auth.signUp({
+                email: email,
+                password: senha,
+                options: {
+                    data: {
+                        nome: nome,
+                        telefone: telefone,
+                        fazenda: fazenda,
+                        cidade: cidade
+                    }
+                }
+            });
+
+            // VERIFICAR ERROS DO SUPABASE
+            if (error) {
+                console.error("Erro no cadastro:", error);
+
+                if (
+                    error.message.toLowerCase().includes("already registered") ||
+                    error.message.toLowerCase().includes("already exists")
+                ) {
+                    mostrarMensagem("Este e-mail já possui uma conta cadastrada.", "erro");
+                } else {
+                    mostrarMensagem("Não foi possível criar sua conta: " + error.message, "erro");
+                }
+
+                return;
+            }
+
+            // VERIFICAR SE A CONTA FOI CRIADA E A SESSÃO INICIADA
+            if (!data || !data.user || !data.session) {
+                mostrarMensagem(
+                    "O cadastro não iniciou uma sessão. Confira se a opção Confirm email está desativada no Supabase.",
+                    "erro"
+                );
+                return;
+            }
+
+            // GUARDAR SOMENTE DADOS BÁSICOS
+            // A senha nunca será armazenada no navegador.
+            const conta = {
+                nome: nome,
+                email: email,
+                telefone: telefone,
+                fazenda: fazenda,
+                cidade: cidade
+            };
+
+            localStorage.setItem("agro_nome", nome);
+            localStorage.setItem("agro_email", email);
+            localStorage.setItem("agro_telefone", telefone);
+            localStorage.setItem("agro_fazenda", fazenda);
+            localStorage.setItem("agro_cidade", cidade);
+            localStorage.setItem("agro_conta", JSON.stringify(conta));
+
+            // CADASTRO CONCLUÍDO
+            redirecionando = true;
+
+            mostrarMensagem(
+                "Conta criada com sucesso! Entrando no AgroGestor Mais...",
+                "sucesso"
+            );
+
+            textoBotao.textContent = "Cadastro concluído";
+
+            // IR PARA A PÁGINA PRINCIPAL
+            window.location.href = "principal.html";
+
+        } catch (erro) {
+
+            console.error("Erro inesperado:", erro);
+
+            mostrarMensagem(
+                "Não foi possível conectar ao servidor. Verifique sua internet e tente novamente.",
+                "erro"
+            );
+
+        } finally {
+
+            if (!redirecionando) {
+                botao.disabled = false;
+                textoBotao.textContent = "Cadastrar";
+            }
 
         }
 
-        const conta = {
-            nome,
-            email,
-            telefone,
-            fazenda,
-            cidade,
-            senha
-        };
-
-        localStorage.setItem("agro_nome", nome);
-        localStorage.setItem("agro_email", email);
-        localStorage.setItem("agro_telefone", telefone);
-        localStorage.setItem("agro_fazenda", fazenda);
-        localStorage.setItem("agro_cidade", cidade);
-
-        // Compatibilidade com outras páginas do projeto.
-        localStorage.setItem("agro_conta", JSON.stringify(conta));
-
-        window.location.href = "principal.html";
-
     });
-
 </script>
 
 </body>

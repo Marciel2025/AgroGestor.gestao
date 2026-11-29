@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Notificações - AgroGestor+</title>
+
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./supabase.js"></script>
+
+    <style>
+        :root {
+            --verde-principal: #07852f;
+            --verde-escuro: #056522;
+            --verde-claro: #62ad3d;
+            --verde-fundo: #edf6e9;
+
+            --fundo: #f5f7f4;
+            --branco: #ffffff;
+            --texto: #333333;
+            --cinza: #777777;
+            --borda: #e5eae3;
+
+            --vermelho: #d93636;
+            --vermelho-fundo: #fff0f0;
+
+            --amarelo: #d99b16;
+            --amarelo-fundo: #fff8e7;
+
+            --azul: #2876c7;
+            --azul-fundo: #edf5ff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: var(--fundo);
+            color: var(--texto);
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        /* CABEÇALHO */
+
+        .cabecalho {
+            width: 100%;
+            min-height: 75px;
+            background: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 12px 6%;
+
+            border-bottom: 1px solid var(--borda);
+
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .logo-topo img {
+            width: 175px;
+            max-height: 55px;
+            object-fit: contain;
+        }
+
+        .botao-voltar {
+            text-decoration: none;
+            color: var(--verde-escuro);
+
+            font-weight: bold;
+            font-size: 14px;
+
+            padding: 10px 18px;
+
+            border: 1px solid var(--verde-principal);
+            border-radius: 9px;
+
+            transition: 0.2s;
+        }
+
+        .botao-voltar:hover {
+            background: var(--verde-principal);
+            color: white;
+        }
+
+        /* CONTEÚDO */
+
+        .container {
+            width: 100%;
+            max-width: 1050px;
+
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .titulo-pagina {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .titulo-pagina h1 {
+            color: var(--verde-escuro);
+            font-size: 29px;
+            margin-bottom: 8px;
+        }
+
+        .titulo-pagina p {
+            color: var(--cinza);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .botao-atualizar {
+            border: none;
+            background: var(--verde-principal);
+            color: white;
+
+            padding: 12px 18px;
+            border-radius: 9px;
+
+            font-weight: bold;
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        .botao-atualizar:hover {
+            background: var(--verde-escuro);
+        }
+
+        /* RESUMO */
+
+        .resumo {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 17px;
+
+            margin-bottom: 25px;
+        }
+
+        .cartao-resumo {
+            background: white;
+            border: 1px solid var(--borda);
+
+            padding: 20px;
+            border-radius: 14px;
+
+            display: flex;
+            align-items: center;
+            gap: 15px;
+
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+        }
+
+        .icone-resumo {
+            width: 48px;
+            height: 48px;
+
+            border-radius: 12px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 23px;
+        }
+
+        .icone-total {
+            background: var(--verde-fundo);
+        }
+
+        .icone-pendentes {
+            background: var(--amarelo-fundo);
+        }
+
+        .icone-urgentes {
+            background: var(--vermelho-fundo);
+        }
+
+        .texto-resumo span {
+            display: block;
+            color: var(--cinza);
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .texto-resumo strong {
+            color: var(--verde-escuro);
+            font-size: 25px;
+        }
+
+        /* FILTROS */
+
+        .area-notificacoes {
+            background: white;
+            border: 1px solid var(--borda);
+
+            border-radius: 16px;
+            padding: 24px;
+
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .cabecalho-notificacoes {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+
+        .cabecalho-notificacoes h2 {
+            color: var(--verde-escuro);
+            font-size: 20px;
+        }
+
+        .botao-todas-lidas {
+            border: none;
+            background: transparent;
+
+            color: var(--verde-principal);
+            font-weight: bold;
+            font-size: 13px;
+
+            cursor: pointer;
+        }
+
+        .botao-todas-lidas:hover {
+            text-decoration: underline;
+        }
+
+        .filtros {
+            display: flex;
+            gap: 10px;
+
+            border-bottom: 1px solid var(--borda);
+            padding-bottom: 17px;
+            margin-bottom: 20px;
+
+            flex-wrap: wrap;
+        }
+
+        .filtro {
+            background: #f4f5f3;
+            color: #666;
+
+            border: none;
+            border-radius: 8px;
+
+            padding: 10px 17px;
+
+            font-size: 13px;
+            font-weight: bold;
+
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .filtro.ativo {
+            background: var(--verde-principal);
+            color: white;
+        }
+
+        /* LISTA */
+
+        .lista-notificacoes {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .notificacao {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+
+            padding: 18px;
+
+            border: 1px solid var(--borda);
+            border-radius: 12px;
+
+            background: white;
+
+            transition: 0.2s;
+            position: relative;
+        }
+
+        .notificacao:hover {
+            border-color: #b8d8ae;
+            background: #fcfefb;
+        }
+
+        .notificacao.nao-lida {
+            background: #f8fcf6;
+            border-left: 4px solid var(--verde-principal);
+        }
+
+        .notificacao.urgente {
+            border-left-color: var(--vermelho);
+        }
+
+        .notificacao.atencao {
+            border-left-color: var(--amarelo);
+        }
+
+        .icone-notificacao {
+            width: 48px;
+            height: 48px;
+
+            border-radius: 12px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 23px;
+            flex-shrink: 0;
+        }
+
+        .icone-estoque {
+            background: var(--amarelo-fundo);
+        }
+
+        .icone-critico {
+            background: var(--vermelho-fundo);
+        }
+
+        .icone-sistema {
+            background: var(--azul-fundo);
+        }
+
+        .icone-sucesso {
+            background: var(--verde-fundo);
+        }
+
+        .conteudo-notificacao {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .topo-notificacao {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            gap: 10px;
+            margin-bottom: 7px;
+        }
+
+        .topo-notificacao h3 {
+            font-size: 15px;
+            color: #333;
+        }
+
+        .horario {
+            font-size: 11px;
+            color: #999;
+            white-space: nowrap;
+        }
+
+        .conteudo-notificacao p {
+            color: #777;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .etiqueta {
+            display: inline-block;
+            margin-top: 9px;
+
+            padding: 5px 9px;
+            border-radius: 6px;
+
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .etiqueta-estoque {
+            color: #966600;
+            background: var(--amarelo-fundo);
+        }
+
+        .etiqueta-urgente {
+            color: #b52b2b;
+            background: var(--vermelho-fundo);
+        }
+
+        .etiqueta-sistema {
+            color: #2865a4;
+            background: var(--azul-fundo);
+        }
+
+        .etiqueta-sucesso {
+            color: var(--verde-escuro);
+            background: var(--verde-fundo);
+        }
+
+        .acoes-notificacao {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            margin-top: 12px;
+        }
+
+        .botao-lida {
+            background: none;
+            border: none;
+
+            color: var(--verde-principal);
+            font-size: 12px;
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        .botao-lida:hover {
+            text-decoration: underline;
+        }
+
+        .indicador-nao-lida {
+            width: 9px;
+            height: 9px;
+
+            border-radius: 50%;
+            background: var(--verde-principal);
+
+            flex-shrink: 0;
+        }
+
+        /* VAZIO */
+
+        .vazio {
+            text-align: center;
+            padding: 50px 20px;
+            color: #888;
+        }
+
+        .vazio .icone-vazio {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .vazio h3 {
+            color: var(--verde-escuro);
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+
+        .vazio p {
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* CARREGAMENTO */
+
+        .carregando {
+            text-align: center;
+            padding: 35px;
+            color: var(--cinza);
+            font-size: 14px;
+        }
+
+        /* RODAPÉ */
+
+        .rodape {
+            text-align: center;
+            padding: 25px 15px;
+
+            color: #888;
+            font-size: 12px;
+        }
+
+        .rodape strong {
+            color: var(--verde-escuro);
+        }
+
+        /* RESPONSIVIDADE */
+
+        @media (max-width: 700px) {
+
+            .cabecalho {
+                padding: 12px 18px;
+            }
+
+            .logo-topo img {
+                width: 135px;
+            }
+
+            .container {
+                margin: 25px auto;
+                padding: 0 14px;
+            }
+
+            .titulo-pagina {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .titulo-pagina h1 {
+                font-size: 25px;
+            }
+
+            .botao-atualizar {
+                width: 100%;
+            }
+
+            .resumo {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .cartao-resumo {
+                padding: 15px;
+            }
+
+            .area-notificacoes {
+                padding: 17px;
+            }
+
+            .cabecalho-notificacoes {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .filtros {
+                gap: 7px;
+            }
+
+            .filtro {
+                padding: 9px 12px;
+                font-size: 12px;
+            }
+
+            .notificacao {
+                padding: 14px;
+                gap: 11px;
+            }
+
+            .icone-notificacao {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+
+            .topo-notificacao {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .topo-notificacao h3 {
+                font-size: 14px;
+            }
+
+            .conteudo-notificacao p {
+                font-size: 12px;
+            }
+
+        }
+
+        @media (max-width: 380px) {
+
+            .botao-voltar {
+                padding: 9px 12px;
+                font-size: 12px;
+            }
+
+            .filtro {
+                padding: 8px 10px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header class="cabecalho">
+
+        <div class="logo-topo">
+
+            <img
+                src="AgroGestor.png"
+                alt="AgroGestor+"
+            >
+
+        </div>
+
+        <a href="principal.html" class="botao-voltar">
+            ← Voltar
+        </a>
+
+    </header>
+
+
+    <!-- CONTEÚDO -->
+
+    <main class="container">
+
+        <section class="titulo-pagina">
+
+            <div>
+
+                <h1>Notificações</h1>
+
+                <p>
+                    Acompanhe os avisos e acontecimentos importantes
+                    da sua propriedade.
+                </p>
+
+            </div>
+
+            <button
+                class="botao-atualizar"
+                id="atualizarNotificacoes"
+                type="button"
+            >
+                ↻ Atualizar notificações
+            </button>
+
+        </section>
+
+
+        <!-- RESUMO -->
+
+        <section class="resumo">
+
+            <div class="cartao-resumo">
+
+                <div class="icone-resumo icone-total">
+                    🔔
+                </div>
+
+                <div class="texto-resumo">
+
+                    <span>Total de notificações</span>
+
+                    <strong id="totalNotificacoes">0</strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="cartao-resumo">
+
+                <div class="icone-resumo icone-pendentes">
+                    📩
+                </div>
+
+                <div class="texto-resumo">
+
+                    <span>Não lidas</span>
+
+                    <strong id="naoLidas">0</strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="cartao-resumo">
+
+                <div class="icone-resumo icone-urgentes">
+                    ⚠️
+                </div>
+
+                <div class="texto-resumo">
+
+                    <span>Alertas importantes</span>
+
+                    <strong id="urgentes">0</strong>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ÁREA DE NOTIFICAÇÕES -->
+
+        <section class="area-notificacoes">
+
+            <div class="cabecalho-notificacoes">
+
+                <h2>Central de notificações</h2>
+
+                <button
+                    class="botao-todas-lidas"
+                    id="marcarTodas"
+                    type="button"
+                >
+                    Marcar todas como lidas
+                </button>
+
+            </div>
+
+
+            <!-- FILTROS -->
+
+            <div class="filtros">
+
+                <button
+                    class="filtro ativo"
+                    data-filtro="todas"
+                    type="button"
+                >
+                    Todas
+                </button>
+
+                <button
+                    class="filtro"
+                    data-filtro="nao-lidas"
+                    type="button"
+                >
+                    Não lidas
+                </button>
+
+                <button
+                    class="filtro"
+                    data-filtro="lidas"
+                    type="button"
+                >
+                    Lidas
+                </button>
+
+            </div>
+
+
+            <!-- LISTA -->
+
+            <div
+                class="lista-notificacoes"
+                id="listaNotificacoes"
+            >
+
+                <div class="carregando">
+                    Carregando notificações...
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+
+    <footer class="rodape">
+
+        <p>
+            © 2026 <strong>AgroGestor+</strong>.
+            Todos os direitos reservados.
+        </p>
+
+        <p style="margin-top:6px;">
+            Gerencie sua fazenda de forma inteligente.
+        </p>
+
+    </footer>
+
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // ==========================================
+        // CONFIGURAÇÃO
+        // ==========================================
+
+        const db = window.agroSupabase;
+
+        let usuarioAtual = null;
+
+        let notificacoes = [];
+
+        let filtroAtual = "todas";
+
+        const CHAVE_LIDAS =
+            "agro_notificacoes_lidas";
+
+
+        // ==========================================
+        // FUNÇÕES AUXILIARES
+        // ==========================================
+
+        function obterNotificacoesLidas() {
+
+            try {
+
+                return JSON.parse(
+                    localStorage.getItem(CHAVE_LIDAS) || "[]"
+                );
+
+            } catch {
+
+                return [];
+
+            }
+
+        }
+
+
+        function salvarNotificacoesLidas(lista) {
+
+            localStorage.setItem(
+                CHAVE_LIDAS,
+                JSON.stringify(lista)
+            );
+
+        }
+
+
+        function formatarData(data) {
+
+            if (!data) return "Data não informada";
+
+            const dataObjeto = new Date(data);
+
+            if (isNaN(dataObjeto.getTime())) {
+                return "Data não informada";
+            }
+
+            return dataObjeto.toLocaleString("pt-BR", {
+                day: "2-digit",
+                month: "2-digit",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit"
+            });
+
+        }
+
+
+        function criarId(texto) {
+
+            return String(texto)
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^a-zA-Z0-9]/g, "_");
+
+        }
+
+
+        function obterValor(objeto, nomes) {
+
+            for (const nome of nomes) {
+
+                if (
+                    objeto[nome] !== undefined &&
+                    objeto[nome] !== null &&
+                    objeto[nome] !== ""
+                ) {
+
+                    return objeto[nome];
+
+                }
+
+            }
+
+            return null;
+
+        }
+
+
+        function obterNumero(valor) {
+
+            if (valor === null || valor === undefined) {
+                return null;
+            }
+
+            const numero = Number(
+                String(valor).replace(",", ".")
+            );
+
+            return Number.isFinite(numero) ? numero : null;
+
+        }
+
+
+        // ==========================================
+        // ADICIONAR NOTIFICAÇÃO
+        // ==========================================
+
+        function adicionarNotificacao({
+            id,
+            titulo,
+            descricao,
+            tipo,
+            icone,
+            etiqueta,
+            data,
+            urgente = false
+        }) {
+
+            const lidas = obterNotificacoesLidas();
+
+            notificacoes.push({
+
+                id: String(id),
+
+                titulo,
+                descricao,
+
+                tipo,
+                icone,
+                etiqueta,
+
+                data: data || new Date().toISOString(),
+
+                urgente,
+
+                lida: lidas.includes(String(id))
+
+            });
+
+        }
+
+
+        // ==========================================
+        // NOTIFICAÇÕES DO ESTOQUE
+        // ==========================================
+
+        async function carregarNotificacoesEstoque() {
+
+            /*
+             * Esta página procura a tabela "estoque".
+             *
+             * A consulta usa select("*") para permitir
+             * identificar os campos existentes.
+             *
+             * A RLS do Supabase deve limitar os registros
+             * aos dados do usuário autenticado.
+             */
+
+            const { data, error } = await db
+                .from("estoque")
+                .select("*");
+
+
+            if (error) {
+
+                console.warn(
+                    "Não foi possível consultar o estoque:",
+                    error.message
+                );
+
+                return;
+
+            }
+
+
+            if (!data || data.length === 0) {
+
+                return;
+
+            }
+
+
+            data.forEach((produto, indice) => {
+
+                const nome = obterValor(produto, [
+
+                    "nome",
+                    "produto",
+                    "descricao",
+                    "nome_produto",
+                    "item"
+
+                ]) || "Produto sem nome";
+
+
+                const quantidade = obterNumero(
+                    obterValor(produto, [
+
+                        "quantidade",
+                        "quantidade_atual",
+                        "estoque_atual",
+                        "saldo",
+                        "quantidade_estoque"
+
+                    ])
+                );
+
+
+                const minimo = obterNumero(
+                    obterValor(produto, [
+
+                        "quantidade_minima",
+                        "estoque_minimo",
+                        "minimo",
+                        "quantidade_alerta",
+                        "limite_minimo"
+
+                    ])
+                );
+
+
+                const unidade = obterValor(produto, [
+
+                    "unidade",
+                    "unidade_medida"
+
+                ]) || "unidades";
+
+
+                const identificador = obterValor(produto, [
+                    "id",
+                    "uuid"
+                ]) || indice;
+
+
+                // ESTOQUE ZERADO
+
+                if (quantidade !== null && quantidade <= 0) {
+
+                    adicionarNotificacao({
+
+                        id: "estoque_zerado_" + identificador,
+
+                        titulo: "Produto sem estoque",
+
+                        descricao:
+                            `O produto "${nome}" está sem estoque. ` +
+                            "Verifique a necessidade de reposição.",
+
+                        tipo: "critico",
+
+                        icone: "🚨",
+
+                        etiqueta: "ESTOQUE ZERADO",
+
+                        urgente: true,
+
+                        data: produto.updated_at ||
+                              produto.created_at
+
+                    });
+
+                }
+
+
+                // ESTOQUE BAIXO
+
+                else if (
+                    quantidade !== null &&
+                    minimo !== null &&
+                    quantidade <= minimo
+                ) {
+
+                    adicionarNotificacao({
+
+                        id: "estoque_baixo_" + identificador,
+
+                        titulo: "Estoque próximo do fim",
+
+                        descricao:
+                            `O produto "${nome}" possui apenas ` +
+                            `${quantidade} ${unidade} disponíveis. ` +
+                            `O estoque mínimo configurado é de ` +
+                            `${minimo} ${unidade}. Recomenda-se planejar a reposição.`,
+
+                        tipo: "atencao",
+
+                        icone: "📦",
+
+                        etiqueta: "ESTOQUE BAIXO",
+
+                        urgente: false,
+
+                        data: produto.updated_at ||
+                              produto.created_at
+
+                    });
+
+                }
+
+
+                // PRODUTO PRÓXIMO DO VENCIMENTO
+
+                const validade = obterValor(produto, [
+
+                    "validade",
+                    "data_validade",
+                    "vencimento",
+                    "data_vencimento"
+
+                ]);
+
+
+                if (validade) {
+
+                    const dataValidade = new Date(validade);
+
+                    if (!isNaN(dataValidade.getTime())) {
+
+                        const hoje = new Date();
+
+                        hoje.setHours(0, 0, 0, 0);
+
+                        dataValidade.setHours(0, 0, 0, 0);
+
+
+                        const diferenca = Math.ceil(
+                            (dataValidade - hoje) /
+                            (1000 * 60 * 60 * 24)
+                        );
+
+
+                        if (diferenca < 0) {
+
+                            adicionarNotificacao({
+
+                                id: "produto_vencido_" + identificador,
+
+                                titulo: "Produto com validade vencida",
+
+                                descricao:
+                                    `O produto "${nome}" possui uma validade anterior à data atual. Verifique o registro e as condições de armazenamento.`,
+
+                                tipo: "critico",
+
+                                icone: "⚠️",
+
+                                etiqueta: "VALIDADE VENCIDA",
+
+                                urgente: true,
+
+                                data: validade
+
+                            });
+
+                        } else if (diferenca <= 30) {
+
+                            adicionarNotificacao({
+
+                                id: "produto_vencimento_" + identificador,
+
+                                titulo: "Produto próximo do vencimento",
+
+                                descricao:
+                                    `O produto "${nome}" possui validade em ` +
+                                    `${diferenca} dia(s). Confira o item.`,
+
+                                tipo: "atencao",
+
+                                icone: "📅",
+
+                                etiqueta: "ATENÇÃO À VALIDADE",
+
+                                urgente: false,
+
+                                data: validade
+
+                            });
+
+                        }
+
+                    }
+
+                }
+
+            });
+
+        }
+
+
+
+        // ==========================================
+        // NOTIFICAÇÕES GERAIS DO SISTEMA
+        // ==========================================
+
+        function carregarNotificacoesSistema() {
+
+            // Boas-vindas
+
+            adicionarNotificacao({
+
+                id: "sistema_bem_vindo",
+
+                titulo: "Bem-vindo ao AgroGestor+",
+
+                descricao:
+                    "Utilize o sistema para acompanhar sua propriedade, " +
+                    "organizar informações e gerenciar suas atividades rurais.",
+
+                tipo: "sistema",
+
+                icone: "🌱",
+
+                etiqueta: "SISTEMA",
+
+                data: usuarioAtual.created_at
+
+            });
+
+
+            // Lembrete de revisão de estoque
+
+            adicionarNotificacao({
+
+                id: "sistema_revisar_estoque",
+
+                titulo: "Mantenha seu estoque atualizado",
+
+                descricao:
+                    "Lembre-se de registrar entradas, saídas e alterações " +
+                    "nas quantidades dos produtos para manter seus alertas corretos.",
+
+                tipo: "sistema",
+
+                icone: "📋",
+
+                etiqueta: "LEMBRETE",
+
+                data: new Date().toISOString()
+
+            });
+
+
+            // Lembrete de organização
+
+            adicionarNotificacao({
+
+                id: "sistema_organizacao",
+
+                titulo: "Organize as informações da propriedade",
+
+                descricao:
+                    "Mantenha os dados da fazenda, dos animais e das lavouras " +
+                    "atualizados para acompanhar melhor sua propriedade.",
+
+                tipo: "sistema",
+
+                icone: "🏡",
+
+                etiqueta: "DICA",
+
+                data: new Date().toISOString()
+
+            });
+
+        }
+
+
+
+        // ==========================================
+        // ATUALIZAR RESUMO
+        // ==========================================
+
+        function atualizarResumo() {
+
+            const total = notificacoes.length;
+
+            const pendentes = notificacoes.filter(
+                n => !n.lida
+            ).length;
+
+            const urgentes = notificacoes.filter(
+                n => n.urgente
+            ).length;
+
+
+            document.getElementById(
+                "totalNotificacoes"
+            ).textContent = total;
+
+
+            document.getElementById(
+                "naoLidas"
+            ).textContent = pendentes;
+
+
+            document.getElementById(
+                "urgentes"
+            ).textContent = urgentes;
+
+        }
+
+
+
+        // ==========================================
+        // RENDERIZAR NOTIFICAÇÕES
+        // ==========================================
+
+        function renderizarNotificacoes() {
+
+            const lista = document.getElementById(
+                "listaNotificacoes"
+            );
+
+
+            atualizarResumo();
+
+
+            let filtradas = notificacoes;
+
+
+            if (filtroAtual === "nao-lidas") {
+
+                filtradas = notificacoes.filter(
+                    n => !n.lida
+                );
+
+            }
+
+
+            if (filtroAtual === "lidas") {
+
+                filtradas = notificacoes.filter(
+                    n => n.lida
+                );
+
+            }
+
+
+            // Ordenar por prioridade e data
+
+            filtradas.sort((a, b) => {
+
+                if (a.urgente !== b.urgente) {
+
+                    return Number(b.urgente) - Number(a.urgente);
+
+                }
+
+                return new Date(b.data) - new Date(a.data);
+
+            });
+
+
+            if (filtradas.length === 0) {
+
+                lista.innerHTML = `
+
+                    <div class="vazio">
+
+                        <div class="icone-vazio">🔔</div>
+
+                        <h3>Nenhuma notificação encontrada</h3>
+
+                        <p>
+                            Não há notificações nesta categoria no momento.
+                        </p>
+
+                    </div>
+
+                `;
+
+                return;
+
+            }
+
+
+            lista.innerHTML = "";
+
+
+            filtradas.forEach(notificacao => {
+
+                let classeIcone = "icone-sistema";
+
+                let classeEtiqueta = "etiqueta-sistema";
+
+
+                if (notificacao.tipo === "critico") {
+
+                    classeIcone = "icone-critico";
+                    classeEtiqueta = "etiqueta-urgente";
+
+                }
+
+                else if (notificacao.tipo === "atencao") {
+
+                    classeIcone = "icone-estoque";
+                    classeEtiqueta = "etiqueta-estoque";
+
+                }
+
+                else if (notificacao.tipo === "sucesso") {
+
+                    classeIcone = "icone-sucesso";
+                    classeEtiqueta = "etiqueta-sucesso";
+
+                }
+
+
+                const item = document.createElement("article");
+
+                item.className =
+                    "notificacao" +
+                    (!notificacao.lida ? " nao-lida" : "") +
+                    (notificacao.urgente ? " urgente" : "") +
+                    (notificacao.tipo === "atencao" ? " atencao" : "");
+
+
+                const icone = document.createElement("div");
+
+                icone.className =
+                    "icone-notificacao " + classeIcone;
+
+                icone.textContent = notificacao.icone;
+
+
+                const conteudo = document.createElement("div");
+
+                conteudo.className = "conteudo-notificacao";
+
+
+                const topo = document.createElement("div");
+
+                topo.className = "topo-notificacao";
+
+
+                const titulo = document.createElement("h3");
+
+                titulo.textContent = notificacao.titulo;
+
+
+                const horario = document.createElement("span");
+
+                horario.className = "horario";
+
+                horario.textContent = formatarData(notificacao.data);
+
+
+                topo.appendChild(titulo);
+
+                topo.appendChild(horario);
+
+
+                const descricao = document.createElement("p");
+
+                descricao.textContent = notificacao.descricao;
+
+
+                const etiqueta = document.createElement("span");
+
+                etiqueta.className =
+                    "etiqueta " + classeEtiqueta;
+
+                etiqueta.textContent = notificacao.etiqueta;
+
+
+                const acoes = document.createElement("div");
+
+                acoes.className = "acoes-notificacao";
+
+
+                if (!notificacao.lida) {
+
+                    const botao = document.createElement("button");
+
+                    botao.type = "button";
+
+                    botao.className = "botao-lida";
+
+                    botao.textContent = "Marcar como lida";
+
+                    botao.addEventListener("click", () => {
+
+                        marcarComoLida(notificacao.id);
+
+                    });
+
+                    acoes.appendChild(botao);
+
+                } else {
+
+                    const texto = document.createElement("span");
+
+                    texto.style.fontSize = "12px";
+
+                    texto.style.color = "#999";
+
+                    texto.textContent = "✓ Notificação lida";
+
+                    acoes.appendChild(texto);
+
+                }
+
+
+                if (!notificacao.lida) {
+
+                    const indicador = document.createElement("span");
+
+                    indicador.className = "indicador-nao-lida";
+
+                    indicador.title = "Não lida";
+
+                    acoes.appendChild(indicador);
+
+                }
+
+
+                conteudo.appendChild(topo);
+
+                conteudo.appendChild(descricao);
+
+                conteudo.appendChild(etiqueta);
+
+                conteudo.appendChild(acoes);
+
+
+                item.appendChild(icone);
+
+                item.appendChild(conteudo);
+
+
+                lista.appendChild(item);
+
+            });
+
+        }
+
+
+
+        // ==========================================
+        // MARCAR COMO LIDA
+        // ==========================================
+
+        function marcarComoLida(id) {
+
+            const notificacao = notificacoes.find(
+                n => n.id === id
+            );
+
+            if (!notificacao) return;
+
+
+            notificacao.lida = true;
+
+
+            const lidas = obterNotificacoesLidas();
+
+            if (!lidas.includes(id)) {
+
+                lidas.push(id);
+
+            }
+
+
+            salvarNotificacoesLidas(lidas);
+
+            renderizarNotificacoes();
+
+        }
+
+
+
+        // ==========================================
+        // MARCAR TODAS COMO LIDAS
+        // ==========================================
+
+        document
+            .getElementById("marcarTodas")
+            .addEventListener("click", function () {
+
+                notificacoes.forEach(n => {
+
+                    n.lida = true;
+
+                });
+
+
+                salvarNotificacoesLidas(
+                    notificacoes.map(n => n.id)
+                );
+
+
+                renderizarNotificacoes();
+
+            });
+
+
+
+        // ==========================================
+        // FILTROS
+        // ==========================================
+
+        document
+            .querySelectorAll(".filtro")
+            .forEach(botao => {
+
+                botao.addEventListener("click", function () {
+
+                    document
+                        .querySelectorAll(".filtro")
+                        .forEach(item => {
+
+                            item.classList.remove("ativo");
+
+                        });
+
+
+                    this.classList.add("ativo");
+
+
+                    filtroAtual = this.dataset.filtro;
+
+
+                    renderizarNotificacoes();
+
+                });
+
+            });
+
+
+
+        // ==========================================
+        // CARREGAR TODAS AS NOTIFICAÇÕES
+        // ==========================================
+
+        async function carregarNotificacoes() {
+
+            const lista = document.getElementById(
+                "listaNotificacoes"
+            );
+
+            lista.innerHTML = `
+                <div class="carregando">
+                    Atualizando notificações...
+                </div>
+            `;
+
+
+            notificacoes = [];
+
+
+            // Notificações gerais
+
+            carregarNotificacoesSistema();
+
+
+            // Notificações do estoque
+
+            await carregarNotificacoesEstoque();
+
+
+            // Atualizar tela
+
+            renderizarNotificacoes();
+
+        }
+
+
+
+        // ==========================================
+        // BOTÃO ATUALIZAR
+        // ==========================================
+
+        document
+            .getElementById("atualizarNotificacoes")
+            .addEventListener("click", async function () {
+
+                this.disabled = true;
+
+                this.textContent = "Atualizando...";
+
+
+                await carregarNotificacoes();
+
+
+                this.disabled = false;
+
+                this.textContent = "↻ Atualizar notificações";
+
+            });
+
+
+
+        // ==========================================
+        // VERIFICAR AUTENTICAÇÃO
+        // ==========================================
+
+        async function verificarUsuario() {
+
+            if (!db) {
+
+                document.getElementById(
+                    "listaNotificacoes"
+                ).innerHTML = `
+
+                    <div class="vazio">
+
+                        <div class="icone-vazio">⚠️</div>
+
+                        <h3>Erro de conexão</h3>
+
+                        <p>
+                            Não foi possível conectar ao Supabase.
+                            Confira o arquivo supabase.js.
+                        </p>
+
+                    </div>
+
+                `;
+
+                return false;
+
+            }
+
+
+            const { data, error } = await db.auth.getUser();
+
+
+            if (error || !data.user) {
+
+                window.location.href = "login.html";
+
+                return false;
+
+            }
+
+
+            usuarioAtual = data.user;
+
+            return true;
+
+        }
+
+
+
+        // ==========================================
+        // INICIALIZAÇÃO
+        // ==========================================
+
+        async function iniciarPagina() {
+
+            const autenticado = await verificarUsuario();
+
+            if (!autenticado) return;
+
+
+            await carregarNotificacoes();
+
+        }
+
+
+        iniciarPagina();
+
+    </script>
+
+</body>
+
+</html>

@@ -1,704 +1,1636 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lavoura - AgroGestor+</title>
 
-<style>
-:root {
-    --verde-principal: #398b2d;
-    --verde-escuro: #176321;
-    --verde-claro: #62ad3d;
-    --verde-fundo: #edf6e9;
-    --texto: #263326;
-    --cinza: #718071;
-    --borda: #e3ebdf;
-    --branco: #ffffff;
-}
+    <meta charset="UTF-8">
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-body {
-    background: #f2f5f1;
-    color: var(--texto);
-    padding-bottom: 85px;
-}
+    <title>Lavoura - AgroGestor+</title>
 
-.pagina {
-    width: 100%;
-    max-width: 430px;
-    min-height: 100vh;
-    margin: auto;
-    background: #f8faf7;
-    position: relative;
-}
+    <!-- SUPABASE -->
 
-/* CABEÇALHO */
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-header {
-    background: var(--verde-escuro);
-    color: white;
-    padding: 22px 18px 25px;
-    border-radius: 0 0 22px 22px;
-}
+    <script src="./supabase.js"></script>
 
-.topo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-}
 
-.voltar {
-    color: white;
-    text-decoration: none;
-    font-size: 25px;
-}
+    <style>
 
-.logo {
-    width: 43px;
-    height: 43px;
-    object-fit: contain;
-}
+        :root {
 
-.titulo h1 {
-    font-size: 21px;
-}
+            --verde-principal: #398b2d;
+            --verde-escuro: #176321;
+            --verde-claro: #62ad3d;
+            --verde-fundo: #edf6e9;
 
-.titulo p {
-    font-size: 12px;
-    opacity: .85;
-    margin-top: 4px;
-}
+            --texto: #263326;
+            --cinza: #718071;
 
-.conteudo {
-    padding: 18px;
-}
+            --borda: #e3ebdf;
+            --branco: #ffffff;
 
-.subtitulo {
-    font-size: 17px;
-    margin-bottom: 13px;
-    color: var(--texto);
-}
+            --vermelho: #c0392b;
+            --vermelho-fundo: #fff0f0;
 
-/* RESUMO */
+        }
 
-.resumo {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 23px;
-}
 
-.card-resumo {
-    background: white;
-    padding: 16px;
-    border-radius: 15px;
-    border: 1px solid var(--borda);
-    box-shadow: 0 3px 10px #00000008;
-}
+        * {
 
-.card-resumo .icone {
-    font-size: 23px;
-    margin-bottom: 9px;
-}
+            margin: 0;
+            padding: 0;
 
-.card-resumo span {
-    display: block;
-    font-size: 12px;
-    color: var(--cinza);
-}
+            box-sizing: border-box;
 
-.card-resumo strong {
-    display: block;
-    font-size: 23px;
-    color: var(--verde-escuro);
-    margin-top: 5px;
-}
+            font-family: Arial, sans-serif;
 
-/* FORMULÁRIO */
+        }
 
-.formulario {
-    background: white;
-    padding: 17px;
-    border-radius: 17px;
-    border: 1px solid var(--borda);
-    margin-bottom: 23px;
-    box-shadow: 0 3px 10px #00000008;
-}
 
-.formulario h2 {
-    font-size: 17px;
-    margin-bottom: 17px;
-}
+        body {
 
-.campo {
-    margin-bottom: 14px;
-}
+            background: #f2f5f1;
 
-.campo label {
-    display: block;
-    font-size: 13px;
-    font-weight: bold;
-    margin-bottom: 7px;
-}
+            color: var(--texto);
 
-.campo input,
-.campo select {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid var(--borda);
-    border-radius: 10px;
-    outline: none;
-    background: #fbfdf9;
-    color: var(--texto);
-    font-size: 14px;
-}
+            padding-bottom: 85px;
 
-.campo input:focus,
-.campo select:focus {
-    border-color: var(--verde-principal);
-}
+        }
 
-.linha {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-}
 
-.botao {
-    width: 100%;
-    padding: 14px;
-    background: var(--verde-principal);
-    color: white;
-    border: none;
-    border-radius: 11px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-}
+        .pagina {
 
-.botao:hover {
-    background: var(--verde-escuro);
-}
+            width: 100%;
 
-/* LISTA */
+            max-width: 430px;
 
-.lista {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
+            min-height: 100vh;
 
-.lavoura-card {
-    background: white;
-    padding: 16px;
-    border-radius: 15px;
-    border: 1px solid var(--borda);
-    box-shadow: 0 3px 10px #00000008;
-}
+            margin: auto;
 
-.lavoura-topo {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 12px;
-}
+            background: #f8faf7;
 
-.lavoura-nome {
-    font-size: 16px;
-    font-weight: bold;
-}
+            position: relative;
 
-.cultura-icone {
-    font-size: 25px;
-}
+        }
 
-.informacoes {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-}
 
-.info span {
-    display: block;
-    color: var(--cinza);
-    font-size: 11px;
-    margin-bottom: 4px;
-}
+        /* CABEÇALHO */
 
-.info strong {
-    font-size: 13px;
-}
+        header {
 
-.status {
-    display: inline-block;
-    margin-top: 13px;
-    padding: 6px 10px;
-    background: var(--verde-fundo);
-    color: var(--verde-escuro);
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: bold;
-}
+            background: var(--verde-escuro);
 
-.acoes {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 13px;
-}
+            color: white;
 
-.excluir {
-    border: none;
-    background: #fff0f0;
-    color: #c0392b;
-    padding: 8px 12px;
-    border-radius: 8px;
-    cursor: pointer;
-}
+            padding: 22px 18px 25px;
 
-.vazio {
-    text-align: center;
-    padding: 30px 15px;
-    background: white;
-    border-radius: 15px;
-    color: var(--cinza);
-    font-size: 13px;
-    border: 1px solid var(--borda);
-}
+            border-radius: 0 0 22px 22px;
 
-.vazio span {
-    display: block;
-    font-size: 35px;
-    margin-bottom: 10px;
-}
+        }
 
-/* MENU INFERIOR */
 
-.menu-inferior {
-    position: fixed;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100%;
-    max-width: 430px;
-    background: white;
-    border-top: 1px solid var(--borda);
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    padding: 10px 4px;
-    z-index: 10;
-}
+        .topo {
 
-.menu-inferior a {
-    text-decoration: none;
-    color: var(--cinza);
-    text-align: center;
-    font-size: 10px;
-}
+            display: flex;
 
-.menu-inferior a span {
-    display: block;
-    font-size: 21px;
-    margin-bottom: 4px;
-}
+            align-items: center;
 
-.menu-inferior a.ativo {
-    color: var(--verde-principal);
-    font-weight: bold;
-}
+            gap: 12px;
 
-footer {
-    text-align: center;
-    color: var(--cinza);
-    font-size: 11px;
-    padding: 20px;
-}
+        }
 
-@media (min-width: 500px) {
-    body {
-        padding-top: 20px;
-    }
 
-    .pagina {
-        border-radius: 18px;
-        overflow: hidden;
-        box-shadow: 0 4px 20px #00000012;
-    }
-}
-</style>
+        .voltar {
+
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 25px;
+
+        }
+
+
+        .logo {
+
+            width: 43px;
+
+            height: 43px;
+
+            object-fit: contain;
+
+        }
+
+
+        .titulo h1 {
+
+            font-size: 21px;
+
+        }
+
+
+        .titulo p {
+
+            font-size: 12px;
+
+            opacity: .85;
+
+            margin-top: 4px;
+
+        }
+
+
+        .conteudo {
+
+            padding: 18px;
+
+        }
+
+
+        .subtitulo {
+
+            font-size: 17px;
+
+            margin-bottom: 13px;
+
+            color: var(--texto);
+
+        }
+
+
+        /* MENSAGENS */
+
+        .mensagem {
+
+            display: none;
+
+            padding: 12px;
+
+            border-radius: 9px;
+
+            font-size: 13px;
+
+            margin-bottom: 15px;
+
+            line-height: 1.5;
+
+        }
+
+
+        .mensagem.sucesso {
+
+            display: block;
+
+            background: #e7f5e5;
+
+            color: var(--verde-escuro);
+
+        }
+
+
+        .mensagem.erro {
+
+            display: block;
+
+            background: var(--vermelho-fundo);
+
+            color: var(--vermelho);
+
+        }
+
+
+        /* RESUMO */
+
+        .resumo {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 12px;
+
+            margin-bottom: 23px;
+
+        }
+
+
+        .card-resumo {
+
+            background: white;
+
+            padding: 16px;
+
+            border-radius: 15px;
+
+            border: 1px solid var(--borda);
+
+            box-shadow: 0 3px 10px #00000008;
+
+        }
+
+
+        .card-resumo .icone {
+
+            font-size: 23px;
+
+            margin-bottom: 9px;
+
+        }
+
+
+        .card-resumo span {
+
+            display: block;
+
+            font-size: 12px;
+
+            color: var(--cinza);
+
+        }
+
+
+        .card-resumo strong {
+
+            display: block;
+
+            font-size: 23px;
+
+            color: var(--verde-escuro);
+
+            margin-top: 5px;
+
+        }
+
+
+        /* FORMULÁRIO */
+
+        .formulario {
+
+            background: white;
+
+            padding: 17px;
+
+            border-radius: 17px;
+
+            border: 1px solid var(--borda);
+
+            margin-bottom: 23px;
+
+            box-shadow: 0 3px 10px #00000008;
+
+        }
+
+
+        .formulario h2 {
+
+            font-size: 17px;
+
+            margin-bottom: 17px;
+
+        }
+
+
+        .campo {
+
+            margin-bottom: 14px;
+
+        }
+
+
+        .campo label {
+
+            display: block;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            margin-bottom: 7px;
+
+        }
+
+
+        .campo input,
+
+        .campo select {
+
+            width: 100%;
+
+            padding: 12px;
+
+            border: 1px solid var(--borda);
+
+            border-radius: 10px;
+
+            outline: none;
+
+            background: #fbfdf9;
+
+            color: var(--texto);
+
+            font-size: 14px;
+
+        }
+
+
+        .campo input:focus,
+
+        .campo select:focus {
+
+            border-color: var(--verde-principal);
+
+        }
+
+
+        .linha {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 10px;
+
+        }
+
+
+        .botao {
+
+            width: 100%;
+
+            padding: 14px;
+
+            background: var(--verde-principal);
+
+            color: white;
+
+            border: none;
+
+            border-radius: 11px;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: .2s;
+
+        }
+
+
+        .botao:hover {
+
+            background: var(--verde-escuro);
+
+        }
+
+
+        .botao:disabled {
+
+            opacity: .6;
+
+            cursor: not-allowed;
+
+        }
+
+
+        /* LISTA */
+
+        .lista {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 12px;
+
+        }
+
+
+        .lavoura-card {
+
+            background: white;
+
+            padding: 16px;
+
+            border-radius: 15px;
+
+            border: 1px solid var(--borda);
+
+            box-shadow: 0 3px 10px #00000008;
+
+        }
+
+
+        .lavoura-topo {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .lavoura-nome {
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+        }
+
+
+        .cultura-icone {
+
+            font-size: 25px;
+
+        }
+
+
+        .informacoes {
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 12px;
+
+        }
+
+
+        .info span {
+
+            display: block;
+
+            color: var(--cinza);
+
+            font-size: 11px;
+
+            margin-bottom: 4px;
+
+        }
+
+
+        .info strong {
+
+            font-size: 13px;
+
+            overflow-wrap: anywhere;
+
+        }
+
+
+        .status {
+
+            display: inline-block;
+
+            margin-top: 13px;
+
+            padding: 6px 10px;
+
+            background: var(--verde-fundo);
+
+            color: var(--verde-escuro);
+
+            border-radius: 20px;
+
+            font-size: 11px;
+
+            font-weight: bold;
+
+        }
+
+
+        .status.colhida {
+
+            background: #e5f0ff;
+
+            color: #2865a4;
+
+        }
+
+
+        .status.planejada {
+
+            background: #fff6df;
+
+            color: #966600;
+
+        }
+
+
+        .acoes {
+
+            display: flex;
+
+            justify-content: flex-end;
+
+            margin-top: 13px;
+
+        }
+
+
+        .excluir {
+
+            border: none;
+
+            background: #fff0f0;
+
+            color: #c0392b;
+
+            padding: 8px 12px;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+        }
+
+
+        .excluir:hover {
+
+            background: #ffe0e0;
+
+        }
+
+
+        .vazio {
+
+            text-align: center;
+
+            padding: 30px 15px;
+
+            background: white;
+
+            border-radius: 15px;
+
+            color: var(--cinza);
+
+            font-size: 13px;
+
+            border: 1px solid var(--borda);
+
+            line-height: 1.6;
+
+        }
+
+
+        .vazio span {
+
+            display: block;
+
+            font-size: 35px;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .carregando {
+
+            text-align: center;
+
+            padding: 25px;
+
+            color: var(--cinza);
+
+            font-size: 13px;
+
+        }
+
+
+        /* MENU INFERIOR */
+
+        .menu-inferior {
+
+            position: fixed;
+
+            bottom: 0;
+
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            width: 100%;
+
+            max-width: 430px;
+
+            background: white;
+
+            border-top: 1px solid var(--borda);
+
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            padding: 10px 4px;
+
+            z-index: 10;
+
+        }
+
+
+        .menu-inferior a {
+
+            text-decoration: none;
+
+            color: var(--cinza);
+
+            text-align: center;
+
+            font-size: 10px;
+
+        }
+
+
+        .menu-inferior a span {
+
+            display: block;
+
+            font-size: 21px;
+
+            margin-bottom: 4px;
+
+        }
+
+
+        .menu-inferior a.ativo {
+
+            color: var(--verde-principal);
+
+            font-weight: bold;
+
+        }
+
+
+        footer {
+
+            text-align: center;
+
+            color: var(--cinza);
+
+            font-size: 11px;
+
+            padding: 20px;
+
+        }
+
+
+        @media (min-width: 500px) {
+
+            body {
+
+                padding-top: 20px;
+
+            }
+
+
+            .pagina {
+
+                border-radius: 18px;
+
+                overflow: hidden;
+
+                box-shadow: 0 4px 20px #00000012;
+
+            }
+
+        }
+
+    </style>
+
 </head>
+
 
 <body>
 
+
 <div class="pagina">
 
-<header>
-    <div class="topo">
-        <a href="principal.html" class="voltar">←</a>
 
-        <img src="./AgroGestor2.png"
-             class="logo"
-             alt="AgroGestor+">
+    <!-- CABEÇALHO -->
 
-        <div class="titulo">
-            <h1>Minha Lavoura</h1>
-            <p>Gerenciamento da produção agrícola</p>
-        </div>
-    </div>
-</header>
+    <header>
 
-<main class="conteudo">
+        <div class="topo">
 
-    <!-- RESUMO -->
+            <a href="principal.html" class="voltar">←</a>
 
-    <h2 class="subtitulo">Resumo da produção</h2>
+            <img
+                src="./AgroGestor.png"
+                class="logo"
+                alt="AgroGestor+"
+            >
 
-    <section class="resumo">
+            <div class="titulo">
 
-        <div class="card-resumo">
-            <div class="icone">🌱</div>
-            <span>Lavouras cadastradas</span>
-            <strong id="totalLavouras">0</strong>
-        </div>
+                <h1>Minha Lavoura</h1>
 
-        <div class="card-resumo">
-            <div class="icone">🌾</div>
-            <span>Área plantada</span>
-            <strong id="areaTotal">0 ha</strong>
-        </div>
+                <p>Gerenciamento da produção agrícola</p>
 
-        <div class="card-resumo">
-            <div class="icone">🚜</div>
-            <span>Em andamento</span>
-            <strong id="emAndamento">0</strong>
-        </div>
-
-        <div class="card-resumo">
-            <div class="icone">🧺</div>
-            <span>Colhidas</span>
-            <strong id="colhidas">0</strong>
-        </div>
-
-    </section>
-
-    <!-- CADASTRO -->
-
-    <section class="formulario">
-
-        <h2>🌱 Cadastrar nova lavoura</h2>
-
-        <form id="formLavoura">
-
-            <div class="campo">
-                <label for="nome">Nome da cultura</label>
-                <select id="nome" required>
-                    <option value="">Selecione a cultura</option>
-                    <option value="Milho">🌽 Milho</option>
-                    <option value="Soja">🫘 Soja</option>
-                    <option value="Feijão">🫘 Feijão</option>
-                    <option value="Arroz">🌾 Arroz</option>
-                    <option value="Mandioca">🥔 Mandioca</option>
-                    <option value="Sorgo">🌱 Sorgo</option>
-                    <option value="Algodão">🌿 Algodão</option>
-                    <option value="Outra">Outra</option>
-                </select>
             </div>
 
-            <div class="campo">
-                <label for="variedade">Variedade / Tipo</label>
-                <input type="text"
-                       id="variedade"
-                       placeholder="Ex: Milho híbrido"
-                       required>
+        </div>
+
+    </header>
+
+
+
+    <main class="conteudo">
+
+
+        <div id="mensagem" class="mensagem"></div>
+
+
+        <!-- RESUMO -->
+
+        <h2 class="subtitulo">Resumo da produção</h2>
+
+
+        <section class="resumo">
+
+
+            <div class="card-resumo">
+
+                <div class="icone">🌱</div>
+
+                <span>Lavouras cadastradas</span>
+
+                <strong id="totalLavouras">0</strong>
+
             </div>
 
-            <div class="campo">
-                <label for="talhao">Nome do talhão ou área</label>
-                <input type="text"
-                       id="talhao"
-                       placeholder="Ex: Talhão 01"
-                       required>
+
+            <div class="card-resumo">
+
+                <div class="icone">🌾</div>
+
+                <span>Área plantada</span>
+
+                <strong id="areaTotal">0 ha</strong>
+
             </div>
 
-            <div class="campo">
-                <label for="area">Área plantada (hectares)</label>
-                <input type="number"
-                       id="area"
-                       placeholder="Ex: 5"
-                       min="0.01"
-                       step="0.01"
-                       required>
+
+            <div class="card-resumo">
+
+                <div class="icone">🚜</div>
+
+                <span>Em andamento</span>
+
+                <strong id="emAndamento">0</strong>
+
             </div>
 
-            <div class="linha">
+
+            <div class="card-resumo">
+
+                <div class="icone">🧺</div>
+
+                <span>Colhidas</span>
+
+                <strong id="colhidas">0</strong>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- CADASTRO -->
+
+        <section class="formulario">
+
+            <h2>🌱 Cadastrar nova lavoura</h2>
+
+
+            <form id="formLavoura">
+
 
                 <div class="campo">
-                    <label for="plantio">Data do plantio</label>
-                    <input type="date"
-                           id="plantio"
-                           required>
+
+                    <label for="nome">Nome da cultura</label>
+
+                    <select id="nome" required>
+
+                        <option value="">Selecione a cultura</option>
+
+                        <option value="Milho">🌽 Milho</option>
+
+                        <option value="Soja">🫘 Soja</option>
+
+                        <option value="Feijão">🫘 Feijão</option>
+
+                        <option value="Arroz">🌾 Arroz</option>
+
+                        <option value="Mandioca">🥔 Mandioca</option>
+
+                        <option value="Sorgo">🌱 Sorgo</option>
+
+                        <option value="Algodão">🌿 Algodão</option>
+
+                        <option value="Outra">Outra</option>
+
+                    </select>
+
                 </div>
+
+
 
                 <div class="campo">
-                    <label for="colheita">Previsão de colheita</label>
-                    <input type="date"
-                           id="colheita"
-                           required>
+
+                    <label for="variedade">Variedade / Tipo</label>
+
+                    <input
+                        type="text"
+                        id="variedade"
+                        placeholder="Ex: Milho híbrido"
+                        maxlength="120"
+                        required
+                    >
+
                 </div>
 
+
+
+                <div class="campo">
+
+                    <label for="talhao">Nome do talhão ou área</label>
+
+                    <input
+                        type="text"
+                        id="talhao"
+                        placeholder="Ex: Talhão 01"
+                        maxlength="120"
+                        required
+                    >
+
+                </div>
+
+
+
+                <div class="campo">
+
+                    <label for="area">Área plantada (hectares)</label>
+
+                    <input
+                        type="number"
+                        id="area"
+                        placeholder="Ex: 5"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+
+                </div>
+
+
+
+                <div class="linha">
+
+
+                    <div class="campo">
+
+                        <label for="plantio">Data do plantio</label>
+
+                        <input
+                            type="date"
+                            id="plantio"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label for="colheita">Previsão de colheita</label>
+
+                        <input
+                            type="date"
+                            id="colheita"
+                            required
+                        >
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="campo">
+
+                    <label for="status">Situação da lavoura</label>
+
+                    <select id="status" required>
+
+                        <option value="Planejada">Planejada</option>
+
+                        <option value="Em andamento">Em andamento</option>
+
+                        <option value="Colhida">Colhida</option>
+
+                    </select>
+
+                </div>
+
+
+
+                <button
+                    type="submit"
+                    class="botao"
+                    id="botaoCadastrar"
+                >
+
+                    + Cadastrar lavoura
+
+                </button>
+
+
+            </form>
+
+        </section>
+
+
+
+        <!-- LISTAGEM -->
+
+        <h2 class="subtitulo">Minhas lavouras</h2>
+
+
+        <section class="lista" id="listaLavouras">
+
+            <div class="carregando">
+                Carregando suas lavouras...
             </div>
 
-            <div class="campo">
-                <label for="status">Situação da lavoura</label>
-                <select id="status" required>
-                    <option value="Planejada">Planejada</option>
-                    <option value="Em andamento">Em andamento</option>
-                    <option value="Colhida">Colhida</option>
-                </select>
-            </div>
+        </section>
 
-            <button type="submit" class="botao">
-                + Cadastrar lavoura
-            </button>
 
-        </form>
+    </main>
 
-    </section>
 
-    <!-- LISTAGEM -->
 
-    <h2 class="subtitulo">Minhas lavouras</h2>
+    <footer>
 
-    <section class="lista" id="listaLavouras">
+        AgroGestor+ • Sua fazenda na palma da mão
 
-    </section>
+    </footer>
 
-</main>
 
-<footer>
-    AgroGestor+ • Sua fazenda na palma da mão
-</footer>
 
-<!-- MENU -->
+    <!-- MENU -->
 
-<nav class="menu-inferior">
+    <nav class="menu-inferior">
 
-    <a href="principal.html">
-        <span>🏠</span>
-        Início
-    </a>
 
-    <a href="rebanho.html">
-        <span>🐄</span>
-        Rebanho
-    </a>
+        <a href="principal.html">
 
-    <a href="lavoura.html" class="ativo">
-        <span>🌱</span>
-        Lavoura
-    </a>
+            <span>🏠</span>
 
-    <a href="maquinas.html">
-        <span>🚜</span>
-        Máquinas
-    </a>
+            Início
 
-</nav>
+        </a>
+
+
+        <a href="rebanho.html">
+
+            <span>🐄</span>
+
+            Rebanho
+
+        </a>
+
+
+        <a href="lavoura.html" class="ativo">
+
+            <span>🌱</span>
+
+            Lavoura
+
+        </a>
+
+
+        <a href="maquinas.html">
+
+            <span>🚜</span>
+
+            Máquinas
+
+        </a>
+
+
+    </nav>
+
 
 </div>
 
+
+
 <script>
 
-const CHAVE = "agro_lavouras";
 
-let lavouras = JSON.parse(
-    localStorage.getItem(CHAVE) || "[]"
-);
+// ==========================================
+// CONEXÃO COM SUPABASE
+// ==========================================
+
+const db = window.agroSupabase;
+
+let usuarioAtual = null;
+
+let lavouras = [];
 
 const form = document.getElementById("formLavoura");
 
-function salvar() {
-    localStorage.setItem(
-        CHAVE,
-        JSON.stringify(lavouras)
-    );
+const lista = document.getElementById("listaLavouras");
+
+const botaoCadastrar = document.getElementById("botaoCadastrar");
+
+
+
+// ==========================================
+// MENSAGENS
+// ==========================================
+
+function mostrarMensagem(texto, tipo) {
+
+    const mensagem = document.getElementById("mensagem");
+
+    mensagem.textContent = texto;
+
+    mensagem.className = "mensagem " + tipo;
+
+    mensagem.style.display = "block";
+
+    setTimeout(() => {
+
+        mensagem.style.display = "none";
+
+    }, 5000);
+
 }
 
-function atualizarResumo() {
 
-    document.getElementById("totalLavouras")
-        .textContent = lavouras.length;
 
-    const area = lavouras.reduce(
-        (total, item) => total + Number(item.area),
-        0
-    );
+// ==========================================
+// VERIFICAR AUTENTICAÇÃO
+// ==========================================
 
-    document.getElementById("areaTotal")
-        .textContent = area.toLocaleString("pt-BR") + " ha";
+async function verificarUsuario() {
 
-    document.getElementById("emAndamento")
-        .textContent = lavouras.filter(
-            item => item.status === "Em andamento"
-        ).length;
+    if (!db) {
 
-    document.getElementById("colhidas")
-        .textContent = lavouras.filter(
-            item => item.status === "Colhida"
-        ).length;
-}
+        mostrarMensagem(
+            "Não foi possível conectar ao Supabase. Verifique o arquivo supabase.js.",
+            "erro"
+        );
 
-function iconeCultura(nome) {
-
-    const icones = {
-        "Milho": "🌽",
-        "Soja": "🫘",
-        "Feijão": "🫘",
-        "Arroz": "🌾",
-        "Mandioca": "🥔",
-        "Sorgo": "🌱",
-        "Algodão": "🌿",
-        "Outra": "🌱"
-    };
-
-    return icones[nome] || "🌱";
-}
-
-function exibirLavouras() {
-
-    const lista = document.getElementById("listaLavouras");
-
-    lista.innerHTML = "";
-
-    if (lavouras.length === 0) {
-
-        lista.innerHTML = `
-            <div class="vazio">
-                <span>🌱</span>
-                Nenhuma lavoura cadastrada ainda.
-                <br>Cadastre sua primeira plantação!
-            </div>
-        `;
-
-    } else {
-
-        lavouras.forEach((item, index) => {
-
-            const card = document.createElement("article");
-            card.className = "lavoura-card";
-
-            const topo = document.createElement("div");
-            topo.className = "lavoura-topo";
-
-            const nome = document.createElement("div");
-            nome.className = "lavoura-nome";
-            nome.textContent = item.nome;
-
-            const icone = document.createElement("span");
-            icone.className = "cultura-icone";
-            icone.textContent = iconeCultura(item.nome);
-
-            topo.append(nome, icone);
-
-            const informacoes = document.createElement("div");
-            informacoes.className = "informacoes";
-
-            const dados = [
-                ["Variedade", item.variedade],
-                ["Talhão", item.talhao],
-                ["Área", Number(item.area).toLocaleString("pt-BR") + " ha"],
-                ["Plantio", formatarData(item.plantio)],
-                ["Previsão de colheita", formatarData(item.colheita)]
-            ];
-
-            dados.forEach(([titulo, valor]) => {
-
-                const info = document.createElement("div");
-                info.className = "info";
-
-                const label = document.createElement("span");
-                label.textContent = titulo;
-
-                const strong = document.createElement("strong");
-                strong.textContent = valor;
-
-                info.append(label, strong);
-                informacoes.appendChild(info);
-            });
-
-            const status = document.createElement("span");
-            status.className = "status";
-            status.textContent = "● " + item.status;
-
-            const acoes = document.createElement("div");
-            acoes.className = "acoes";
-
-            const excluir = document.createElement("button");
-            excluir.className = "excluir";
-            excluir.textContent = "Excluir";
-
-            excluir.addEventListener("click", () => {
-                removerLavoura(index);
-            });
-
-            acoes.appendChild(excluir);
-
-            card.append(
-                topo,
-                informacoes,
-                status,
-                acoes
-            );
-
-            lista.appendChild(card);
-
-        });
+        return false;
 
     }
 
-    atualizarResumo();
+
+    const { data, error } = await db.auth.getUser();
+
+
+    if (error || !data.user) {
+
+        window.location.href = "login.html";
+
+        return false;
+
+    }
+
+
+    usuarioAtual = data.user;
+
+    return true;
+
 }
+
+
+
+// ==========================================
+// CARREGAR LAVOURAS DO SUPABASE
+// ==========================================
+
+async function carregarLavouras() {
+
+    lista.innerHTML = `
+        <div class="carregando">
+            Buscando lavouras cadastradas...
+        </div>
+    `;
+
+
+    const { data, error } = await db
+
+        .from("lavouras")
+
+        .select("*")
+
+        .eq("user_id", usuarioAtual.id)
+
+        .order("created_at", { ascending: false });
+
+
+    if (error) {
+
+        console.error("Erro ao carregar lavouras:", error);
+
+        lista.innerHTML = `
+            <div class="vazio">
+
+                <span>⚠️</span>
+
+                Não foi possível carregar as lavouras.
+
+                <br><br>
+
+                Verifique a tabela lavouras e as permissões do Supabase.
+
+            </div>
+        `;
+
+        mostrarMensagem(
+            "Erro ao consultar as lavouras: " + error.message,
+            "erro"
+        );
+
+        return;
+
+    }
+
+
+    lavouras = data || [];
+
+    exibirLavouras();
+
+}
+
+
+
+// ==========================================
+// SALVAR LAVOURA NO SUPABASE
+// ==========================================
+
+async function cadastrarLavoura(novaLavoura) {
+
+    const { data, error } = await db
+
+        .from("lavouras")
+
+        .insert({
+
+            user_id: usuarioAtual.id,
+
+            nome: novaLavoura.nome,
+
+            variedade: novaLavoura.variedade,
+
+            talhao: novaLavoura.talhao,
+
+            area: novaLavoura.area,
+
+            plantio: novaLavoura.plantio,
+
+            colheita: novaLavoura.colheita,
+
+            status: novaLavoura.status
+
+        })
+
+        .select()
+
+        .single();
+
+
+    if (error) {
+
+        console.error("Erro ao cadastrar lavoura:", error);
+
+        throw error;
+
+    }
+
+
+    return data;
+
+}
+
+
+
+// ==========================================
+// ATUALIZAR RESUMO
+// ==========================================
+
+function atualizarResumo() {
+
+
+    document.getElementById("totalLavouras")
+
+        .textContent = lavouras.length;
+
+
+    const area = lavouras.reduce(
+
+        (total, item) => total + Number(item.area || 0),
+
+        0
+
+    );
+
+
+    document.getElementById("areaTotal")
+
+        .textContent = area.toLocaleString("pt-BR") + " ha";
+
+
+    document.getElementById("emAndamento")
+
+        .textContent = lavouras.filter(
+
+            item => item.status === "Em andamento"
+
+        ).length;
+
+
+    document.getElementById("colhidas")
+
+        .textContent = lavouras.filter(
+
+            item => item.status === "Colhida"
+
+        ).length;
+
+}
+
+
+
+// ==========================================
+// ÍCONE DA CULTURA
+// ==========================================
+
+function iconeCultura(nome) {
+
+
+    const icones = {
+
+        "Milho": "🌽",
+
+        "Soja": "🫘",
+
+        "Feijão": "🫘",
+
+        "Arroz": "🌾",
+
+        "Mandioca": "🥔",
+
+        "Sorgo": "🌱",
+
+        "Algodão": "🌿",
+
+        "Outra": "🌱"
+
+    };
+
+
+    return icones[nome] || "🌱";
+
+}
+
+
+
+// ==========================================
+// FORMATAR DATA
+// ==========================================
 
 function formatarData(data) {
 
     if (!data) return "-";
 
+
     const partes = data.split("-");
 
+
     return `${partes[2]}/${partes[1]}/${partes[0]}`;
+
 }
 
-function removerLavoura(index) {
 
-    if (confirm("Deseja excluir esta lavoura?")) {
 
-        lavouras.splice(index, 1);
+// ==========================================
+// EXIBIR LAVOURAS
+// ==========================================
 
-        salvar();
-        exibirLavouras();
+function exibirLavouras() {
+
+
+    lista.innerHTML = "";
+
+
+    if (lavouras.length === 0) {
+
+
+        lista.innerHTML = `
+
+            <div class="vazio">
+
+                <span>🌱</span>
+
+                Nenhuma lavoura cadastrada ainda.
+
+                <br>
+
+                Cadastre sua primeira plantação!
+
+            </div>
+
+        `;
+
+
+    } else {
+
+
+        lavouras.forEach(item => {
+
+
+            const card = document.createElement("article");
+
+            card.className = "lavoura-card";
+
+
+            // TOPO
+
+            const topo = document.createElement("div");
+
+            topo.className = "lavoura-topo";
+
+
+            const nome = document.createElement("div");
+
+            nome.className = "lavoura-nome";
+
+            nome.textContent = item.nome;
+
+
+            const icone = document.createElement("span");
+
+            icone.className = "cultura-icone";
+
+            icone.textContent = iconeCultura(item.nome);
+
+
+            topo.append(nome, icone);
+
+
+
+            // INFORMAÇÕES
+
+            const informacoes = document.createElement("div");
+
+            informacoes.className = "informacoes";
+
+
+            const dados = [
+
+                ["Variedade", item.variedade],
+
+                ["Talhão", item.talhao],
+
+                [
+
+                    "Área",
+
+                    Number(item.area).toLocaleString("pt-BR") + " ha"
+
+                ],
+
+                ["Plantio", formatarData(item.plantio)],
+
+                [
+
+                    "Previsão de colheita",
+
+                    formatarData(item.colheita)
+
+                ]
+
+            ];
+
+
+            dados.forEach(([titulo, valor]) => {
+
+
+                const info = document.createElement("div");
+
+                info.className = "info";
+
+
+                const label = document.createElement("span");
+
+                label.textContent = titulo;
+
+
+                const strong = document.createElement("strong");
+
+                strong.textContent = valor ?? "-";
+
+
+                info.append(label, strong);
+
+                informacoes.appendChild(info);
+
+
+            });
+
+
+
+            // STATUS
+
+            const status = document.createElement("span");
+
+            status.className = "status";
+
+
+            if (item.status === "Colhida") {
+
+                status.classList.add("colhida");
+
+            }
+
+            if (item.status === "Planejada") {
+
+                status.classList.add("planejada");
+
+            }
+
+
+            status.textContent = "● " + item.status;
+
+
+
+            // AÇÕES
+
+            const acoes = document.createElement("div");
+
+            acoes.className = "acoes";
+
+
+            const excluir = document.createElement("button");
+
+            excluir.className = "excluir";
+
+            excluir.textContent = "Excluir";
+
+
+            excluir.addEventListener("click", () => {
+
+                removerLavoura(item.id);
+
+            });
+
+
+            acoes.appendChild(excluir);
+
+
+
+            card.append(
+
+                topo,
+
+                informacoes,
+
+                status,
+
+                acoes
+
+            );
+
+
+            lista.appendChild(card);
+
+
+        });
 
     }
+
+
+    atualizarResumo();
+
 }
 
-form.addEventListener("submit", function(event) {
+
+
+// ==========================================
+// EXCLUIR LAVOURA DO SUPABASE
+// ==========================================
+
+async function removerLavoura(id) {
+
+
+    const confirmar = confirm(
+
+        "Deseja realmente excluir esta lavoura? Esta ação não poderá ser desfeita."
+
+    );
+
+
+    if (!confirmar) return;
+
+
+    const { error } = await db
+
+        .from("lavouras")
+
+        .delete()
+
+        .eq("id", id)
+
+        .eq("user_id", usuarioAtual.id);
+
+
+    if (error) {
+
+        console.error("Erro ao excluir lavoura:", error);
+
+        mostrarMensagem(
+
+            "Não foi possível excluir a lavoura: " + error.message,
+
+            "erro"
+
+        );
+
+        return;
+
+    }
+
+
+    lavouras = lavouras.filter(
+
+        item => item.id !== id
+
+    );
+
+
+    exibirLavouras();
+
+
+    mostrarMensagem(
+
+        "Lavoura excluída com sucesso!",
+
+        "sucesso"
+
+    );
+
+}
+
+
+
+// ==========================================
+// FORMULÁRIO DE CADASTRO
+// ==========================================
+
+form.addEventListener("submit", async function(event) {
+
 
     event.preventDefault();
 
+
+    if (!usuarioAtual) {
+
+        mostrarMensagem(
+
+            "Você precisa estar conectado para cadastrar uma lavoura.",
+
+            "erro"
+
+        );
+
+        return;
+
+    }
+
+
     const novaLavoura = {
 
-        id: Date.now(),
 
         nome: document.getElementById("nome").value,
 
-        variedade: document.getElementById("variedade").value,
+        variedade: document.getElementById("variedade").value.trim(),
 
-        talhao: document.getElementById("talhao").value,
+        talhao: document.getElementById("talhao").value.trim(),
 
         area: Number(document.getElementById("area").value),
 
@@ -710,31 +1642,140 @@ form.addEventListener("submit", function(event) {
 
     };
 
-    if (novaLavoura.colheita < novaLavoura.plantio) {
-        alert("A previsão de colheita não pode ser anterior ao plantio.");
+
+    // VALIDAÇÕES
+
+    if (!novaLavoura.nome || !novaLavoura.variedade || !novaLavoura.talhao) {
+
+        mostrarMensagem(
+
+            "Preencha todos os campos obrigatórios.",
+
+            "erro"
+
+        );
+
         return;
+
     }
 
-    lavouras.push(novaLavoura);
 
-    salvar();
+    if (!Number.isFinite(novaLavoura.area) || novaLavoura.area <= 0) {
 
-    exibirLavouras();
+        mostrarMensagem(
 
-    form.reset();
+            "Informe uma área válida.",
 
-    alert("Lavoura cadastrada com sucesso!");
+            "erro"
 
-    window.scrollTo({
-        top: document.body.scrollHeight,
-        behavior: "smooth"
-    });
+        );
+
+        return;
+
+    }
+
+
+    if (novaLavoura.colheita < novaLavoura.plantio) {
+
+        mostrarMensagem(
+
+            "A previsão de colheita não pode ser anterior ao plantio.",
+
+            "erro"
+
+        );
+
+        return;
+
+    }
+
+
+    botaoCadastrar.disabled = true;
+
+    botaoCadastrar.textContent = "Salvando no Supabase...";
+
+
+    try {
+
+
+        await cadastrarLavoura(novaLavoura);
+
+
+        form.reset();
+
+
+        await carregarLavouras();
+
+
+        mostrarMensagem(
+
+            "Lavoura cadastrada e salva na nuvem com sucesso!",
+
+            "sucesso"
+
+        );
+
+
+        window.scrollTo({
+
+            top: 0,
+
+            behavior: "smooth"
+
+        });
+
+
+    } catch (error) {
+
+
+        mostrarMensagem(
+
+            "Erro ao salvar lavoura: " + error.message,
+
+            "erro"
+
+        );
+
+
+    } finally {
+
+
+        botaoCadastrar.disabled = false;
+
+        botaoCadastrar.textContent = "+ Cadastrar lavoura";
+
+
+    }
 
 });
 
-exibirLavouras();
+
+
+// ==========================================
+// INICIALIZAÇÃO
+// ==========================================
+
+async function iniciarPagina() {
+
+
+    const autenticado = await verificarUsuario();
+
+
+    if (!autenticado) return;
+
+
+    await carregarLavouras();
+
+
+}
+
+
+iniciarPagina();
+
 
 </script>
 
+
 </body>
+
 </html>

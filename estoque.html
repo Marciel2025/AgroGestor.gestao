@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Estoque - AgroGestor+</title>
 
 <style>
+
 :root {
     --verde-principal: #07852f;
     --verde-escuro: #176321;
@@ -93,7 +96,8 @@ header p {
     font-size: 18px;
 }
 
-.formulario, .produto-card {
+.formulario,
+.produto-card {
     background: white;
     padding: 17px;
     border-radius: 15px;
@@ -112,7 +116,9 @@ header p {
     margin-bottom: 7px;
 }
 
-.campo input, .campo select, .campo textarea {
+.campo input,
+.campo select,
+.campo textarea {
     width: 100%;
     padding: 12px;
     border: 1px solid var(--borda);
@@ -122,7 +128,8 @@ header p {
     background: white;
 }
 
-.campo input:focus, .campo select:focus,
+.campo input:focus,
+.campo select:focus,
 .campo textarea:focus {
     border-color: var(--verde-principal);
 }
@@ -144,6 +151,11 @@ header p {
     cursor: pointer;
 }
 
+.btn-principal:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
 .produto-card h3 {
     color: var(--verde-escuro);
     font-size: 17px;
@@ -154,6 +166,7 @@ header p {
     font-size: 13px;
     color: #555;
     line-height: 1.8;
+    overflow-wrap: anywhere;
 }
 
 .status {
@@ -186,7 +199,10 @@ header p {
     margin-top: 14px;
 }
 
-.btn-editar, .btn-excluir, .btn-entrada, .btn-saida {
+.btn-editar,
+.btn-excluir,
+.btn-entrada,
+.btn-saida {
     flex: 1;
     border: none;
     padding: 10px 5px;
@@ -232,6 +248,33 @@ header p {
     border-radius: 9px;
     background: white;
     margin-bottom: 14px;
+    font-size: 14px;
+}
+
+.mensagem {
+    display: none;
+    padding: 12px;
+    border-radius: 9px;
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+.mensagem.sucesso {
+    display: block;
+    background: #e2f5e6;
+    color: #176321;
+}
+
+.mensagem.erro {
+    display: block;
+    background: #ffe9e9;
+    color: #c62828;
+}
+
+.carregando {
+    text-align: center;
+    padding: 20px;
+    color: #777;
     font-size: 14px;
 }
 
@@ -287,6 +330,23 @@ header p {
     margin-top: -25px;
     box-shadow: 0 3px 8px #00000025;
 }
+
+@media (min-width: 600px) {
+
+    .container {
+        max-width: 700px;
+    }
+
+    .menu-inferior {
+        max-width: 700px;
+    }
+
+    .conteudo {
+        padding: 25px;
+    }
+
+}
+
 </style>
 </head>
 
@@ -300,6 +360,10 @@ header p {
 </header>
 
 <main class="conteudo">
+
+    <div id="mensagem" class="mensagem"></div>
+
+    <!-- RESUMO -->
 
     <section class="resumo">
 
@@ -325,6 +389,8 @@ header p {
 
     </section>
 
+    <!-- FORMULÁRIO -->
+
     <div class="secao-titulo">
         <h2 id="tituloFormulario">Cadastrar produto</h2>
     </div>
@@ -339,6 +405,7 @@ header p {
 
         <div class="campo">
             <label for="categoria">Categoria</label>
+
             <select id="categoria" required>
                 <option value="">Selecione uma categoria</option>
                 <option>Ração e alimentação</option>
@@ -361,6 +428,7 @@ header p {
 
         <div class="campo">
             <label for="unidade">Unidade de medida</label>
+
             <select id="unidade" required>
                 <option value="">Selecione</option>
                 <option value="Unidades">Unidades</option>
@@ -403,6 +471,8 @@ header p {
 
     </form>
 
+    <!-- PESQUISA E FILTROS -->
+
     <div class="secao-titulo">
         <h2>Produtos cadastrados</h2>
     </div>
@@ -412,11 +482,9 @@ header p {
         id="pesquisa"
         class="filtro"
         placeholder="Pesquisar produto..."
-        oninput="exibirProdutos()"
     >
 
-    <select id="filtroCategoria" class="filtro"
-        onchange="exibirProdutos()">
+    <select id="filtroCategoria" class="filtro">
         <option value="">Todas as categorias</option>
         <option>Ração e alimentação</option>
         <option>Sementes</option>
@@ -429,7 +497,9 @@ header p {
         <option>Outros</option>
     </select>
 
-    <div id="listaProdutos"></div>
+    <div id="listaProdutos">
+        <div class="carregando">Carregando produtos...</div>
+    </div>
 
 </main>
 </div>
@@ -457,37 +527,125 @@ header p {
         <div class="menu-adicionar">+</div>
     </a>
 
-    <a href="maquinas.html" class="menu-item ativo">
+    <a href="estoque.html" class="menu-item ativo">
         <span>📦</span>
         Estoque
     </a>
 
 </nav>
 
+<!-- SUPABASE -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase.js"></script>
+
 <script>
 
-const CHAVE = "agro_estoque";
+const db = window.agroSupabase;
 
+let usuarioAtual = null;
 let produtos = [];
 let editandoId = null;
 
 const form = document.getElementById("formEstoque");
+const lista = document.getElementById("listaProdutos");
+const botaoCadastrar = document.getElementById("btnCadastrar");
 
-function carregarProdutos() {
-    try {
-        produtos = JSON.parse(localStorage.getItem(CHAVE) || "[]");
 
-        if (!Array.isArray(produtos)) {
-            produtos = [];
-        }
-    } catch (erro) {
-        produtos = [];
+/* MENSAGENS */
+
+function mostrarMensagem(texto, tipo = "sucesso") {
+
+    const elemento = document.getElementById("mensagem");
+
+    elemento.textContent = texto;
+    elemento.className = "mensagem " + tipo;
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+    setTimeout(() => {
+        elemento.className = "mensagem";
+    }, 4000);
+}
+
+
+/* VERIFICAR USUÁRIO */
+
+async function verificarUsuario() {
+
+    if (!db) {
+
+        mostrarMensagem(
+            "Não foi possível conectar ao Supabase. Confira o arquivo supabase.js.",
+            "erro"
+        );
+
+        lista.innerHTML = `
+            <div class="vazio">
+                Erro de conexão com o banco de dados.
+            </div>
+        `;
+
+        return false;
     }
+
+    const { data, error } = await db.auth.getUser();
+
+    if (error || !data.user) {
+        window.location.href = "login.html";
+        return false;
+    }
+
+    usuarioAtual = data.user;
+
+    return true;
 }
 
-function salvarProdutos() {
-    localStorage.setItem(CHAVE, JSON.stringify(produtos));
+
+/* CARREGAR PRODUTOS */
+
+async function carregarProdutos() {
+
+    lista.innerHTML = `
+        <div class="carregando">
+            Carregando produtos...
+        </div>
+    `;
+
+    const { data, error } = await db
+        .from("estoque")
+        .select("*")
+        .eq("user_id", usuarioAtual.id)
+        .order("created_at", { ascending: false });
+
+    if (error) {
+
+        console.error("Erro ao carregar estoque:", error);
+
+        lista.innerHTML = `
+            <div class="vazio">
+                Não foi possível carregar os produtos.
+            </div>
+        `;
+
+        mostrarMensagem(
+            "Erro ao consultar o estoque: " + error.message,
+            "erro"
+        );
+
+        return;
+    }
+
+    produtos = data || [];
+
+    exibirProdutos();
 }
+
+
+/* ATUALIZAR RESUMO */
 
 function atualizarResumo() {
 
@@ -495,12 +653,15 @@ function atualizarResumo() {
         produtos.length;
 
     const unidades = produtos.reduce(
-        (total, produto) => total + Number(produto.quantidade || 0),
+        (total, produto) =>
+            total + Number(produto.quantidade || 0),
         0
     );
 
     document.getElementById("totalUnidades").textContent =
-        unidades.toLocaleString("pt-BR");
+        unidades.toLocaleString("pt-BR", {
+            maximumFractionDigits: 2
+        });
 
     document.getElementById("estoqueBaixo").textContent =
         produtos.filter(p =>
@@ -509,11 +670,17 @@ function atualizarResumo() {
         ).length;
 
     document.getElementById("estoqueZerado").textContent =
-        produtos.filter(p => Number(p.quantidade) === 0).length;
+        produtos.filter(p =>
+            Number(p.quantidade) === 0
+        ).length;
 }
 
+
+/* PROTEGER TEXTOS */
+
 function escaparHTML(valor) {
-    return String(valor).replace(/[&<>"']/g, caractere => ({
+
+    return String(valor ?? "").replace(/[&<>"']/g, caractere => ({
         "&": "&amp;",
         "<": "&lt;",
         ">": "&gt;",
@@ -522,23 +689,30 @@ function escaparHTML(valor) {
     })[caractere]);
 }
 
+
+/* STATUS DO ESTOQUE */
+
 function obterStatus(produto) {
 
     const quantidade = Number(produto.quantidade);
     const minimo = Number(produto.minimo);
 
     if (quantidade === 0) {
+
         return {
             texto: "Estoque zerado",
             classe: "status-zerado"
         };
+
     }
 
     if (quantidade <= minimo) {
+
         return {
             texto: "Estoque baixo",
             classe: "status-baixo"
         };
+
     }
 
     return {
@@ -547,13 +721,19 @@ function obterStatus(produto) {
     };
 }
 
+
+/* EXIBIR PRODUTOS */
+
 function exibirProdutos() {
 
-    const lista = document.getElementById("listaProdutos");
-    const pesquisa = document.getElementById("pesquisa")
-        .value.toLowerCase();
+    const pesquisa = document
+        .getElementById("pesquisa")
+        .value.trim()
+        .toLowerCase();
 
-    const categoria = document.getElementById("filtroCategoria").value;
+    const categoria = document
+        .getElementById("filtroCategoria")
+        .value;
 
     atualizarResumo();
 
@@ -569,11 +749,13 @@ function exibirProdutos() {
     });
 
     if (filtrados.length === 0) {
+
         lista.innerHTML = `
             <div class="vazio">
                 Nenhum produto encontrado.
             </div>
         `;
+
         return;
     }
 
@@ -587,27 +769,34 @@ function exibirProdutos() {
                 <h3>📦 ${escaparHTML(produto.nome)}</h3>
 
                 <div class="produto-info">
+
                     <strong>Categoria:</strong>
-                    ${escaparHTML(produto.categoria)}<br>
+                    ${escaparHTML(produto.categoria)}
+                    <br>
 
                     <strong>Quantidade:</strong>
                     ${Number(produto.quantidade).toLocaleString("pt-BR")}
-                    ${escaparHTML(produto.unidade)}<br>
+                    ${escaparHTML(produto.unidade)}
+                    <br>
 
                     <strong>Estoque mínimo:</strong>
                     ${Number(produto.minimo).toLocaleString("pt-BR")}
-                    ${escaparHTML(produto.unidade)}<br>
+                    ${escaparHTML(produto.unidade)}
+                    <br>
 
                     <strong>Validade:</strong>
                     ${produto.validade
                         ? escaparHTML(produto.validade.split("-").reverse().join("/"))
-                        : "Não informada"}<br>
+                        : "Não informada"}
+                    <br>
 
                     <strong>Local:</strong>
-                    ${escaparHTML(produto.local || "Não informado")}<br>
+                    ${escaparHTML(produto.local_armazenamento || "Não informado")}
+                    <br>
 
                     <strong>Observações:</strong>
                     ${escaparHTML(produto.observacoes || "Nenhuma")}
+
                 </div>
 
                 <span class="status ${status.classe}">
@@ -615,37 +804,51 @@ function exibirProdutos() {
                 </span>
 
                 <div class="acoes">
-                    <button class="btn-entrada"
-                        onclick="movimentarEstoque('${produto.id}', 'entrada')">
+
+                    <button
+                        class="btn-entrada"
+                        onclick="movimentarEstoque('${produto.id}', 'entrada')"
+                    >
                         + Entrada
                     </button>
 
-                    <button class="btn-saida"
-                        onclick="movimentarEstoque('${produto.id}', 'saida')">
+                    <button
+                        class="btn-saida"
+                        onclick="movimentarEstoque('${produto.id}', 'saida')"
+                    >
                         - Saída
                     </button>
+
                 </div>
 
                 <div class="acoes">
-                    <button class="btn-editar"
-                        onclick="editarProduto('${produto.id}')">
+
+                    <button
+                        class="btn-editar"
+                        onclick="editarProduto('${produto.id}')"
+                    >
                         Editar
                     </button>
 
-                    <button class="btn-excluir"
-                        onclick="excluirProduto('${produto.id}')">
+                    <button
+                        class="btn-excluir"
+                        onclick="excluirProduto('${produto.id}')"
+                    >
                         Excluir
                     </button>
+
                 </div>
 
             </div>
         `;
+
     }).join("");
 }
 
-form.addEventListener("submit", function(event) {
 
-    event.preventDefault();
+/* OBTER DADOS DO FORMULÁRIO */
+
+function obterDadosFormulario() {
 
     const quantidade = Number(
         document.getElementById("quantidade").value
@@ -655,16 +858,7 @@ form.addEventListener("submit", function(event) {
         document.getElementById("minimo").value
     );
 
-    if (!Number.isFinite(quantidade) || quantidade < 0 ||
-        !Number.isFinite(minimo) || minimo < 0) {
-        alert("Informe quantidades válidas.");
-        return;
-    }
-
-    const produto = {
-
-        id: editandoId || String(Date.now()) +
-            Math.random().toString(16).slice(2),
+    return {
 
         nome: document.getElementById("nome").value.trim(),
 
@@ -676,70 +870,183 @@ form.addEventListener("submit", function(event) {
 
         minimo: minimo,
 
-        validade: document.getElementById("validade").value,
+        validade: document.getElementById("validade").value || null,
 
-        local: document.getElementById("local").value.trim(),
+        local_armazenamento:
+            document.getElementById("local").value.trim(),
 
-        observacoes: document.getElementById("observacoes").value.trim()
+        observacoes:
+            document.getElementById("observacoes").value.trim()
+
     };
+}
 
-    if (!produto.nome || !produto.categoria || !produto.unidade) {
-        alert("Preencha todos os campos obrigatórios.");
+
+/* VALIDAR */
+
+function validarProduto(produto) {
+
+    if (
+        !produto.nome ||
+        !produto.categoria ||
+        !produto.unidade
+    ) {
+
+        mostrarMensagem(
+            "Preencha todos os campos obrigatórios.",
+            "erro"
+        );
+
+        return false;
+    }
+
+    if (
+        !Number.isFinite(produto.quantidade) ||
+        produto.quantidade < 0
+    ) {
+
+        mostrarMensagem(
+            "Informe uma quantidade válida.",
+            "erro"
+        );
+
+        return false;
+    }
+
+    if (
+        !Number.isFinite(produto.minimo) ||
+        produto.minimo < 0
+    ) {
+
+        mostrarMensagem(
+            "Informe uma quantidade mínima válida.",
+            "erro"
+        );
+
+        return false;
+    }
+
+    return true;
+}
+
+
+/* CADASTRAR OU EDITAR */
+
+form.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const produto = obterDadosFormulario();
+
+    if (!validarProduto(produto)) {
         return;
     }
 
-    if (editandoId) {
+    botaoCadastrar.disabled = true;
+    botaoCadastrar.textContent = "Salvando...";
 
-        const indice = produtos.findIndex(p => p.id === editandoId);
+    try {
 
-        if (indice !== -1) {
-            produtos[indice] = produto;
+        if (editandoId) {
+
+            const { error } = await db
+                .from("estoque")
+                .update(produto)
+                .eq("id", editandoId)
+                .eq("user_id", usuarioAtual.id);
+
+            if (error) {
+                throw error;
+            }
+
+            mostrarMensagem(
+                "Produto atualizado com sucesso!"
+            );
+
+        } else {
+
+            const { error } = await db
+                .from("estoque")
+                .insert({
+                    ...produto,
+                    user_id: usuarioAtual.id
+                });
+
+            if (error) {
+                throw error;
+            }
+
+            mostrarMensagem(
+                "Produto cadastrado com sucesso!"
+            );
+
         }
 
-    } else {
+        cancelarEdicao();
 
-        produtos.push(produto);
+        await carregarProdutos();
 
+    } catch (error) {
+
+        console.error("Erro ao salvar produto:", error);
+
+        mostrarMensagem(
+            "Não foi possível salvar: " + error.message,
+            "erro"
+        );
+
+    } finally {
+
+        botaoCadastrar.disabled = false;
+
+        botaoCadastrar.textContent = editandoId
+            ? "Salvar alterações"
+            : "Cadastrar produto";
     }
 
-    salvarProdutos();
-    exibirProdutos();
-
-    form.reset();
-
-    editandoId = null;
-
-    document.getElementById("tituloFormulario").textContent =
-        "Cadastrar produto";
-
-    document.getElementById("btnCadastrar").textContent =
-        "Cadastrar produto";
-
-    alert("Produto salvo com sucesso!");
-
 });
+
+
+/* EDITAR PRODUTO */
 
 function editarProduto(id) {
 
     const produto = produtos.find(p => p.id === id);
 
-    if (!produto) return;
+    if (!produto) {
+        return;
+    }
 
     editandoId = id;
 
-    document.getElementById("nome").value = produto.nome;
-    document.getElementById("categoria").value = produto.categoria;
-    document.getElementById("quantidade").value = produto.quantidade;
-    document.getElementById("unidade").value = produto.unidade;
-    document.getElementById("minimo").value = produto.minimo;
-    document.getElementById("validade").value = produto.validade;
-    document.getElementById("local").value = produto.local;
-    document.getElementById("observacoes").value = produto.observacoes;
+    document.getElementById("nome").value =
+        produto.nome || "";
+
+    document.getElementById("categoria").value =
+        produto.categoria || "";
+
+    document.getElementById("quantidade").value =
+        produto.quantidade ?? 0;
+
+    document.getElementById("unidade").value =
+        produto.unidade || "";
+
+    document.getElementById("minimo").value =
+        produto.minimo ?? 0;
+
+    document.getElementById("validade").value =
+        produto.validade || "";
+
+    document.getElementById("local").value =
+        produto.local_armazenamento || "";
+
+    document.getElementById("observacoes").value =
+        produto.observacoes || "";
 
     document.getElementById("tituloFormulario").textContent =
         "Editar produto";
 
-    document.getElementById("btnCadastrar").textContent =
+    botaoCadastrar.textContent =
         "Salvar alterações";
 
     window.scrollTo({
@@ -748,23 +1055,74 @@ function editarProduto(id) {
     });
 }
 
-function excluirProduto(id) {
+
+/* CANCELAR EDIÇÃO */
+
+function cancelarEdicao() {
+
+    editandoId = null;
+
+    form.reset();
+
+    document.getElementById("tituloFormulario").textContent =
+        "Cadastrar produto";
+
+    botaoCadastrar.textContent =
+        "Cadastrar produto";
+}
+
+
+/* EXCLUIR PRODUTO */
+
+async function excluirProduto(id) {
 
     if (!confirm("Deseja realmente excluir este produto?")) {
         return;
     }
 
-    produtos = produtos.filter(p => p.id !== id);
+    try {
 
-    salvarProdutos();
-    exibirProdutos();
+        const { error } = await db
+            .from("estoque")
+            .delete()
+            .eq("id", id)
+            .eq("user_id", usuarioAtual.id);
+
+        if (error) {
+            throw error;
+        }
+
+        if (editandoId === id) {
+            cancelarEdicao();
+        }
+
+        mostrarMensagem(
+            "Produto excluído com sucesso!"
+        );
+
+        await carregarProdutos();
+
+    } catch (error) {
+
+        console.error("Erro ao excluir produto:", error);
+
+        mostrarMensagem(
+            "Não foi possível excluir: " + error.message,
+            "erro"
+        );
+    }
 }
 
-function movimentarEstoque(id, tipo) {
+
+/* ENTRADA E SAÍDA DE ESTOQUE */
+
+async function movimentarEstoque(id, tipo) {
 
     const produto = produtos.find(p => p.id === id);
 
-    if (!produto) return;
+    if (!produto) {
+        return;
+    }
 
     const mensagem = tipo === "entrada"
         ? "Digite a quantidade que entrou no estoque:"
@@ -772,45 +1130,110 @@ function movimentarEstoque(id, tipo) {
 
     const valor = prompt(mensagem);
 
-    if (valor === null) return;
-
-    const quantidade = Number(valor);
-
-    if (!Number.isFinite(quantidade) || quantidade <= 0) {
-        alert("Informe uma quantidade válida.");
+    if (valor === null) {
         return;
     }
 
+    // Aceita vírgula ou ponto como separador decimal.
+    const quantidade = Number(
+        valor.trim().replace(",", ".")
+    );
+
+    if (!Number.isFinite(quantidade) || quantidade <= 0) {
+
+        mostrarMensagem(
+            "Informe uma quantidade válida.",
+            "erro"
+        );
+
+        return;
+    }
+
+    const quantidadeAtual = Number(produto.quantidade);
+
+    let novaQuantidade;
+
     if (tipo === "entrada") {
 
-        produto.quantidade =
-            Number(produto.quantidade) + quantidade;
+        novaQuantidade = quantidadeAtual + quantidade;
 
     } else {
 
-        if (quantidade > Number(produto.quantidade)) {
-            alert("A quantidade de saída é maior que o estoque disponível.");
+        if (quantidade > quantidadeAtual) {
+
+            mostrarMensagem(
+                "A quantidade de saída é maior que o estoque disponível.",
+                "erro"
+            );
+
             return;
         }
 
-        produto.quantidade =
-            Number(produto.quantidade) - quantidade;
-
+        novaQuantidade = quantidadeAtual - quantidade;
     }
 
-    salvarProdutos();
-    exibirProdutos();
+    try {
 
-    alert("Estoque atualizado com sucesso!");
+        const { data, error } = await db
+            .from("estoque")
+            .update({
+                quantidade: novaQuantidade
+            })
+            .eq("id", id)
+            .eq("user_id", usuarioAtual.id)
+            .select("id");
+
+        if (error) {
+            throw error;
+        }
+
+        if (!data || data.length === 0) {
+            throw new Error("Nenhum produto foi atualizado.");
+        }
+
+        mostrarMensagem(
+            tipo === "entrada"
+                ? "Entrada registrada com sucesso!"
+                : "Saída registrada com sucesso!"
+        );
+
+        await carregarProdutos();
+
+    } catch (error) {
+
+        console.error("Erro ao movimentar estoque:", error);
+
+        mostrarMensagem(
+            "Não foi possível atualizar o estoque: " + error.message,
+            "erro"
+        );
+    }
 }
 
-carregarProdutos();
-exibirProdutos();
 
-window.addEventListener("pageshow", function() {
-    carregarProdutos();
-    exibirProdutos();
-});
+/* PESQUISA E FILTRO */
+
+document.getElementById("pesquisa")
+    .addEventListener("input", exibirProdutos);
+
+document.getElementById("filtroCategoria")
+    .addEventListener("change", exibirProdutos);
+
+
+/* INICIALIZAÇÃO */
+
+async function iniciarPagina() {
+
+    const autenticado = await verificarUsuario();
+
+    if (!autenticado) {
+        return;
+    }
+
+    await carregarProdutos();
+}
+
+iniciarPagina();
 
 </script>
 

@@ -1,395 +1,509 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Máquinas - AgroGestor+</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-:root {
-    --verde-principal: #07852f;
-    --verde-escuro: #176321;
-    --verde-claro: #62ad3d;
-    --fundo: #f8f9fb;
-    --branco: #ffffff;
-    --cinza: #666;
-    --borda: #e5e5e5;
-}
+    <title>Máquinas - AgroGestor+</title>
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
+    <style>
+        :root {
+            --verde-principal: #07852f;
+            --verde-escuro: #176321;
+            --verde-claro: #62ad3d;
+            --fundo: #f8f9fb;
+            --branco: #ffffff;
+            --cinza: #666;
+            --borda: #e5e5e5;
+        }
 
-body {
-    background: var(--fundo);
-    color: #222;
-}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
 
-.container {
-    max-width: 430px;
-    min-height: 100vh;
-    margin: auto;
-    padding-bottom: 90px;
-}
+        body {
+            background: var(--fundo);
+            color: #222;
+        }
 
-header {
-    background: var(--verde-principal);
-    color: white;
-    padding: 25px 20px;
-    border-radius: 0 0 22px 22px;
-}
+        .container {
+            max-width: 430px;
+            min-height: 100vh;
+            margin: auto;
+            padding-bottom: 90px;
+        }
 
-header h1 {
-    font-size: 23px;
-    margin-bottom: 6px;
-}
+        header {
+            background: var(--verde-principal);
+            color: white;
+            padding: 25px 20px;
+            border-radius: 0 0 22px 22px;
+        }
 
-header p {
-    font-size: 13px;
-    opacity: .9;
-}
+        header h1 {
+            font-size: 23px;
+            margin-bottom: 6px;
+        }
 
-.conteudo {
-    padding: 18px;
-}
+        header p {
+            font-size: 13px;
+            opacity: .9;
+        }
 
-.resumo {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 22px;
-}
+        .conteudo {
+            padding: 18px;
+        }
 
-.card-resumo {
-    background: white;
-    border-radius: 14px;
-    padding: 16px;
-    box-shadow: 0 2px 8px #0000000a;
-}
+        .resumo {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
 
-.card-resumo span {
-    display: block;
-    color: var(--cinza);
-    font-size: 12px;
-    margin-bottom: 9px;
-}
+        .card-resumo {
+            background: white;
+            border-radius: 14px;
+            padding: 16px;
+            box-shadow: 0 2px 8px #0000000a;
+        }
 
-.card-resumo strong {
-    color: var(--verde-principal);
-    font-size: 22px;
-}
+        .card-resumo span {
+            display: block;
+            color: var(--cinza);
+            font-size: 12px;
+            margin-bottom: 9px;
+        }
 
-.secao-titulo {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin: 20px 0 14px;
-}
+        .card-resumo strong {
+            color: var(--verde-principal);
+            font-size: 22px;
+        }
 
-.secao-titulo h2 {
-    font-size: 18px;
-}
+        .secao-titulo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0 14px;
+        }
 
-.formulario, .maquina-card {
-    background: white;
-    padding: 17px;
-    border-radius: 15px;
-    box-shadow: 0 2px 8px #0000000a;
-    margin-bottom: 16px;
-}
+        .secao-titulo h2 {
+            font-size: 18px;
+        }
 
-.campo {
-    margin-bottom: 14px;
-}
+        .formulario,
+        .maquina-card {
+            background: white;
+            padding: 17px;
+            border-radius: 15px;
+            box-shadow: 0 2px 8px #0000000a;
+            margin-bottom: 16px;
+        }
 
-.campo label {
-    display: block;
-    font-size: 13px;
-    font-weight: bold;
-    margin-bottom: 7px;
-}
+        .campo {
+            margin-bottom: 14px;
+        }
 
-.campo input, .campo select, .campo textarea {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid var(--borda);
-    border-radius: 9px;
-    font-size: 14px;
-    outline: none;
-    background: white;
-}
+        .campo label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
 
-.campo input:focus, .campo select:focus, .campo textarea:focus {
-    border-color: var(--verde-principal);
-}
+        .campo input,
+        .campo select,
+        .campo textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--borda);
+            border-radius: 9px;
+            font-size: 14px;
+            outline: none;
+            background: white;
+        }
 
-.campo textarea {
-    resize: vertical;
-    min-height: 75px;
-}
+        .campo input:focus,
+        .campo select:focus,
+        .campo textarea:focus {
+            border-color: var(--verde-principal);
+        }
 
-.btn-principal {
-    width: 100%;
-    padding: 14px;
-    border: none;
-    border-radius: 10px;
-    background: var(--verde-principal);
-    color: white;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-}
+        .campo textarea {
+            resize: vertical;
+            min-height: 75px;
+        }
 
-.btn-principal:active {
-    background: var(--verde-escuro);
-}
+        .btn-principal {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: var(--verde-principal);
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
 
-.maquina-card h3 {
-    color: var(--verde-escuro);
-    font-size: 17px;
-    margin-bottom: 10px;
-}
+        .btn-principal:active {
+            background: var(--verde-escuro);
+        }
 
-.maquina-info {
-    font-size: 13px;
-    color: #555;
-    line-height: 1.8;
-}
+        .btn-principal:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
 
-.status {
-    display: inline-block;
-    padding: 5px 9px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: bold;
-    margin-top: 8px;
-}
+        .maquina-card h3 {
+            color: var(--verde-escuro);
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
 
-.disponivel {
-    background: #e2f5e6;
-    color: #176321;
-}
+        .maquina-info {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
 
-.manutencao {
-    background: #fff1d6;
-    color: #946000;
-}
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-top: 8px;
+        }
 
-.inativa {
-    background: #eeeeee;
-    color: #666;
-}
+        .disponivel {
+            background: #e2f5e6;
+            color: #176321;
+        }
 
-.acoes {
-    display: flex;
-    gap: 8px;
-    margin-top: 14px;
-}
+        .manutencao {
+            background: #fff1d6;
+            color: #946000;
+        }
 
-.btn-editar, .btn-excluir {
-    flex: 1;
-    border: none;
-    padding: 10px;
-    border-radius: 8px;
-    font-weight: bold;
-    cursor: pointer;
-}
+        .inativa {
+            background: #eeeeee;
+            color: #666;
+        }
 
-.btn-editar {
-    background: #e8f3e9;
-    color: var(--verde-escuro);
-}
+        .acoes {
+            display: flex;
+            gap: 8px;
+            margin-top: 14px;
+        }
 
-.btn-excluir {
-    background: #ffe9e9;
-    color: #c62828;
-}
+        .btn-editar,
+        .btn-excluir {
+            flex: 1;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
 
-.vazio {
-    text-align: center;
-    padding: 25px 10px;
-    color: #888;
-    font-size: 14px;
-    background: white;
-    border-radius: 14px;
-}
+        .btn-editar {
+            background: #e8f3e9;
+            color: var(--verde-escuro);
+        }
 
-/* MENU INFERIOR */
+        .btn-excluir {
+            background: #ffe9e9;
+            color: #c62828;
+        }
 
-.menu-inferior {
-    position: fixed;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100%;
-    max-width: 430px;
-    height: 68px;
-    background: white;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    box-shadow: 0 -2px 12px #00000012;
-    border-radius: 16px 16px 0 0;
-    z-index: 100;
-}
+        .vazio {
+            text-align: center;
+            padding: 25px 10px;
+            color: #888;
+            font-size: 14px;
+            background: white;
+            border-radius: 14px;
+        }
 
-.menu-item {
-    text-decoration: none;
-    color: #777;
-    font-size: 10px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
-    flex: 1;
-}
+        .mensagem {
+            padding: 12px;
+            border-radius: 9px;
+            margin-bottom: 15px;
+            font-size: 13px;
+            display: none;
+        }
 
-.menu-item span {
-    font-size: 21px;
-}
+        .mensagem.erro {
+            display: block;
+            background: #ffe9e9;
+            color: #b71c1c;
+        }
 
-.menu-item.ativo {
-    color: var(--verde-principal);
-    font-weight: bold;
-}
+        .mensagem.sucesso {
+            display: block;
+            background: #e2f5e6;
+            color: #176321;
+        }
 
-.menu-adicionar {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: var(--verde-principal);
-    color: white;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 28px;
-    margin-top: -25px;
-    box-shadow: 0 3px 8px #00000025;
-}
+        .carregando {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            font-size: 14px;
+        }
 
-</style>
+        /* MENU INFERIOR */
+
+        .menu-inferior {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 430px;
+            height: 68px;
+            background: white;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            box-shadow: 0 -2px 12px #00000012;
+            border-radius: 16px 16px 0 0;
+            z-index: 100;
+        }
+
+        .menu-item {
+            text-decoration: none;
+            color: #777;
+            font-size: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            flex: 1;
+        }
+
+        .menu-item span {
+            font-size: 21px;
+        }
+
+        .menu-item.ativo {
+            color: var(--verde-principal);
+            font-weight: bold;
+        }
+
+        .menu-adicionar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--verde-principal);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 28px;
+            margin-top: -25px;
+            box-shadow: 0 3px 8px #00000025;
+        }
+
+        @media (min-width: 600px) {
+            .container {
+                max-width: 700px;
+            }
+
+            .menu-inferior {
+                max-width: 700px;
+            }
+
+            .conteudo {
+                padding: 25px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
 <div class="container">
 
-<header>
-    <h1>Máquinas e Equipamentos</h1>
-    <p>Gerencie as máquinas da sua propriedade</p>
-</header>
+    <header>
+        <h1>Máquinas e Equipamentos</h1>
+        <p>Gerencie as máquinas da sua propriedade</p>
+    </header>
 
-<main class="conteudo">
+    <main class="conteudo">
 
-    <section class="resumo">
-        <div class="card-resumo">
-            <span>Total de máquinas</span>
-            <strong id="totalMaquinas">0</strong>
+        <div id="mensagem" class="mensagem"></div>
+
+        <!-- RESUMO -->
+
+        <section class="resumo">
+
+            <div class="card-resumo">
+                <span>Total de máquinas</span>
+                <strong id="totalMaquinas">0</strong>
+            </div>
+
+            <div class="card-resumo">
+                <span>Disponíveis</span>
+                <strong id="disponiveis">0</strong>
+            </div>
+
+            <div class="card-resumo">
+                <span>Em manutenção</span>
+                <strong id="emManutencao">0</strong>
+            </div>
+
+            <div class="card-resumo">
+                <span>Inativas</span>
+                <strong id="inativas">0</strong>
+            </div>
+
+        </section>
+
+        <!-- FORMULÁRIO -->
+
+        <div class="secao-titulo">
+            <h2 id="tituloFormulario">Cadastrar máquina</h2>
         </div>
 
-        <div class="card-resumo">
-            <span>Disponíveis</span>
-            <strong id="disponiveis">0</strong>
+        <form class="formulario" id="formMaquina">
+
+            <div class="campo">
+                <label for="nome">Nome da máquina</label>
+                <input
+                    type="text"
+                    id="nome"
+                    placeholder="Ex: Trator"
+                    required
+                >
+            </div>
+
+            <div class="campo">
+                <label for="tipo">Tipo de equipamento</label>
+
+                <select id="tipo" required>
+                    <option value="">Selecione</option>
+                    <option>Trator</option>
+                    <option>Colheitadeira</option>
+                    <option>Plantadeira</option>
+                    <option>Arado</option>
+                    <option>Grade agrícola</option>
+                    <option>Carreta agrícola</option>
+                    <option>Pulverizador</option>
+                    <option>Roçadeira</option>
+                    <option>Motobomba</option>
+                    <option>Outro</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="marca">Marca</label>
+                <input
+                    type="text"
+                    id="marca"
+                    placeholder="Ex: John Deere"
+                >
+            </div>
+
+            <div class="campo">
+                <label for="modelo">Modelo</label>
+                <input
+                    type="text"
+                    id="modelo"
+                    placeholder="Modelo da máquina"
+                >
+            </div>
+
+            <div class="campo">
+                <label for="ano">Ano de fabricação</label>
+                <input
+                    type="number"
+                    id="ano"
+                    placeholder="Ex: 2022"
+                    min="1900"
+                    max="2100"
+                >
+            </div>
+
+            <div class="campo">
+                <label for="identificacao">
+                    Identificação / Patrimônio
+                </label>
+
+                <input
+                    type="text"
+                    id="identificacao"
+                    placeholder="Número de identificação"
+                >
+            </div>
+
+            <div class="campo">
+                <label for="horas">
+                    Horímetro (horas de uso)
+                </label>
+
+                <input
+                    type="number"
+                    id="horas"
+                    placeholder="Ex: 1250"
+                    min="0"
+                    step="0.1"
+                >
+            </div>
+
+            <div class="campo">
+                <label for="status">Situação</label>
+
+                <select id="status" required>
+                    <option value="Disponível">Disponível</option>
+                    <option value="Em manutenção">Em manutenção</option>
+                    <option value="Inativa">Inativa</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="observacoes">Observações</label>
+
+                <textarea
+                    id="observacoes"
+                    placeholder="Informações adicionais..."
+                ></textarea>
+            </div>
+
+            <button
+                type="submit"
+                class="btn-principal"
+                id="btnCadastrar"
+            >
+                Cadastrar máquina
+            </button>
+
+        </form>
+
+        <!-- LISTA -->
+
+        <div class="secao-titulo">
+            <h2>Máquinas cadastradas</h2>
         </div>
 
-        <div class="card-resumo">
-            <span>Em manutenção</span>
-            <strong id="emManutencao">0</strong>
+        <div id="listaMaquinas">
+            <div class="carregando">
+                Carregando máquinas...
+            </div>
         </div>
 
-        <div class="card-resumo">
-            <span>Inativas</span>
-            <strong id="inativas">0</strong>
-        </div>
-    </section>
-
-    <div class="secao-titulo">
-        <h2 id="tituloFormulario">Cadastrar máquina</h2>
-    </div>
-
-    <form class="formulario" id="formMaquina">
-
-        <div class="campo">
-            <label for="nome">Nome da máquina</label>
-            <input type="text" id="nome" placeholder="Ex: Trator" required>
-        </div>
-
-        <div class="campo">
-            <label for="tipo">Tipo de equipamento</label>
-            <select id="tipo" required>
-                <option value="">Selecione</option>
-                <option>Trator</option>
-                <option>Colheitadeira</option>
-                <option>Plantadeira</option>
-                <option>Arado</option>
-                <option>Grade agrícola</option>
-                <option>Carreta agrícola</option>
-                <option>Pulverizador</option>
-                <option>Roçadeira</option>
-                <option>Motobomba</option>
-                <option>Outro</option>
-            </select>
-        </div>
-
-        <div class="campo">
-            <label for="marca">Marca</label>
-            <input type="text" id="marca" placeholder="Ex: John Deere">
-        </div>
-
-        <div class="campo">
-            <label for="modelo">Modelo</label>
-            <input type="text" id="modelo" placeholder="Modelo da máquina">
-        </div>
-
-        <div class="campo">
-            <label for="ano">Ano de fabricação</label>
-            <input type="number" id="ano" placeholder="Ex: 2022" min="1900" max="2100">
-        </div>
-
-        <div class="campo">
-            <label for="identificacao">Identificação / Patrimônio</label>
-            <input type="text" id="identificacao" placeholder="Número de identificação">
-        </div>
-
-        <div class="campo">
-            <label for="horas">Horímetro (horas de uso)</label>
-            <input type="number" id="horas" placeholder="Ex: 1250" min="0" step="0.1">
-        </div>
-
-        <div class="campo">
-            <label for="status">Situação</label>
-            <select id="status" required>
-                <option value="Disponível">Disponível</option>
-                <option value="Em manutenção">Em manutenção</option>
-                <option value="Inativa">Inativa</option>
-            </select>
-        </div>
-
-        <div class="campo">
-            <label for="observacoes">Observações</label>
-            <textarea id="observacoes" placeholder="Informações adicionais..."></textarea>
-        </div>
-
-        <button type="submit" class="btn-principal" id="btnCadastrar">
-            Cadastrar máquina
-        </button>
-
-    </form>
-
-    <div class="secao-titulo">
-        <h2>Máquinas cadastradas</h2>
-    </div>
-
-    <div id="listaMaquinas"></div>
-
-</main>
+    </main>
 
 </div>
 
 <!-- MENU INFERIOR -->
+
 <nav class="menu-inferior">
 
     <a href="principal.html" class="menu-item">
@@ -418,30 +532,124 @@ header p {
 
 </nav>
 
+<!-- SUPABASE -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase.js"></script>
+
 <script>
 
-const CHAVE = "agro_maquinas";
+const db = window.agroSupabase;
 
+let usuarioAtual = null;
 let maquinas = [];
 let editandoId = null;
 
 const form = document.getElementById("formMaquina");
 
-function carregarMaquinas() {
-    try {
-        maquinas = JSON.parse(localStorage.getItem(CHAVE) || "[]");
-        if (!Array.isArray(maquinas)) maquinas = [];
-    } catch (erro) {
-        maquinas = [];
-    }
+const lista = document.getElementById("listaMaquinas");
+
+const botaoCadastrar = document.getElementById("btnCadastrar");
+
+
+/* MENSAGENS */
+
+function mostrarMensagem(texto, tipo = "sucesso") {
+
+    const elemento = document.getElementById("mensagem");
+
+    elemento.textContent = texto;
+    elemento.className = "mensagem " + tipo;
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+    setTimeout(() => {
+        elemento.className = "mensagem";
+    }, 4000);
 }
 
-function salvarMaquinas() {
-    localStorage.setItem(CHAVE, JSON.stringify(maquinas));
+
+/* VERIFICAR LOGIN */
+
+async function verificarUsuario() {
+
+    if (!db) {
+        mostrarMensagem(
+            "Não foi possível conectar ao Supabase. Verifique o arquivo supabase.js.",
+            "erro"
+        );
+
+        lista.innerHTML = `
+            <div class="vazio">
+                Erro ao conectar ao banco de dados.
+            </div>
+        `;
+
+        return false;
+    }
+
+    const { data, error } = await db.auth.getUser();
+
+    if (error || !data.user) {
+        window.location.href = "login.html";
+        return false;
+    }
+
+    usuarioAtual = data.user;
+
+    return true;
 }
+
+
+/* CARREGAR MÁQUINAS */
+
+async function carregarMaquinas() {
+
+    lista.innerHTML = `
+        <div class="carregando">
+            Carregando máquinas...
+        </div>
+    `;
+
+    const { data, error } = await db
+        .from("maquinas")
+        .select("*")
+        .eq("user_id", usuarioAtual.id)
+        .order("created_at", { ascending: false });
+
+    if (error) {
+
+        console.error("Erro ao carregar máquinas:", error);
+
+        lista.innerHTML = `
+            <div class="vazio">
+                Não foi possível carregar as máquinas.
+            </div>
+        `;
+
+        mostrarMensagem(
+            "Erro ao buscar máquinas no Supabase: " + error.message,
+            "erro"
+        );
+
+        return;
+    }
+
+    maquinas = data || [];
+
+    exibirMaquinas();
+}
+
+
+/* ATUALIZAR RESUMO */
 
 function atualizarResumo() {
-    document.getElementById("totalMaquinas").textContent = maquinas.length;
+
+    document.getElementById("totalMaquinas").textContent =
+        maquinas.length;
 
     document.getElementById("disponiveis").textContent =
         maquinas.filter(m => m.status === "Disponível").length;
@@ -453,17 +661,37 @@ function atualizarResumo() {
         maquinas.filter(m => m.status === "Inativa").length;
 }
 
+
+/* PROTEGER TEXTO HTML */
+
+function escaparHTML(valor) {
+
+    return String(valor ?? "").replace(/[&<>"']/g, caractere => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[caractere]);
+}
+
+
+/* EXIBIR MÁQUINAS */
+
 function exibirMaquinas() {
-    const lista = document.getElementById("listaMaquinas");
 
     atualizarResumo();
 
     if (maquinas.length === 0) {
+
         lista.innerHTML = `
             <div class="vazio">
                 Nenhuma máquina cadastrada ainda.
+                <br><br>
+                Utilize o formulário acima para cadastrar sua primeira máquina.
             </div>
         `;
+
         return;
     }
 
@@ -473,23 +701,48 @@ function exibirMaquinas() {
 
         if (maquina.status === "Em manutenção") {
             classeStatus = "manutencao";
-        } else if (maquina.status === "Inativa") {
+        }
+
+        if (maquina.status === "Inativa") {
             classeStatus = "inativa";
         }
 
         return `
             <div class="maquina-card">
 
-                <h3>🚜 ${escaparHTML(maquina.nome)}</h3>
+                <h3>
+                    🚜 ${escaparHTML(maquina.nome)}
+                </h3>
 
                 <div class="maquina-info">
-                    <strong>Tipo:</strong> ${escaparHTML(maquina.tipo)}<br>
-                    <strong>Marca:</strong> ${escaparHTML(maquina.marca || "Não informada")}<br>
-                    <strong>Modelo:</strong> ${escaparHTML(maquina.modelo || "Não informado")}<br>
-                    <strong>Ano:</strong> ${escaparHTML(maquina.ano || "Não informado")}<br>
-                    <strong>Identificação:</strong> ${escaparHTML(maquina.identificacao || "Não informada")}<br>
-                    <strong>Horímetro:</strong> ${escaparHTML(maquina.horas || "0")} horas<br>
-                    <strong>Observações:</strong> ${escaparHTML(maquina.observacoes || "Nenhuma")}
+
+                    <strong>Tipo:</strong>
+                    ${escaparHTML(maquina.tipo)}
+                    <br>
+
+                    <strong>Marca:</strong>
+                    ${escaparHTML(maquina.marca || "Não informada")}
+                    <br>
+
+                    <strong>Modelo:</strong>
+                    ${escaparHTML(maquina.modelo || "Não informado")}
+                    <br>
+
+                    <strong>Ano:</strong>
+                    ${escaparHTML(maquina.ano || "Não informado")}
+                    <br>
+
+                    <strong>Identificação:</strong>
+                    ${escaparHTML(maquina.identificacao || "Não informada")}
+                    <br>
+
+                    <strong>Horímetro:</strong>
+                    ${escaparHTML(maquina.horas ?? 0)} horas
+                    <br>
+
+                    <strong>Observações:</strong>
+                    ${escaparHTML(maquina.observacoes || "Nenhuma")}
+
                 </div>
 
                 <span class="status ${classeStatus}">
@@ -497,91 +750,241 @@ function exibirMaquinas() {
                 </span>
 
                 <div class="acoes">
-                    <button class="btn-editar" onclick="editarMaquina('${maquina.id}')">
+
+                    <button
+                        class="btn-editar"
+                        onclick="editarMaquina('${maquina.id}')"
+                    >
                         Editar
                     </button>
 
-                    <button class="btn-excluir" onclick="excluirMaquina('${maquina.id}')">
+                    <button
+                        class="btn-excluir"
+                        onclick="excluirMaquina('${maquina.id}')"
+                    >
                         Excluir
                     </button>
+
                 </div>
 
             </div>
         `;
+
     }).join("");
 }
 
-function escaparHTML(valor) {
-    return String(valor).replace(/[&<>"']/g, caractere => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    })[caractere]);
+
+/* PEGAR DADOS DO FORMULÁRIO */
+
+function obterDadosFormulario() {
+
+    const anoTexto = document.getElementById("ano").value;
+    const horasTexto = document.getElementById("horas").value;
+
+    return {
+
+        nome: document.getElementById("nome").value.trim(),
+
+        tipo: document.getElementById("tipo").value,
+
+        marca: document.getElementById("marca").value.trim(),
+
+        modelo: document.getElementById("modelo").value.trim(),
+
+        ano: anoTexto ? Number(anoTexto) : null,
+
+        identificacao: document.getElementById("identificacao").value.trim(),
+
+        horas: horasTexto ? Number(horasTexto) : 0,
+
+        status: document.getElementById("status").value,
+
+        observacoes: document.getElementById("observacoes").value.trim()
+
+    };
 }
 
-form.addEventListener("submit", function(event) {
-    event.preventDefault();
 
-    const maquina = {
-        id: editandoId || String(Date.now()) + Math.random().toString(16).slice(2),
-        nome: document.getElementById("nome").value.trim(),
-        tipo: document.getElementById("tipo").value,
-        marca: document.getElementById("marca").value.trim(),
-        modelo: document.getElementById("modelo").value.trim(),
-        ano: document.getElementById("ano").value,
-        identificacao: document.getElementById("identificacao").value.trim(),
-        horas: document.getElementById("horas").value,
-        status: document.getElementById("status").value,
-        observacoes: document.getElementById("observacoes").value.trim()
-    };
+/* VALIDAR DADOS */
+
+function validarMaquina(maquina) {
 
     if (!maquina.nome || !maquina.tipo) {
-        alert("Preencha o nome e o tipo da máquina.");
+        mostrarMensagem(
+            "Preencha o nome e o tipo da máquina.",
+            "erro"
+        );
+
+        return false;
+    }
+
+    if (
+        maquina.ano !== null &&
+        (
+            !Number.isInteger(maquina.ano) ||
+            maquina.ano < 1900 ||
+            maquina.ano > 2100
+        )
+    ) {
+        mostrarMensagem(
+            "Informe um ano de fabricação válido.",
+            "erro"
+        );
+
+        return false;
+    }
+
+    if (!Number.isFinite(maquina.horas) || maquina.horas < 0) {
+        mostrarMensagem(
+            "Informe um horímetro válido.",
+            "erro"
+        );
+
+        return false;
+    }
+
+    return true;
+}
+
+
+/* CADASTRAR OU ATUALIZAR */
+
+form.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    if (!usuarioAtual) {
+        mostrarMensagem(
+            "Sua sessão não foi identificada. Entre novamente.",
+            "erro"
+        );
         return;
     }
 
-    if (editandoId) {
-        const indice = maquinas.findIndex(m => m.id === editandoId);
+    const maquina = obterDadosFormulario();
 
-        if (indice !== -1) {
-            maquinas[indice] = maquina;
-        }
-    } else {
-        maquinas.push(maquina);
+    if (!validarMaquina(maquina)) {
+        return;
     }
 
-    salvarMaquinas();
-    exibirMaquinas();
-    form.reset();
+    botaoCadastrar.disabled = true;
+    botaoCadastrar.textContent = "Salvando...";
 
-    editandoId = null;
-    document.getElementById("tituloFormulario").textContent = "Cadastrar máquina";
-    document.getElementById("btnCadastrar").textContent = "Cadastrar máquina";
+    try {
 
-    alert("Máquina salva com sucesso!");
+        if (editandoId) {
+
+            // ATUALIZAR MÁQUINA
+
+            const { error } = await db
+                .from("maquinas")
+                .update(maquina)
+                .eq("id", editandoId)
+                .eq("user_id", usuarioAtual.id);
+
+            if (error) {
+                throw error;
+            }
+
+            mostrarMensagem(
+                "Máquina atualizada com sucesso!"
+            );
+
+        } else {
+
+            // CADASTRAR MÁQUINA
+
+            const { error } = await db
+                .from("maquinas")
+                .insert({
+                    ...maquina,
+                    user_id: usuarioAtual.id
+                });
+
+            if (error) {
+                throw error;
+            }
+
+            mostrarMensagem(
+                "Máquina cadastrada com sucesso!"
+            );
+        }
+
+        form.reset();
+
+        editandoId = null;
+
+        document.getElementById("tituloFormulario").textContent =
+            "Cadastrar máquina";
+
+        botaoCadastrar.textContent = "Cadastrar máquina";
+
+        await carregarMaquinas();
+
+    } catch (error) {
+
+        console.error("Erro ao salvar máquina:", error);
+
+        mostrarMensagem(
+            "Não foi possível salvar: " + error.message,
+            "erro"
+        );
+
+    } finally {
+
+        botaoCadastrar.disabled = false;
+
+        botaoCadastrar.textContent = editandoId
+            ? "Salvar alterações"
+            : "Cadastrar máquina";
+    }
+
 });
 
+
+/* EDITAR MÁQUINA */
+
 function editarMaquina(id) {
+
     const maquina = maquinas.find(m => m.id === id);
 
-    if (!maquina) return;
+    if (!maquina) {
+        return;
+    }
 
     editandoId = id;
 
-    document.getElementById("nome").value = maquina.nome;
-    document.getElementById("tipo").value = maquina.tipo;
-    document.getElementById("marca").value = maquina.marca;
-    document.getElementById("modelo").value = maquina.modelo;
-    document.getElementById("ano").value = maquina.ano;
-    document.getElementById("identificacao").value = maquina.identificacao;
-    document.getElementById("horas").value = maquina.horas;
-    document.getElementById("status").value = maquina.status;
-    document.getElementById("observacoes").value = maquina.observacoes;
+    document.getElementById("nome").value =
+        maquina.nome || "";
 
-    document.getElementById("tituloFormulario").textContent = "Editar máquina";
-    document.getElementById("btnCadastrar").textContent = "Salvar alterações";
+    document.getElementById("tipo").value =
+        maquina.tipo || "";
+
+    document.getElementById("marca").value =
+        maquina.marca || "";
+
+    document.getElementById("modelo").value =
+        maquina.modelo || "";
+
+    document.getElementById("ano").value =
+        maquina.ano ?? "";
+
+    document.getElementById("identificacao").value =
+        maquina.identificacao || "";
+
+    document.getElementById("horas").value =
+        maquina.horas ?? "";
+
+    document.getElementById("status").value =
+        maquina.status || "Disponível";
+
+    document.getElementById("observacoes").value =
+        maquina.observacoes || "";
+
+    document.getElementById("tituloFormulario").textContent =
+        "Editar máquina";
+
+    botaoCadastrar.textContent = "Salvar alterações";
 
     window.scrollTo({
         top: 0,
@@ -589,22 +992,82 @@ function editarMaquina(id) {
     });
 }
 
-function excluirMaquina(id) {
-    if (!confirm("Deseja realmente excluir esta máquina?")) return;
 
-    maquinas = maquinas.filter(m => m.id !== id);
+/* EXCLUIR MÁQUINA */
 
-    salvarMaquinas();
-    exibirMaquinas();
+async function excluirMaquina(id) {
+
+    const confirmar = confirm(
+        "Deseja realmente excluir esta máquina?"
+    );
+
+    if (!confirmar) {
+        return;
+    }
+
+    try {
+
+        const { error } = await db
+            .from("maquinas")
+            .delete()
+            .eq("id", id)
+            .eq("user_id", usuarioAtual.id);
+
+        if (error) {
+            throw error;
+        }
+
+        if (editandoId === id) {
+            cancelarEdicao();
+        }
+
+        mostrarMensagem(
+            "Máquina excluída com sucesso!"
+        );
+
+        await carregarMaquinas();
+
+    } catch (error) {
+
+        console.error("Erro ao excluir máquina:", error);
+
+        mostrarMensagem(
+            "Não foi possível excluir: " + error.message,
+            "erro"
+        );
+    }
 }
 
-carregarMaquinas();
-exibirMaquinas();
 
-window.addEventListener("pageshow", function() {
-    carregarMaquinas();
-    exibirMaquinas();
-});
+/* CANCELAR EDIÇÃO */
+
+function cancelarEdicao() {
+
+    editandoId = null;
+
+    form.reset();
+
+    document.getElementById("tituloFormulario").textContent =
+        "Cadastrar máquina";
+
+    botaoCadastrar.textContent = "Cadastrar máquina";
+}
+
+
+/* INICIALIZAÇÃO */
+
+async function iniciarPagina() {
+
+    const autenticado = await verificarUsuario();
+
+    if (!autenticado) {
+        return;
+    }
+
+    await carregarMaquinas();
+}
+
+iniciarPagina();
 
 </script>
 

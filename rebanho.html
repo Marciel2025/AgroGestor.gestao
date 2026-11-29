@@ -1,11 +1,15 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Animais - AgroGestor+</title>
 
 <style>
+
 :root {
     --verde-principal: #398b2d;
     --verde-escuro: #176321;
@@ -297,13 +301,6 @@ body {
     padding: 5px;
 }
 
-.animal-foto-vazia svg {
-    width: 24px;
-    height: 24px;
-    display: block;
-    margin: 0 auto 4px;
-}
-
 .animal-identificacao {
     flex: 1;
     min-width: 0;
@@ -384,16 +381,6 @@ body {
     font-size: 11px;
     font-weight: bold;
     cursor: pointer;
-}
-
-.botao-acao svg {
-    width: 15px;
-    height: 15px;
-}
-
-.botao-foto {
-    background: var(--verde-fundo);
-    color: var(--verde-escuro);
 }
 
 .botao-editar {
@@ -608,8 +595,14 @@ body {
 }
 
 @media (max-width: 360px) {
-    body { padding: 0; }
-    .pagina { border-radius: 0; }
+
+    body {
+        padding: 0;
+    }
+
+    .pagina {
+        border-radius: 0;
+    }
 
     .animal-foto {
         width: 58px;
@@ -619,7 +612,9 @@ body {
     .etiqueta {
         font-size: 9px;
     }
+
 }
+
 </style>
 </head>
 
@@ -630,23 +625,33 @@ body {
     <header class="topo">
 
         <div class="topo-superior">
+
             <div class="marca">
 
                 <div class="logo-icone">
+
                     <img
                         src="./AgroGestor2.png"
                         alt="Logo AgroGestor+"
                     >
+
                 </div>
 
                 AgroGestor+
 
             </div>
+
         </div>
 
         <div class="titulo-area">
+
             <h1>Meus Animais</h1>
-            <p>Acompanhe e gerencie os animais<br>da sua propriedade.</p>
+
+            <p>
+                Acompanhe e gerencie os animais<br>
+                da sua propriedade.
+            </p>
+
         </div>
 
     </header>
@@ -660,35 +665,84 @@ body {
             <div class="card-resumo">
 
                 <label class="resumo-imagem" for="imagemTotalInput">
-                    <img id="imagemTotalPreview" alt="Imagem de animais" style="display:none;">
-                    <svg id="iconeTotal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+
+                    <img
+                        id="imagemTotalPreview"
+                        alt="Imagem de animais"
+                        style="display:none;"
+                    >
+
+                    <svg
+                        id="iconeTotal"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                    >
+
                         <path d="M7 10V7a2 2 0 0 1 4 0v3M13 10V7a2 2 0 0 1 4 0v3"/>
+
                         <path d="M5 10h14l1 8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2l1-8Z"/>
+
                         <path d="M9 14v2m6-2v2"/>
+
                     </svg>
+
                 </label>
 
-                <input type="file" id="imagemTotalInput" class="imagem-input" accept="image/*">
+                <input
+                    type="file"
+                    id="imagemTotalInput"
+                    class="imagem-input"
+                    accept="image/*"
+                >
 
                 <div class="numero" id="totalAnimais">0</div>
-                <div class="descricao-resumo">Animais cadastrados</div>
+
+                <div class="descricao-resumo">
+                    Animais cadastrados
+                </div>
 
             </div>
 
             <div class="card-resumo">
 
                 <label class="resumo-imagem" for="imagemEspeciesInput">
-                    <img id="imagemEspeciesPreview" alt="Imagem de espécies" style="display:none;">
-                    <svg id="iconeEspecies" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+
+                    <img
+                        id="imagemEspeciesPreview"
+                        alt="Imagem de espécies"
+                        style="display:none;"
+                    >
+
+                    <svg
+                        id="iconeEspecies"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                    >
+
                         <path d="M12 3 3 8l9 5 9-5-9-5Z"/>
+
                         <path d="m3 12 9 5 9-5M3 16l9 5 9-5"/>
+
                     </svg>
+
                 </label>
 
-                <input type="file" id="imagemEspeciesInput" class="imagem-input" accept="image/*">
+                <input
+                    type="file"
+                    id="imagemEspeciesInput"
+                    class="imagem-input"
+                    accept="image/*"
+                >
 
                 <div class="numero" id="totalEspecies">0</div>
-                <div class="descricao-resumo">Espécies cadastradas</div>
+
+                <div class="descricao-resumo">
+                    Espécies cadastradas
+                </div>
 
             </div>
 
@@ -697,22 +751,36 @@ body {
         <!-- LISTA -->
 
         <div class="titulo-lista">
+
             <h2>Rebanho</h2>
 
             <a href="adicionaranimal.html" class="botao-adicionar">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+
+                <svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2">
+
                     <path d="M12 5v14M5 12h14"/>
+
                 </svg>
+
                 Cadastrar
+
             </a>
+
         </div>
 
-        <p class="quantidade" id="quantidadeAnimais">0 animais cadastrados</p>
+        <p class="quantidade" id="quantidadeAnimais">
+            0 animais cadastrados
+        </p>
 
         <div class="busca">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+
+            <svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
+
                 <circle cx="11" cy="11" r="7"/>
                 <path d="m16 16 4 4"/>
+
             </svg>
 
             <input
@@ -720,20 +788,32 @@ body {
                 id="pesquisa"
                 placeholder="Buscar animal por identificação..."
             >
+
         </div>
 
         <section id="estadoVazio" class="vazio">
 
             <div class="vazio-icone">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+
+                <svg viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.7">
+
                     <path d="M7 10V7a2 2 0 0 1 4 0v3M13 10V7a2 2 0 0 1 4 0v3"/>
+
                     <path d="M5 10h14l1 8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2l1-8Z"/>
+
                     <path d="M9 14v2m6-2v2"/>
+
                 </svg>
+
             </div>
 
             <h3>Nenhum animal cadastrado</h3>
-            <p>Cadastre seu primeiro animal para começar a acompanhar seu rebanho.</p>
+
+            <p>
+                Cadastre seu primeiro animal para começar
+                a acompanhar seu rebanho.
+            </p>
 
         </section>
 
@@ -746,33 +826,59 @@ body {
     <nav class="navegacao">
 
         <a href="principal.html" class="nav-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+
+            <svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8">
+
                 <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1V10Z"/>
+
             </svg>
+
             Início
+
         </a>
 
         <a href="rebanho.html" class="nav-item ativo">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+
+            <svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8">
+
                 <path d="M7 10V7a2 2 0 0 1 4 0v3M13 10V7a2 2 0 0 1 4 0v3"/>
+
                 <path d="M5 10h14l1 8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2l1-8Z"/>
+
             </svg>
+
             Animais
+
         </a>
 
         <a href="fazenda.html" class="nav-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+
+            <svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8">
+
                 <path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/>
+
             </svg>
+
             Fazenda
+
         </a>
 
         <a href="ajustes.html" class="nav-item">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+
+            <svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8">
+
                 <circle cx="12" cy="12" r="3"/>
+
                 <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 1.7-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.2h-2.4v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1L8 17l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H6.7v-2.4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9L8 8.6l1.7-1.7.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5v-.2h2.4v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1 1.7 1.7-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.2V14h-.2a1.7 1.7 0 0 0-1.5 1Z"/>
+
             </svg>
+
             Ajustes
+
         </a>
 
     </nav>
@@ -786,37 +892,67 @@ body {
     <div class="modal-conteudo">
 
         <div class="modal-topo">
+
             <h2>Editar animal</h2>
-            <button type="button" class="fechar-modal" id="fecharModal">×</button>
+
+            <button
+                type="button"
+                class="fechar-modal"
+                id="fecharModal"
+            >
+                ×
+            </button>
+
         </div>
 
         <form id="formEdicao">
 
             <div class="campo">
+
                 <label>Foto do animal</label>
 
                 <div class="preview-foto" id="previewFoto">
                     Nenhuma foto
                 </div>
 
-                <input type="file" id="fotoAnimalInput" accept="image/*">
+                <input
+                    type="file"
+                    id="fotoAnimalInput"
+                    accept="image/*"
+                >
+
             </div>
 
             <div class="campo">
-                <label for="editIdentificacao">Identificação</label>
-                <input type="text" id="editIdentificacao" required>
+
+                <label for="editIdentificacao">
+                    Identificação
+                </label>
+
+                <input
+                    type="text"
+                    id="editIdentificacao"
+                    required
+                >
+
             </div>
 
             <div class="linha-campos">
 
                 <div class="campo">
+
                     <label for="editEspecie">Espécie</label>
+
                     <input type="text" id="editEspecie">
+
                 </div>
 
                 <div class="campo">
+
                     <label for="editRaca">Raça</label>
+
                     <input type="text" id="editRaca">
+
                 </div>
 
             </div>
@@ -824,17 +960,25 @@ body {
             <div class="linha-campos">
 
                 <div class="campo">
+
                     <label for="editSexo">Sexo</label>
+
                     <select id="editSexo">
+
                         <option value="">Selecione</option>
                         <option value="Macho">Macho</option>
                         <option value="Fêmea">Fêmea</option>
+
                     </select>
+
                 </div>
 
                 <div class="campo">
+
                     <label for="editIdade">Idade</label>
+
                     <input type="text" id="editIdade">
+
                 </div>
 
             </div>
@@ -842,20 +986,38 @@ body {
             <div class="linha-campos">
 
                 <div class="campo">
+
                     <label for="editPeso">Peso (kg)</label>
-                    <input type="number" id="editPeso" min="0" step="0.1">
+
+                    <input
+                        type="number"
+                        id="editPeso"
+                        min="0"
+                        step="0.1"
+                    >
+
                 </div>
 
                 <div class="campo">
-                    <label for="editData">Data do cadastro</label>
+
+                    <label for="editData">
+                        Data do cadastro
+                    </label>
+
                     <input type="date" id="editData">
+
                 </div>
 
             </div>
 
             <div class="campo">
-                <label for="editObservacoes">Observações</label>
+
+                <label for="editObservacoes">
+                    Observações
+                </label>
+
                 <textarea id="editObservacoes"></textarea>
+
             </div>
 
             <button type="submit" class="botao-salvar">
@@ -868,529 +1030,688 @@ body {
 
 </div>
 
+<!-- SUPABASE -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="./supabase.js"></script>
+
 <script>
-const CHAVE_ANIMAIS = "agro_animais";
 
+"use strict";
+
+const db = window.agroSupabase;
+const BUCKET_FOTOS = "animais";
+
+let usuarioAtual = null;
+let animais = [];
 let animalEmEdicao = null;
-let fotoTemporaria = null;
+let fotoSelecionada = null;
 
-/* LOCAL STORAGE */
+const el = id => document.getElementById(id);
 
-function obterAnimais() {
-    try {
-        const dados = JSON.parse(localStorage.getItem(CHAVE_ANIMAIS));
-        return Array.isArray(dados) ? dados : [];
-    } catch (erro) {
-        return [];
-    }
+const listaAnimais = el("listaAnimais");
+const pesquisa = el("pesquisa");
+const formEdicao = el("formEdicao");
+const fotoAnimalInput = el("fotoAnimalInput");
+
+/* PROTEGER TEXTOS EXIBIDOS */
+
+function escaparHTML(valor) {
+
+    return String(valor ?? "").replace(/[&<>"']/g, c => ({
+
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+
+    }[c]));
+
 }
 
-function salvarAnimais(animais) {
-    try {
-        localStorage.setItem(CHAVE_ANIMAIS, JSON.stringify(animais));
-        localStorage.setItem("agro_total_animais", animais.length);
-        return true;
-    } catch (erro) {
-        alert("Não foi possível salvar. A memória do navegador pode estar cheia. Tente usar uma imagem menor.");
+/* DATA ATUAL */
+
+function dataAtual() {
+
+    const d = new Date();
+
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+
+}
+
+/* AUTENTICAÇÃO */
+
+async function verificarUsuario() {
+
+    if (!db) {
+
+        alert(
+            "Supabase não foi inicializado. Confira supabase.js e a biblioteca."
+        );
+
         return false;
+
     }
+
+    const { data, error } = await db.auth.getUser();
+
+    if (error || !data.user) {
+
+        window.location.href = "login.html";
+
+        return false;
+
+    }
+
+    usuarioAtual = data.user;
+
+    return true;
+
 }
 
-/* REDIMENSIONAR IMAGENS */
+/* CARREGAR ANIMAIS */
 
-function redimensionarImagem(arquivo, tamanhoMaximo = 900) {
+async function carregarAnimais() {
+
+    if (!usuarioAtual) return;
+
+    const { data, error } = await db
+        .from("animais")
+        .select("*")
+        .eq("user_id", usuarioAtual.id)
+        .order("created_at", { ascending: false });
+
+    if (error) {
+
+        console.error(error);
+
+        alert(
+            "Não foi possível carregar os animais: " + error.message
+        );
+
+        return;
+
+    }
+
+    animais = (data || []).map(a => ({
+
+        id: a.id,
+
+        identificacao: a.identificacao || "",
+
+        especie: a.especie || "",
+
+        raca: a.raca || "",
+
+        sexo: a.sexo || "",
+
+        idade: a.idade || "",
+
+        peso: a.peso ?? "",
+
+        dataCadastro: a.data_cadastro || "",
+
+        observacoes: a.observacoes || "",
+
+        foto: a.foto_url || ""
+
+    }));
+
+    atualizarResumo();
+
+    renderizarAnimais();
+
+}
+
+/* ATUALIZAR INDICADORES */
+
+function atualizarResumo() {
+
+    const total = animais.length;
+
+    const especies = new Set(
+
+        animais
+            .map(a => a.especie.trim().toLocaleLowerCase("pt-BR"))
+            .filter(Boolean)
+
+    );
+
+    el("totalAnimais").textContent = total;
+
+    el("totalEspecies").textContent = especies.size;
+
+    el("quantidadeAnimais").textContent =
+        `${total} ${total === 1 ? "animal cadastrado" : "animais cadastrados"}`;
+
+}
+
+/* EXIBIR ANIMAIS */
+
+function renderizarAnimais() {
+
+    const termo = (pesquisa?.value || "")
+        .trim()
+        .toLocaleLowerCase("pt-BR");
+
+    const filtrados = animais.filter(a => [
+
+        a.identificacao,
+        a.especie,
+        a.raca,
+        a.sexo
+
+    ].some(v =>
+
+        String(v).toLocaleLowerCase("pt-BR").includes(termo)
+
+    ));
+
+    listaAnimais.innerHTML = "";
+
+    el("estadoVazio").style.display =
+        animais.length ? "none" : "block";
+
+    if (!animais.length) return;
+
+    if (!filtrados.length) {
+
+        listaAnimais.innerHTML = `
+            <div class="vazio">
+
+                <h3>Nenhum resultado encontrado</h3>
+
+                <p>
+                    Tente outra identificação, espécie ou raça.
+                </p>
+
+            </div>
+        `;
+
+        return;
+
+    }
+
+    filtrados.forEach(a => {
+
+        const card = document.createElement("article");
+
+        card.className = "animal-card";
+
+        const foto = a.foto
+
+            ? `<img src="${escaparHTML(a.foto)}"
+                alt="Foto de ${escaparHTML(a.identificacao)}">`
+
+            : `<div class="animal-foto-vazia">🐄<br>Sem foto</div>`;
+
+        card.innerHTML = `
+
+            <div class="animal-cabecalho">
+
+                <div class="animal-foto">
+                    ${foto}
+                </div>
+
+                <div class="animal-identificacao">
+
+                    <h3>
+                        ${escaparHTML(a.identificacao)}
+                    </h3>
+
+                    <p>
+                        ${escaparHTML(a.especie)}
+                        ${a.raca ? " • " + escaparHTML(a.raca) : ""}
+                    </p>
+
+                </div>
+
+                <span class="etiqueta">
+                    ${escaparHTML(a.sexo || "Não informado")}
+                </span>
+
+            </div>
+
+            <div class="animal-detalhes">
+
+                <div class="detalhe">
+                    Idade
+                    <strong>
+                        ${escaparHTML(a.idade || "Não informada")}
+                    </strong>
+                </div>
+
+                <div class="detalhe">
+                    Peso
+                    <strong>
+                        ${a.peso !== "" && a.peso !== null
+                            ? escaparHTML(a.peso) + " kg"
+                            : "Não informado"}
+                    </strong>
+                </div>
+
+                <div class="detalhe">
+                    Cadastro
+                    <strong>
+                        ${escaparHTML(a.dataCadastro || "Não informado")}
+                    </strong>
+                </div>
+
+                <div class="detalhe">
+                    Raça
+                    <strong>
+                        ${escaparHTML(a.raca || "Não informada")}
+                    </strong>
+                </div>
+
+            </div>
+
+            ${a.observacoes
+                ? `<div class="observacao">
+                    ${escaparHTML(a.observacoes)}
+                   </div>`
+                : ""}
+
+            <div class="acoes-animal">
+
+                <button
+                    class="botao-acao botao-editar"
+                    type="button"
+                    data-editar="${escaparHTML(a.id)}"
+                >
+                    ✎ Editar
+                </button>
+
+                <button
+                    class="botao-acao botao-excluir"
+                    type="button"
+                    data-excluir="${escaparHTML(a.id)}"
+                >
+                    Excluir
+                </button>
+
+            </div>
+
+        `;
+
+        listaAnimais.appendChild(card);
+
+    });
+
+}
+
+/* CLIQUES NOS BOTÕES */
+
+listaAnimais.addEventListener("click", e => {
+
+    const editar = e.target.closest("[data-editar]");
+
+    const excluir = e.target.closest("[data-excluir]");
+
+    if (editar) {
+
+        abrirEdicao(editar.dataset.editar);
+
+    }
+
+    if (excluir) {
+
+        excluirAnimal(excluir.dataset.excluir);
+
+    }
+
+});
+
+/* ABRIR EDIÇÃO */
+
+function abrirEdicao(id) {
+
+    const a = animais.find(x => String(x.id) === String(id));
+
+    if (!a) return;
+
+    animalEmEdicao = a.id;
+
+    fotoSelecionada = null;
+
+    fotoAnimalInput.value = "";
+
+    el("editIdentificacao").value = a.identificacao;
+
+    el("editEspecie").value = a.especie;
+
+    el("editRaca").value = a.raca;
+
+    el("editSexo").value = a.sexo;
+
+    el("editIdade").value = a.idade;
+
+    el("editPeso").value = a.peso;
+
+    el("editData").value = a.dataCadastro || "";
+
+    el("editObservacoes").value = a.observacoes;
+
+    el("previewFoto").innerHTML = a.foto
+
+        ? `<img src="${escaparHTML(a.foto)}" alt="Foto atual">`
+
+        : "Nenhuma foto";
+
+    el("modalEdicao").classList.add("aberto");
+
+}
+
+/* FECHAR EDIÇÃO */
+
+function fecharEdicao() {
+
+    el("modalEdicao").classList.remove("aberto");
+
+    animalEmEdicao = null;
+
+    fotoSelecionada = null;
+
+}
+
+el("fecharModal").addEventListener("click", fecharEdicao);
+
+el("modalEdicao").addEventListener("click", e => {
+
+    if (e.target === el("modalEdicao")) {
+
+        fecharEdicao();
+
+    }
+
+});
+
+/* SELECIONAR NOVA FOTO */
+
+fotoAnimalInput.addEventListener("change", () => {
+
+    fotoSelecionada = fotoAnimalInput.files[0] || null;
+
+    if (fotoSelecionada) {
+
+        el("previewFoto").innerHTML = `
+
+            <img
+                src="${URL.createObjectURL(fotoSelecionada)}"
+                alt="Nova foto"
+            >
+
+        `;
+
+    }
+
+});
+
+/* REDIMENSIONAR IMAGEM */
+
+function redimensionarImagem(arquivo) {
+
     return new Promise((resolve, reject) => {
 
         if (!arquivo || !arquivo.type.startsWith("image/")) {
-            reject(new Error("Arquivo inválido"));
-            return;
+
+            return reject(
+                new Error("Selecione uma imagem válida.")
+            );
+
         }
 
         const leitor = new FileReader();
 
-        leitor.onload = function() {
+        leitor.onerror = () => reject(
+            new Error("Não foi possível ler a imagem.")
+        );
 
-            const imagem = new Image();
+        leitor.onload = () => {
 
-            imagem.onload = function() {
+            const img = new Image();
 
-                const proporcao = Math.min(
+            img.onerror = () => reject(
+                new Error("Imagem inválida.")
+            );
+
+            img.onload = () => {
+
+                const fator = Math.min(
                     1,
-                    tamanhoMaximo / Math.max(imagem.width, imagem.height)
+                    1000 / Math.max(img.width, img.height)
                 );
 
-                const largura = Math.round(imagem.width * proporcao);
-                const altura = Math.round(imagem.height * proporcao);
-
                 const canvas = document.createElement("canvas");
-                canvas.width = largura;
-                canvas.height = altura;
 
-                const contexto = canvas.getContext("2d");
-                contexto.drawImage(imagem, 0, 0, largura, altura);
+                canvas.width = Math.round(img.width * fator);
 
-                resolve(canvas.toDataURL("image/jpeg", 0.75));
+                canvas.height = Math.round(img.height * fator);
+
+                canvas.getContext("2d").drawImage(
+                    img,
+                    0,
+                    0,
+                    canvas.width,
+                    canvas.height
+                );
+
+                canvas.toBlob(blob => {
+
+                    blob
+                        ? resolve(blob)
+                        : reject(
+                            new Error("Falha ao processar a imagem.")
+                        );
+
+                }, "image/jpeg", 0.82);
+
             };
 
-            imagem.onerror = reject;
-            imagem.src = leitor.result;
+            img.src = leitor.result;
+
         };
 
-        leitor.onerror = reject;
         leitor.readAsDataURL(arquivo);
+
     });
+
 }
 
-/* IMAGENS DOS CARDS DE RESUMO */
+/* ENVIAR FOTO */
 
-async function salvarImagemResumo(arquivo, chave, previewId, iconeId) {
+async function enviarFoto(arquivo) {
+
+    const blob = await redimensionarImagem(arquivo);
+
+    const caminho =
+        `${usuarioAtual.id}/${crypto.randomUUID()}.jpg`;
+
+    const { error } = await db.storage
+        .from(BUCKET_FOTOS)
+        .upload(caminho, blob, {
+            contentType: "image/jpeg",
+            upsert: false
+        });
+
+    if (error) throw error;
+
+    return db.storage
+        .from(BUCKET_FOTOS)
+        .getPublicUrl(caminho)
+        .data.publicUrl;
+
+}
+
+/* SALVAR EDIÇÃO */
+
+formEdicao.addEventListener("submit", async e => {
+
+    e.preventDefault();
+
+    if (!animalEmEdicao || !usuarioAtual) return;
+
+    const botao = formEdicao.querySelector(
+        'button[type="submit"]'
+    );
+
+    botao.disabled = true;
+
+    botao.textContent = "Salvando...";
 
     try {
-        const imagem = await redimensionarImagem(arquivo, 400);
 
-        localStorage.setItem(chave, imagem);
-
-        mostrarImagemResumo(imagem, previewId, iconeId);
-
-    } catch (erro) {
-        alert("Não foi possível carregar essa imagem.");
-    }
-}
-
-function mostrarImagemResumo(imagem, previewId, iconeId) {
-
-    const preview = document.getElementById(previewId);
-    const icone = document.getElementById(iconeId);
-
-    if (imagem) {
-        preview.src = imagem;
-        preview.style.display = "block";
-        icone.style.display = "none";
-    }
-}
-
-document.getElementById("imagemTotalInput").addEventListener("change", async function() {
-
-    if (this.files[0]) {
-        await salvarImagemResumo(
-            this.files[0],
-            "agro_imagem_total",
-            "imagemTotalPreview",
-            "iconeTotal"
-        );
-    }
-
-    this.value = "";
-});
-
-document.getElementById("imagemEspeciesInput").addEventListener("change", async function() {
-
-    if (this.files[0]) {
-        await salvarImagemResumo(
-            this.files[0],
-            "agro_imagem_especies",
-            "imagemEspeciesPreview",
-            "iconeEspecies"
-        );
-    }
-
-    this.value = "";
-});
-
-/* DETALHES */
-
-function criarDetalhe(rotulo, valor) {
-
-    const div = document.createElement("div");
-    div.className = "detalhe";
-
-    const titulo = document.createElement("span");
-    titulo.textContent = rotulo;
-
-    const texto = document.createElement("strong");
-    texto.textContent = valor || "Não informado";
-
-    div.append(titulo, texto);
-
-    return div;
-}
-
-/* FOTO DO ANIMAL */
-
-function criarAreaFoto(animal) {
-
-    const area = document.createElement("div");
-    area.className = "animal-foto";
-
-    if (animal.foto) {
-
-        const imagem = document.createElement("img");
-        imagem.src = animal.foto;
-        imagem.alt = "Foto de " + (animal.identificacao || "animal");
-
-        area.appendChild(imagem);
-
-    } else {
-
-        const vazio = document.createElement("div");
-        vazio.className = "animal-foto-vazia";
-
-        vazio.innerHTML = `
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-                <rect x="3" y="4" width="18" height="16" rx="3"/>
-                <circle cx="9" cy="10" r="2"/>
-                <path d="m4 17 5-4 3 3 3-4 5 5"/>
-            </svg>
-            Sem foto
-        `;
-
-        area.appendChild(vazio);
-    }
-
-    return area;
-}
-
-/* EXCLUIR */
-
-function excluirAnimal(id) {
-
-    if (!confirm("Deseja realmente excluir este animal?")) {
-        return;
-    }
-
-    const animais = obterAnimais().filter(
-        animal => String(animal.id) !== String(id)
-    );
-
-    if (salvarAnimais(animais)) {
-        carregarAnimais();
-    }
-}
-
-/* EDITAR */
-
-function abrirEdicao(id) {
-
-    const animais = obterAnimais();
-
-    const animal = animais.find(
-        item => String(item.id) === String(id)
-    );
-
-    if (!animal) {
-        alert("Animal não encontrado.");
-        return;
-    }
-
-    animalEmEdicao = id;
-    fotoTemporaria = animal.foto || null;
-
-    document.getElementById("editIdentificacao").value = animal.identificacao || "";
-    document.getElementById("editEspecie").value = animal.especie || "";
-    document.getElementById("editRaca").value = animal.raca || "";
-    document.getElementById("editSexo").value = animal.sexo || "";
-    document.getElementById("editIdade").value = animal.idade || "";
-    document.getElementById("editPeso").value = animal.peso || "";
-    document.getElementById("editObservacoes").value = animal.observacoes || "";
-
-    const data = animal.dataCadastro || "";
-
-    document.getElementById("editData").value =
-        /^\d{4}-\d{2}-\d{2}$/.test(data) ? data : "";
-
-    atualizarPreviewFoto();
-
-    document.getElementById("fotoAnimalInput").value = "";
-    document.getElementById("modalEdicao").classList.add("aberto");
-}
-
-function fecharEdicao() {
-
-    document.getElementById("modalEdicao").classList.remove("aberto");
-
-    animalEmEdicao = null;
-    fotoTemporaria = null;
-}
-
-function atualizarPreviewFoto() {
-
-    const preview = document.getElementById("previewFoto");
-
-    preview.innerHTML = "";
-
-    if (fotoTemporaria) {
-
-        const imagem = document.createElement("img");
-        imagem.src = fotoTemporaria;
-        imagem.alt = "Prévia da foto";
-
-        preview.appendChild(imagem);
-
-    } else {
-        preview.textContent = "Nenhuma foto";
-    }
-}
-
-document.getElementById("fotoAnimalInput").addEventListener("change", async function() {
-
-    if (!this.files[0]) return;
-
-    try {
-        fotoTemporaria = await redimensionarImagem(this.files[0], 900);
-        atualizarPreviewFoto();
-
-    } catch (erro) {
-        alert("Não foi possível carregar a foto.");
-    }
-
-    this.value = "";
-});
-
-document.getElementById("formEdicao").addEventListener("submit", function(event) {
-
-    event.preventDefault();
-
-    if (animalEmEdicao === null) return;
-
-    const animais = obterAnimais();
-
-    const indice = animais.findIndex(
-        animal => String(animal.id) === String(animalEmEdicao)
-    );
-
-    if (indice === -1) {
-        alert("Não foi possível localizar o animal.");
-        fecharEdicao();
-        return;
-    }
-
-    animais[indice] = {
-        ...animais[indice],
-        identificacao: document.getElementById("editIdentificacao").value.trim(),
-        especie: document.getElementById("editEspecie").value.trim(),
-        raca: document.getElementById("editRaca").value.trim(),
-        sexo: document.getElementById("editSexo").value,
-        idade: document.getElementById("editIdade").value.trim(),
-        peso: document.getElementById("editPeso").value,
-        dataCadastro: document.getElementById("editData").value,
-        observacoes: document.getElementById("editObservacoes").value.trim(),
-        foto: fotoTemporaria
-    };
-
-    if (salvarAnimais(animais)) {
-        fecharEdicao();
-        carregarAnimais();
-        alert("Dados do animal atualizados com sucesso!");
-    }
-});
-
-document.getElementById("fecharModal").addEventListener("click", fecharEdicao);
-
-document.getElementById("modalEdicao").addEventListener("click", function(event) {
-
-    if (event.target === this) {
-        fecharEdicao();
-    }
-});
-
-/* RENDERIZAR LISTA */
-
-function carregarAnimais() {
-
-    let animais = obterAnimais();
-
-    // Garante um identificador para registros antigos.
-    let alterouIds = false;
-
-    animais.forEach((animal, indice) => {
-
-        if (animal.id === undefined || animal.id === null) {
-
-            animal.id = "animal-" + Date.now() + "-" + indice;
-            alterouIds = true;
-        }
-    });
-
-    if (alterouIds) {
-        salvarAnimais(animais);
-    }
-
-    document.getElementById("totalAnimais").textContent = animais.length;
-
-    const especies = new Set(
-        animais
-            .map(animal => (animal.especie || "").trim().toLowerCase())
-            .filter(Boolean)
-    );
-
-    document.getElementById("totalEspecies").textContent = especies.size;
-
-    document.getElementById("quantidadeAnimais").textContent =
-        animais.length === 1
-            ? "1 animal cadastrado"
-            : animais.length + " animais cadastrados";
-
-    const lista = document.getElementById("listaAnimais");
-    const vazio = document.getElementById("estadoVazio");
-
-    lista.innerHTML = "";
-
-    vazio.style.display = animais.length === 0 ? "block" : "none";
-
-    const termo = document.getElementById("pesquisa").value
-        .trim().toLowerCase();
-
-    const filtrados = animais.filter(animal =>
-
-        (animal.identificacao || "").toLowerCase().includes(termo) ||
-        (animal.especie || "").toLowerCase().includes(termo) ||
-        (animal.raca || "").toLowerCase().includes(termo)
-    );
-
-    if (animais.length > 0 && filtrados.length === 0) {
-
-        const mensagem = document.createElement("p");
-        mensagem.className = "quantidade";
-        mensagem.textContent = "Nenhum animal encontrado para essa busca.";
-
-        lista.appendChild(mensagem);
-    }
-
-    filtrados.forEach(animal => {
-
-        const card = document.createElement("article");
-        card.className = "animal-card";
-
-        const cabecalho = document.createElement("div");
-        cabecalho.className = "animal-cabecalho";
-
-        const foto = criarAreaFoto(animal);
-
-        const identificacao = document.createElement("div");
-        identificacao.className = "animal-identificacao";
-
-        const nome = document.createElement("h3");
-        nome.textContent = animal.identificacao || "Animal sem identificação";
-
-        const raca = document.createElement("p");
-        raca.textContent = animal.raca || "Raça não informada";
-
-        identificacao.append(nome, raca);
-
-        const etiqueta = document.createElement("span");
-        etiqueta.className = "etiqueta";
-        etiqueta.textContent = animal.especie || "Outro";
-
-        cabecalho.append(foto, identificacao, etiqueta);
-
-        const detalhes = document.createElement("div");
-        detalhes.className = "animal-detalhes";
-
-        detalhes.append(
-            criarDetalhe("Sexo", animal.sexo),
-            criarDetalhe("Idade", animal.idade),
-            criarDetalhe("Peso", animal.peso ? animal.peso + " kg" : ""),
-            criarDetalhe("Data do cadastro", animal.dataCadastro)
+        const atual = animais.find(
+            a => String(a.id) === String(animalEmEdicao)
         );
 
-        card.append(cabecalho, detalhes);
+        if (!atual) {
 
-        if (animal.observacoes) {
+            throw new Error("Animal não encontrado.");
 
-            const observacao = document.createElement("div");
-            observacao.className = "observacao";
-
-            observacao.textContent = "Observações: " + animal.observacoes;
-
-            card.appendChild(observacao);
         }
 
-        const acoes = document.createElement("div");
-        acoes.className = "acoes-animal";
+        const pesoTexto = el("editPeso").value.trim();
 
-        const botaoFoto = document.createElement("button");
-        botaoFoto.type = "button";
-        botaoFoto.className = "botao-acao botao-foto";
-        botaoFoto.innerHTML = `
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="3" y="4" width="18" height="16" rx="3"/>
-                <circle cx="9" cy="10" r="2"/>
-                <path d="m4 17 5-4 3 3 3-4 5 5"/>
-            </svg>
-            ${animal.foto ? "Alterar foto" : "Adicionar foto"}
-        `;
+        const peso = pesoTexto === ""
+            ? null
+            : Number(pesoTexto);
 
-        botaoFoto.addEventListener("click", () => abrirEdicao(animal.id));
+        if (peso !== null && (!Number.isFinite(peso) || peso < 0)) {
 
-        const botaoEditar = document.createElement("button");
-        botaoEditar.type = "button";
-        botaoEditar.className = "botao-acao botao-editar";
-        botaoEditar.innerHTML = `
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="m16 4 4 4M4 20l4-.8L19 8a2.8 2.8 0 0 0-4-4L4 15l0 5Z"/>
-            </svg>
-            Editar
-        `;
+            throw new Error("Informe um peso válido.");
 
-        botaoEditar.addEventListener("click", () => abrirEdicao(animal.id));
+        }
 
-        const botaoExcluir = document.createElement("button");
-        botaoExcluir.type = "button";
-        botaoExcluir.className = "botao-acao botao-excluir";
-        botaoExcluir.innerHTML = `
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/>
-            </svg>
-            Excluir
-        `;
+        let fotoUrl = atual.foto;
 
-        botaoExcluir.addEventListener("click", () => excluirAnimal(animal.id));
+        if (fotoSelecionada) {
 
-        acoes.append(botaoFoto, botaoEditar, botaoExcluir);
+            fotoUrl = await enviarFoto(fotoSelecionada);
 
-        card.appendChild(acoes);
-        lista.appendChild(card);
-    });
-}
+        }
 
-/* CARREGAMENTO DAS IMAGENS SALVAS */
+        const dados = {
 
-function carregarImagensSalvas() {
+            identificacao:
+                el("editIdentificacao").value.trim(),
 
-    const imagemTotal = localStorage.getItem("agro_imagem_total");
+            especie:
+                el("editEspecie").value.trim(),
 
-    if (imagemTotal) {
-        mostrarImagemResumo(
-            imagemTotal,
-            "imagemTotalPreview",
-            "iconeTotal"
+            raca:
+                el("editRaca").value.trim() || null,
+
+            sexo:
+                el("editSexo").value,
+
+            idade:
+                el("editIdade").value.trim() || null,
+
+            peso: peso,
+
+            data_cadastro:
+                el("editData").value || null,
+
+            observacoes:
+                el("editObservacoes").value.trim() || null,
+
+            foto_url: fotoUrl
+
+        };
+
+        if (!dados.identificacao || !dados.especie || !dados.sexo) {
+
+            throw new Error(
+                "Preencha identificação, espécie e sexo."
+            );
+
+        }
+
+        const { error } = await db
+            .from("animais")
+            .update(dados)
+            .eq("id", animalEmEdicao)
+            .eq("user_id", usuarioAtual.id);
+
+        if (error) throw error;
+
+        fecharEdicao();
+
+        await carregarAnimais();
+
+        alert("Animal atualizado com sucesso!");
+
+    } catch (err) {
+
+        console.error(err);
+
+        alert(
+            "Não foi possível atualizar: " + err.message
         );
+
+    } finally {
+
+        botao.disabled = false;
+
+        botao.textContent = "Salvar alterações";
+
     }
 
-    const imagemEspecies = localStorage.getItem("agro_imagem_especies");
+});
 
-    if (imagemEspecies) {
-        mostrarImagemResumo(
-            imagemEspecies,
-            "imagemEspeciesPreview",
-            "iconeEspecies"
+/* EXCLUIR ANIMAL */
+
+async function excluirAnimal(id) {
+
+    if (!usuarioAtual) return;
+
+    const confirmar = confirm(
+        "Tem certeza de que deseja excluir este animal?"
+    );
+
+    if (!confirmar) return;
+
+    const { error } = await db
+        .from("animais")
+        .delete()
+        .eq("id", id)
+        .eq("user_id", usuarioAtual.id);
+
+    if (error) {
+
+        console.error(error);
+
+        alert(
+            "Não foi possível excluir: " + error.message
         );
+
+        return;
+
     }
+
+    await carregarAnimais();
+
 }
+
+/* PESQUISA */
+
+pesquisa.addEventListener("input", renderizarAnimais);
 
 /* INICIALIZAÇÃO */
 
-document.getElementById("pesquisa").addEventListener("input", carregarAnimais);
+async function iniciarRebanho() {
 
-document.addEventListener("DOMContentLoaded", function() {
-    carregarImagensSalvas();
-    carregarAnimais();
-});
+    if (await verificarUsuario()) {
 
-window.addEventListener("pageshow", function() {
-    carregarImagensSalvas();
-    carregarAnimais();
-});
+        await carregarAnimais();
+
+    }
+
+}
+
+iniciarRebanho();
 
 </script>
 

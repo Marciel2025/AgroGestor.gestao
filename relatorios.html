@@ -1,1281 +1,2430 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Relatórios - AgroGestor+</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-:root {
-    --verde: #07852f;
-    --verde-escuro: #176321;
-    --fundo: #f8f9fb;
-    --borda: #e5e5e5;
-    --cinza: #666;
-    --vermelho: #c62828;
-}
+    <title>Relatórios - AgroGestor+</title>
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
+    <style>
+        :root {
+            --verde: #07852f;
+            --verde-escuro: #176321;
+            --verde-claro: #62ad3d;
+            --verde-fundo: #edf6e9;
+            --fundo: #f5f7f5;
+            --branco: #ffffff;
+            --texto: #263329;
+            --texto-secundario: #718075;
+            --borda: #e5ebe5;
+            --vermelho: #dc3545;
+            --laranja: #e99b24;
+            --azul: #2879c7;
+            --sombra: 0 4px 18px rgba(0, 0, 0, 0.05);
+        }
 
-body {
-    background: var(--fundo);
-    color: #222;
-}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-.container {
-    max-width: 430px;
-    min-height: 100vh;
-    margin: auto;
-    padding-bottom: 100px;
-}
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--fundo);
+            color: var(--texto);
+        }
 
-header {
-    background: var(--verde);
-    color: white;
-    padding: 25px 20px;
-    border-radius: 0 0 22px 22px;
-}
+        button,
+        input {
+            font: inherit;
+        }
 
-header h1 {
-    font-size: 23px;
-    margin-bottom: 6px;
-}
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
 
-header p {
-    font-size: 13px;
-    opacity: .9;
-}
+        /* MENU LATERAL */
 
-.conteudo {
-    padding: 18px;
-}
+        .sidebar {
+            width: 250px;
+            background: var(--verde-escuro);
+            color: white;
+            padding: 25px 16px;
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
+            z-index: 100;
+            overflow-y: auto;
+        }
 
-.atualizacao {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: #e8f5e9;
-    color: var(--verde-escuro);
-    padding: 11px;
-    border-radius: 10px;
-    font-size: 12px;
-    margin-bottom: 18px;
-}
+        .logo-area {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 35px;
+        }
 
-.ponto {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--verde);
-    flex-shrink: 0;
-}
+        .logo-area img {
+            max-width: 175px;
+            max-height: 100px;
+            object-fit: contain;
+        }
 
-.secao-titulo {
-    margin: 22px 0 13px;
-}
+        .menu-titulo {
+            font-size: 11px;
+            color: #b9d9bd;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 22px 12px 10px;
+        }
 
-.secao-titulo h2 {
-    font-size: 18px;
-}
+        .menu {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
 
-.secao-titulo p {
-    font-size: 12px;
-    color: var(--cinza);
-    margin-top: 5px;
-}
+        .menu a {
+            color: #eaf4eb;
+            text-decoration: none;
+            padding: 13px 14px;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            transition: .2s;
+        }
 
-.grade {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 11px;
-}
+        .menu a:hover,
+        .menu a.ativo {
+            background: rgba(255, 255, 255, .16);
+            color: white;
+        }
 
-.card {
-    background: white;
-    border-radius: 14px;
-    padding: 15px;
-    box-shadow: 0 2px 8px #0000000a;
-    min-width: 0;
-}
+        .menu a.ativo {
+            border-left: 4px solid #a7e18a;
+        }
 
-.card .icone {
-    font-size: 22px;
-    margin-bottom: 10px;
-}
+        .menu-icone {
+            width: 22px;
+            text-align: center;
+            font-size: 17px;
+        }
 
-.card span {
-    display: block;
-    font-size: 12px;
-    color: var(--cinza);
-    margin-bottom: 7px;
-}
+        /* CONTEÚDO */
 
-.card strong {
-    display: block;
-    font-size: 21px;
-    color: var(--verde);
-    overflow-wrap: anywhere;
-}
+        .conteudo {
+            width: calc(100% - 250px);
+            margin-left: 250px;
+            padding: 28px;
+            min-width: 0;
+        }
 
-.card small {
-    display: block;
-    color: #888;
-    font-size: 10px;
-    margin-top: 6px;
-}
+        .topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 28px;
+        }
 
-.card.vermelho strong {
-    color: var(--vermelho);
-}
+        .topo h1 {
+            font-size: 27px;
+            color: var(--verde-escuro);
+            margin-bottom: 6px;
+        }
 
-.card.neutro strong {
-    color: #333;
-}
+        .topo p {
+            font-size: 14px;
+            color: var(--texto-secundario);
+        }
 
-.bloco {
-    background: white;
-    border-radius: 14px;
-    padding: 16px;
-    margin-bottom: 14px;
-    box-shadow: 0 2px 8px #0000000a;
-}
+        .acoes-topo {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
 
-.linha {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--borda);
-    font-size: 13px;
-}
+        .botao {
+            border: none;
+            padding: 12px 17px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: .2s;
+        }
 
-.linha:last-child {
-    border-bottom: none;
-}
+        .botao:hover {
+            transform: translateY(-1px);
+            opacity: .92;
+        }
 
-.linha span {
-    color: var(--cinza);
-}
+        .botao-verde {
+            background: var(--verde);
+            color: white;
+        }
 
-.linha strong {
-    text-align: right;
-    overflow-wrap: anywhere;
-}
+        .botao-claro {
+            background: white;
+            color: var(--verde-escuro);
+            border: 1px solid var(--borda);
+        }
 
-.valor-verde {
-    color: var(--verde);
-}
+        /* STATUS */
 
-.valor-vermelho {
-    color: var(--vermelho);
-}
+        .status-atualizacao {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: var(--texto-secundario);
+            margin-bottom: 20px;
+        }
 
-.campo {
-    margin-bottom: 12px;
-}
+        .status-ponto {
+            width: 8px;
+            height: 8px;
+            background: var(--verde);
+            border-radius: 50%;
+        }
 
-.campo label {
-    display: block;
-    font-size: 13px;
-    font-weight: bold;
-    margin-bottom: 7px;
-}
+        .status-ponto.erro {
+            background: var(--vermelho);
+        }
 
-.campo input {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid var(--borda);
-    border-radius: 9px;
-    font-size: 14px;
-    background: white;
-}
+        /* SEÇÕES */
 
-.btn {
-    width: 100%;
-    padding: 13px;
-    border: none;
-    border-radius: 9px;
-    background: var(--verde);
-    color: white;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-}
+        .secao {
+            margin-bottom: 30px;
+        }
 
-.btn-secundario {
-    background: white;
-    border: 1px solid var(--verde);
-    color: var(--verde);
-    margin-top: 9px;
-}
+        .secao-cabecalho {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
 
-.lista-categorias {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
+        .secao-cabecalho h2 {
+            font-size: 19px;
+            color: var(--verde-escuro);
+        }
 
-.categoria-linha {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    font-size: 13px;
-}
+        .secao-cabecalho span {
+            color: var(--texto-secundario);
+            font-size: 12px;
+        }
 
-.categoria-linha span {
-    color: var(--cinza);
-}
+        /* CARDS */
 
-.barra-fundo {
-    width: 100%;
-    height: 9px;
-    background: #edf0ed;
-    border-radius: 20px;
-    overflow: hidden;
-    margin-top: 6px;
-}
+        .grade-cards {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 15px;
+        }
 
-.barra {
-    height: 100%;
-    background: var(--verde);
-    border-radius: 20px;
-    width: 0%;
-}
+        .card {
+            background: white;
+            border: 1px solid var(--borda);
+            border-radius: 13px;
+            padding: 19px;
+            box-shadow: var(--sombra);
+            min-width: 0;
+        }
 
-.aviso {
-    padding: 12px;
-    background: #fff7df;
-    color: #795900;
-    font-size: 12px;
-    border-radius: 10px;
-    line-height: 1.5;
-    margin-bottom: 14px;
-}
+        .card-topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
 
-.estado-vazio {
-    color: #888;
-    font-size: 13px;
-    text-align: center;
-    padding: 14px 5px;
-}
+        .card-titulo {
+            color: var(--texto-secundario);
+            font-size: 12px;
+            font-weight: 600;
+        }
 
-.menu-inferior {
-    position: fixed;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100%;
-    max-width: 430px;
-    height: 68px;
-    background: white;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    box-shadow: 0 -2px 12px #00000012;
-    border-radius: 16px 16px 0 0;
-    z-index: 100;
-}
+        .card-icone {
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--verde-fundo);
+            font-size: 19px;
+            flex-shrink: 0;
+        }
 
-.menu-item {
-    text-decoration: none;
-    color: #777;
-    font-size: 10px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
-    flex: 1;
-}
+        .card-valor {
+            font-size: 27px;
+            font-weight: 700;
+            color: var(--verde-escuro);
+            overflow-wrap: anywhere;
+        }
 
-.menu-item span {
-    font-size: 21px;
-}
+        .card-descricao {
+            font-size: 11px;
+            color: var(--texto-secundario);
+            margin-top: 7px;
+        }
 
-.menu-item.ativo {
-    color: var(--verde);
-    font-weight: bold;
-}
+        .card.alerta .card-valor {
+            color: var(--laranja);
+        }
 
-.menu-adicionar {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: var(--verde);
-    color: white;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 28px;
-    margin-top: -25px;
-    box-shadow: 0 3px 8px #00000025;
-}
-</style>
+        .card.perigo .card-valor {
+            color: var(--vermelho);
+        }
+
+        .card.azul .card-valor {
+            color: var(--azul);
+        }
+
+        /* PAINÉIS */
+
+        .painel {
+            background: white;
+            border: 1px solid var(--borda);
+            border-radius: 13px;
+            padding: 21px;
+            box-shadow: var(--sombra);
+        }
+
+        .painel h3 {
+            font-size: 15px;
+            margin-bottom: 18px;
+            color: var(--texto);
+        }
+
+        .grade-dupla {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .grade-tripla {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        /* BARRAS */
+
+        .barra-item {
+            margin-bottom: 17px;
+        }
+
+        .barra-info {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .barra-info strong {
+            color: var(--texto);
+        }
+
+        .barra-fundo {
+            height: 9px;
+            background: #edf1ed;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .barra-preenchimento {
+            height: 100%;
+            background: var(--verde);
+            border-radius: 20px;
+            transition: width .3s;
+        }
+
+        .barra-preenchimento.laranja {
+            background: var(--laranja);
+        }
+
+        .barra-preenchimento.vermelho {
+            background: var(--vermelho);
+        }
+
+        .barra-preenchimento.azul {
+            background: var(--azul);
+        }
+
+        /* INFORMAÇÕES */
+
+        .informacao-linha {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--borda);
+            font-size: 13px;
+        }
+
+        .informacao-linha:last-child {
+            border-bottom: none;
+        }
+
+        .informacao-linha span {
+            color: var(--texto-secundario);
+        }
+
+        .informacao-linha strong {
+            text-align: right;
+        }
+
+        /* FINANCEIRO */
+
+        .financeiro-card {
+            padding: 21px;
+            background: white;
+            border: 1px solid var(--borda);
+            border-radius: 13px;
+            box-shadow: var(--sombra);
+        }
+
+        .financeiro-card span {
+            color: var(--texto-secundario);
+            font-size: 12px;
+        }
+
+        .financeiro-card strong {
+            display: block;
+            margin-top: 12px;
+            font-size: 25px;
+            overflow-wrap: anywhere;
+        }
+
+        .receita {
+            color: var(--verde);
+        }
+
+        .despesa {
+            color: var(--vermelho);
+        }
+
+        .saldo {
+            color: var(--azul);
+        }
+
+        /* TABELA */
+
+        .tabela-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 400px;
+        }
+
+        th,
+        td {
+            padding: 13px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--borda);
+            font-size: 12px;
+        }
+
+        th {
+            color: var(--texto-secundario);
+            background: #fafcfa;
+            font-weight: 600;
+        }
+
+        td {
+            color: var(--texto);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .badge-verde {
+            color: #167438;
+            background: #e4f5e8;
+        }
+
+        .badge-laranja {
+            color: #a96808;
+            background: #fff1d9;
+        }
+
+        .badge-vermelho {
+            color: #c42b3b;
+            background: #fde7e9;
+        }
+
+        .badge-azul {
+            color: #2169ad;
+            background: #e5f1ff;
+        }
+
+        /* ÁREA DA FAZENDA */
+
+        .campo-area {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .campo-area input {
+            flex: 1;
+            min-width: 0;
+            border: 1px solid var(--borda);
+            border-radius: 8px;
+            padding: 11px;
+            outline: none;
+        }
+
+        .campo-area input:focus {
+            border-color: var(--verde);
+        }
+
+        .campo-area button {
+            background: var(--verde);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 0 17px;
+            cursor: pointer;
+        }
+
+        /* MENSAGENS */
+
+        .mensagem-vazia {
+            text-align: center;
+            padding: 25px 12px;
+            color: var(--texto-secundario);
+            font-size: 13px;
+        }
+
+        .aviso {
+            padding: 13px 15px;
+            border-radius: 9px;
+            margin-bottom: 18px;
+            font-size: 12px;
+            display: none;
+        }
+
+        .aviso.erro {
+            display: block;
+            color: #a4212d;
+            background: #fdebed;
+            border: 1px solid #f5c7cc;
+        }
+
+        .aviso.sucesso {
+            display: block;
+            color: #176321;
+            background: #e8f6e9;
+            border: 1px solid #c9e9cd;
+        }
+
+        .rodape {
+            text-align: center;
+            color: var(--texto-secundario);
+            font-size: 11px;
+            padding: 25px 0 10px;
+        }
+
+        /* RESPONSIVIDADE */
+
+        @media (max-width: 1100px) {
+            .grade-cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 800px) {
+            .sidebar {
+                width: 70px;
+                padding: 20px 8px;
+            }
+
+            .logo-area img {
+                width: 48px;
+            }
+
+            .menu-titulo {
+                display: none;
+            }
+
+            .menu a {
+                justify-content: center;
+                padding: 13px 5px;
+            }
+
+            .menu-texto {
+                display: none;
+            }
+
+            .menu-icone {
+                font-size: 20px;
+            }
+
+            .conteudo {
+                width: calc(100% - 70px);
+                margin-left: 70px;
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .conteudo {
+                padding: 15px;
+            }
+
+            .topo {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .topo h1 {
+                font-size: 23px;
+            }
+
+            .acoes-topo {
+                width: 100%;
+            }
+
+            .acoes-topo button {
+                flex: 1;
+            }
+
+            .grade-cards {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .card {
+                padding: 14px;
+            }
+
+            .card-valor {
+                font-size: 22px;
+            }
+
+            .card-icone {
+                width: 32px;
+                height: 32px;
+                font-size: 16px;
+            }
+
+            .grade-dupla,
+            .grade-tripla {
+                grid-template-columns: 1fr;
+            }
+
+            .painel {
+                padding: 16px;
+            }
+
+            .financeiro-card {
+                padding: 16px;
+            }
+
+            .financeiro-card strong {
+                font-size: 22px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .sidebar,
+            .acoes-topo,
+            .campo-area button,
+            .campo-area input {
+                display: none !important;
+            }
+
+            .conteudo {
+                width: 100%;
+                margin: 0;
+                padding: 0;
+            }
+
+            .card,
+            .painel,
+            .financeiro-card {
+                box-shadow: none;
+                break-inside: avoid;
+            }
+
+            .secao {
+                break-inside: avoid;
+            }
+
+            .grade-cards {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<div class="container">
+<div class="layout">
 
-<header>
-    <h1>Relatórios da Fazenda</h1>
-    <p>Visão geral de todo o AgroGestor+</p>
-</header>
+    <!-- MENU LATERAL -->
 
-<main class="conteudo">
+    <aside class="sidebar">
 
-    <div class="atualizacao">
-        <div class="ponto"></div>
-        <span id="estadoAtualizacao">
-            Atualização automática ativada
-        </span>
-    </div>
-
-    <!-- RESUMO GERAL -->
-
-    <div class="secao-titulo">
-        <h2>Resumo geral</h2>
-        <p>Indicadores atualizados das páginas cadastradas</p>
-    </div>
-
-    <section class="grade">
-
-        <div class="card">
-            <div class="icone">🌾</div>
-            <span>Área plantada</span>
-            <strong id="areaPlantada">0 ha</strong>
+        <div class="logo-area">
+            <img src="AgroGestor.png" alt="AgroGestor+">
         </div>
 
-        <div class="card">
-            <div class="icone">🏡</div>
-            <span>Tamanho da fazenda</span>
-            <strong id="areaFazenda">Não informado</strong>
+        <div class="menu-titulo">Menu principal</div>
+
+        <nav class="menu">
+
+            <a href="principal.html">
+                <span class="menu-icone">⌂</span>
+                <span class="menu-texto">Início</span>
+            </a>
+
+            <a href="rebanho.html">
+                <span class="menu-icone">🐄</span>
+                <span class="menu-texto">Rebanho</span>
+            </a>
+
+            <a href="lavoura.html">
+                <span class="menu-icone">🌱</span>
+                <span class="menu-texto">Lavouras</span>
+            </a>
+
+            <a href="maquinas.html">
+                <span class="menu-icone">🚜</span>
+                <span class="menu-texto">Máquinas</span>
+            </a>
+
+            <a href="estoque.html">
+                <span class="menu-icone">📦</span>
+                <span class="menu-texto">Estoque</span>
+            </a>
+
+            <a href="financas.html">
+                <span class="menu-icone">💰</span>
+                <span class="menu-texto">Financeiro</span>
+            </a>
+
+            <a href="relatorios.html" class="ativo">
+                <span class="menu-icone">📊</span>
+                <span class="menu-texto">Relatórios</span>
+            </a>
+
+            <a href="notificacoes.html">
+                <span class="menu-icone">🔔</span>
+                <span class="menu-texto">Notificações</span>
+            </a>
+
+            <a href="perfil.html">
+                <span class="menu-icone">👤</span>
+                <span class="menu-texto">Meu perfil</span>
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+
+    <main class="conteudo">
+
+        <header class="topo">
+
+            <div>
+                <h1>Relatórios gerais</h1>
+                <p>Acompanhe os principais indicadores da sua propriedade.</p>
+            </div>
+
+            <div class="acoes-topo">
+
+                <button
+                    class="botao botao-claro"
+                    onclick="atualizarRelatorios()"
+                    id="botaoAtualizar"
+                >
+                    ↻ Atualizar
+                </button>
+
+                <button
+                    class="botao botao-verde"
+                    onclick="window.print()"
+                >
+                    Imprimir / PDF
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <div class="status-atualizacao">
+
+            <span class="status-ponto" id="pontoStatus"></span>
+
+            <span id="ultimaAtualizacao">
+                Preparando relatórios...
+            </span>
+
         </div>
 
-        <div class="card">
-            <div class="icone">🐄</div>
-            <span>Total de animais</span>
-            <strong id="totalAnimais">0</strong>
-        </div>
-
-        <div class="card">
-            <div class="icone">🚜</div>
-            <span>Total de máquinas</span>
-            <strong id="totalMaquinas">0</strong>
-        </div>
 
-        <div class="card">
-            <div class="icone">🚜</div>
-            <span>Tratores</span>
-            <strong id="totalTratores">0</strong>
-        </div>
+        <div id="avisoSistema" class="aviso"></div>
 
-        <div class="card">
-            <div class="icone">📦</div>
-            <span>Produtos no estoque</span>
-            <strong id="totalProdutos">0</strong>
-        </div>
 
-    </section>
+        <!-- RESUMO GERAL -->
 
-    <!-- FAZENDA -->
+        <section class="secao">
 
-    <div class="secao-titulo">
-        <h2>Área da propriedade</h2>
-    </div>
+            <div class="secao-cabecalho">
+                <h2>Visão geral da propriedade</h2>
+                <span>Indicadores principais</span>
+            </div>
 
-    <div class="bloco">
-
-        <div class="linha">
-            <span>Tamanho total da fazenda</span>
-            <strong id="relatorioAreaFazenda">Não informado</strong>
-        </div>
-
-        <div class="linha">
-            <span>Área plantada</span>
-            <strong id="relatorioAreaPlantada">0 ha</strong>
-        </div>
-
-        <div class="linha">
-            <span>Área não plantada</span>
-            <strong id="areaNaoPlantada">Não calculada</strong>
-        </div>
-
-        <div class="linha">
-            <span>Quantidade de lavouras</span>
-            <strong id="quantidadeLavouras">0</strong>
-        </div>
+            <div class="grade-cards">
 
-    </div>
+                <div class="card">
+                    <div class="card-topo">
+                        <span class="card-titulo">Animais cadastrados</span>
+                        <div class="card-icone">🐄</div>
+                    </div>
 
-    <!-- CADASTRO DA ÁREA DA FAZENDA -->
+                    <div class="card-valor" id="totalAnimais">0</div>
+                    <div class="card-descricao">Total do rebanho</div>
+                </div>
 
-    <div class="secao-titulo">
-        <h2>Informações da propriedade</h2>
-        <p>Informe a área total para completar os relatórios</p>
-    </div>
 
-    <div class="bloco">
+                <div class="card">
+                    <div class="card-topo">
+                        <span class="card-titulo">Máquinas</span>
+                        <div class="card-icone">🚜</div>
+                    </div>
 
-        <div class="campo">
-            <label for="tamanhoFazenda">
-                Tamanho total da fazenda (hectares)
-            </label>
+                    <div class="card-valor" id="totalMaquinas">0</div>
+                    <div class="card-descricao">Equipamentos cadastrados</div>
+                </div>
 
-            <input type="number" id="tamanhoFazenda"
-                min="0" step="0.01"
-                placeholder="Ex: 120">
-        </div>
 
-        <button class="btn" onclick="salvarAreaFazenda()">
-            Salvar área da fazenda
-        </button>
+                <div class="card">
+                    <div class="card-topo">
+                        <span class="card-titulo">Produtos no estoque</span>
+                        <div class="card-icone">📦</div>
+                    </div>
 
-    </div>
+                    <div class="card-valor" id="totalProdutos">0</div>
+                    <div class="card-descricao">Tipos de produtos cadastrados</div>
+                </div>
 
-    <!-- REBANHO -->
 
-    <div class="secao-titulo">
-        <h2>Relatório do rebanho</h2>
-    </div>
+                <div class="card">
+                    <div class="card-topo">
+                        <span class="card-titulo">Lavouras</span>
+                        <div class="card-icone">🌱</div>
+                    </div>
 
-    <div class="bloco">
+                    <div class="card-valor" id="lavourasTotal">0</div>
+                    <div class="card-descricao">Cultivos cadastrados</div>
+                </div>
 
-        <div class="linha">
-            <span>Total de animais cadastrados</span>
-            <strong id="rebanhoTotal">0</strong>
-        </div>
+            </div>
 
-        <div class="linha">
-            <span>Machos</span>
-            <strong id="rebanhoMachos">Não identificado</strong>
-        </div>
+        </section>
 
-        <div class="linha">
-            <span>Fêmeas</span>
-            <strong id="rebanhoFemeas">Não identificado</strong>
-        </div>
 
-        <div class="linha">
-            <span>Outras categorias</span>
-            <strong id="rebanhoOutros">Não identificado</strong>
-        </div>
+        <!-- ÁREA DA FAZENDA -->
 
-    </div>
+        <section class="secao">
 
-    <!-- MÁQUINAS -->
+            <div class="secao-cabecalho">
+                <h2>Área da propriedade</h2>
+                <span>Informações em hectares</span>
+            </div>
 
-    <div class="secao-titulo">
-        <h2>Relatório de máquinas</h2>
-    </div>
+            <div class="grade-dupla">
 
-    <div class="bloco">
+                <div class="painel">
 
-        <div class="linha">
-            <span>Total de máquinas</span>
-            <strong id="maquinasTotal">0</strong>
-        </div>
+                    <h3>Distribuição da área</h3>
 
-        <div class="linha">
-            <span>Tratores</span>
-            <strong id="maquinasTratores">0</strong>
-        </div>
+                    <div class="informacao-linha">
+                        <span>Área total da fazenda</span>
+                        <strong id="relatorioAreaFazenda">0 ha</strong>
+                    </div>
 
-        <div class="linha">
-            <span>Outros equipamentos</span>
-            <strong id="outrasMaquinas">0</strong>
-        </div>
+                    <div class="informacao-linha">
+                        <span>Área plantada</span>
+                        <strong id="relatorioAreaPlantada">0 ha</strong>
+                    </div>
 
-        <div class="linha">
-            <span>Disponíveis</span>
-            <strong id="maquinasDisponiveis">0</strong>
-        </div>
+                    <div class="informacao-linha">
+                        <span>Área não plantada</span>
+                        <strong id="areaNaoPlantada">0 ha</strong>
+                    </div>
 
-        <div class="linha">
-            <span>Em manutenção</span>
-            <strong id="maquinasManutencao">0</strong>
-        </div>
+                    <div class="informacao-linha">
+                        <span>Quantidade de lavouras</span>
+                        <strong id="quantidadeLavouras">0</strong>
+                    </div>
 
-        <div class="linha">
-            <span>Inativas</span>
-            <strong id="maquinasInativas">0</strong>
-        </div>
+                </div>
 
-    </div>
 
-    <!-- ESTOQUE -->
+                <div class="painel">
 
-    <div class="secao-titulo">
-        <h2>Relatório de estoque</h2>
-    </div>
+                    <h3>Configurar área total</h3>
 
-    <div class="bloco">
+                    <p style="font-size:12px;color:#718075;line-height:1.6;">
+                        Informe o tamanho total da propriedade para calcular
+                        a área utilizada e a área disponível.
+                    </p>
 
-        <div class="linha">
-            <span>Produtos cadastrados</span>
-            <strong id="estoqueProdutos">0</strong>
-        </div>
+                    <div class="campo-area">
 
-        <div class="linha">
-            <span>Produtos com estoque baixo</span>
-            <strong id="estoqueBaixo">0</strong>
-        </div>
+                        <input
+                            type="number"
+                            id="tamanhoFazenda"
+                            min="0"
+                            step="0.01"
+                            placeholder="Área total em hectares"
+                        >
+
+                        <button onclick="salvarAreaFazenda()">
+                            Salvar
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- REBANHO -->
+
+        <section class="secao">
+
+            <div class="secao-cabecalho">
+                <h2>Relatório do rebanho</h2>
+                <span>Dados dos animais</span>
+            </div>
+
+            <div class="grade-cards">
+
+                <div class="card">
+                    <div class="card-topo">
+                        <span class="card-titulo">Total de animais</span>
+                        <div class="card-icone">🐄</div>
+                    </div>
+                    <div class="card-valor" id="rebanhoTotal">0</div>
+                    <div class="card-descricao">Animais cadastrados</div>
+                </div>
 
-        <div class="linha">
-            <span>Produtos zerados</span>
-            <strong id="estoqueZerado">0</strong>
-        </div>
+                <div class="card azul">
+                    <div class="card-topo">
+                        <span class="card-titulo">Machos</span>
+                        <div class="card-icone">♂</div>
+                    </div>
+                    <div class="card-valor" id="rebanhoMachos">0</div>
+                    <div class="card-descricao">Animais identificados como machos</div>
+                </div>
 
-        <div class="secao-titulo">
-            <h2 style="font-size:15px;">Quantidade por unidade</h2>
-        </div>
+                <div class="card">
+                    <div class="card-topo">
+                        <span class="card-titulo">Fêmeas</span>
+                        <div class="card-icone">♀</div>
+                    </div>
+                    <div class="card-valor" id="rebanhoFemeas">0</div>
+                    <div class="card-descricao">Animais identificados como fêmeas</div>
+                </div>
 
-        <div id="estoquePorUnidade" class="lista-categorias">
-            <div class="estado-vazio">Nenhum produto cadastrado.</div>
-        </div>
+                <div class="card">
+                    <div class="card-topo">
+                        <span class="card-titulo">Outros / não informados</span>
+                        <div class="card-icone">📋</div>
+                    </div>
+                    <div class="card-valor" id="rebanhoOutros">0</div>
+                    <div class="card-descricao">Sem classificação identificada</div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MÁQUINAS -->
+
+        <section class="secao">
+
+            <div class="secao-cabecalho">
+                <h2>Relatório de máquinas</h2>
+                <span>Equipamentos da propriedade</span>
+            </div>
+
+            <div class="grade-cards">
+
+                <div class="card">
+                    <div class="card-topo">
+                        <span class="card-titulo">Total de máquinas</span>
+                        <div class="card-icone">🚜</div>
+                    </div>
+                    <div class="card-valor" id="maquinasTotal">0</div>
+                    <div class="card-descricao">Todos os equipamentos</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-topo">
+                        <span class="card-titulo">Tratores</span>
+                        <div class="card-icone">🚜</div>
+                    </div>
+                    <div class="card-valor" id="maquinasTratores">0</div>
+                    <div class="card-descricao">Tratores cadastrados</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-topo">
+                        <span class="card-titulo">Disponíveis</span>
+                        <div class="card-icone">✓</div>
+                    </div>
+                    <div class="card-valor" id="maquinasDisponiveis">0</div>
+                    <div class="card-descricao">Prontas para utilização</div>
+                </div>
+
+                <div class="card alerta">
+                    <div class="card-topo">
+                        <span class="card-titulo">Em manutenção</span>
+                        <div class="card-icone">🔧</div>
+                    </div>
+                    <div class="card-valor" id="maquinasManutencao">0</div>
+                    <div class="card-descricao">Precisam de manutenção</div>
+                </div>
+
+            </div>
+
+            <div class="painel" style="margin-top:15px;">
+
+                <h3>Outras informações</h3>
+
+                <div class="informacao-linha">
+                    <span>Outras máquinas e equipamentos</span>
+                    <strong id="outrasMaquinas">0</strong>
+                </div>
+
+                <div class="informacao-linha">
+                    <span>Máquinas inativas</span>
+                    <strong id="maquinasInativas">0</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ESTOQUE -->
+
+        <section class="secao">
+
+            <div class="secao-cabecalho">
+                <h2>Relatório de estoque</h2>
+                <span>Produtos e materiais armazenados</span>
+            </div>
+
+            <div class="grade-cards">
+
+                <div class="card">
+                    <div class="card-topo">
+                        <span class="card-titulo">Produtos cadastrados</span>
+                        <div class="card-icone">📦</div>
+                    </div>
+                    <div class="card-valor" id="estoqueProdutos">0</div>
+                    <div class="card-descricao">Tipos de produtos</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-topo">
+                        <span class="card-titulo">Unidades em estoque</span>
+                        <div class="card-icone">📊</div>
+                    </div>
+                    <div class="card-valor" id="estoqueUnidades">0</div>
+                    <div class="card-descricao">Soma das quantidades cadastradas</div>
+                </div>
+
+                <div class="card alerta">
+                    <div class="card-topo">
+                        <span class="card-titulo">Estoque baixo</span>
+                        <div class="card-icone">⚠️</div>
+                    </div>
+                    <div class="card-valor" id="estoqueBaixo">0</div>
+                    <div class="card-descricao">Abaixo ou no limite mínimo</div>
+                </div>
+
+                <div class="card perigo">
+                    <div class="card-topo">
+                        <span class="card-titulo">Estoque zerado</span>
+                        <div class="card-icone">❌</div>
+                    </div>
+                    <div class="card-valor" id="estoqueZerado">0</div>
+                    <div class="card-descricao">Produtos sem quantidade disponível</div>
+                </div>
+
+            </div>
+
+
+            <div class="grade-dupla" style="margin-top:15px;">
+
+                <div class="painel">
+                    <h3>Produtos por unidade</h3>
+                    <div id="estoquePorUnidade">
+                        <div class="mensagem-vazia">Carregando informações...</div>
+                    </div>
+                </div>
+
+                <div class="painel">
+                    <h3>Produtos que precisam de atenção</h3>
+
+                    <div class="tabela-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Produto</th>
+                                    <th>Quantidade</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="tabelaEstoqueAlerta">
+                                <tr>
+                                    <td colspan="3" class="mensagem-vazia">
+                                        Carregando...
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- LAVOURAS -->
+
+        <section class="secao">
+
+            <div class="secao-cabecalho">
+                <h2>Relatório de lavouras</h2>
+                <span>Produção agrícola</span>
+            </div>
+
+            <div class="grade-cards">
+
+                <div class="card">
+                    <div class="card-topo">
+                        <span class="card-titulo">Total de lavouras</span>
+                        <div class="card-icone">🌱</div>
+                    </div>
+                    <div class="card-valor" id="lavourasTotal">0</div>
+                    <div class="card-descricao">Cultivos cadastrados</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-topo">
+                        <span class="card-titulo">Área plantada</span>
+                        <div class="card-icone">🌾</div>
+                    </div>
+                    <div class="card-valor" id="lavourasArea">0 ha</div>
+                    <div class="card-descricao">Área ocupada pelas lavouras</div>
+                </div>
+
+                <div class="card azul">
+                    <div class="card-topo">
+                        <span class="card-titulo">Em andamento</span>
+                        <div class="card-icone">📈</div>
+                    </div>
+                    <div class="card-valor" id="lavourasAndamento">0</div>
+                    <div class="card-descricao">Cultivos em desenvolvimento</div>
+                </div>
 
-    </div>
+                <div class="card">
+                    <div class="card-topo">
+                        <span class="card-titulo">Colhidas</span>
+                        <div class="card-icone">🌽</div>
+                    </div>
+                    <div class="card-valor" id="lavourasColhidas">0</div>
+                    <div class="card-descricao">Cultivos finalizados</div>
+                </div>
 
-    <!-- LAVOURAS -->
+            </div>
 
-    <div class="secao-titulo">
-        <h2>Relatório de lavouras</h2>
-    </div>
+        </section>
 
-    <div class="bloco">
 
-        <div class="linha">
-            <span>Total de lavouras</span>
-            <strong id="lavourasTotal">0</strong>
-        </div>
+        <!-- FINANCEIRO -->
 
-        <div class="linha">
-            <span>Área total plantada</span>
-            <strong id="lavourasArea">0 ha</strong>
-        </div>
-
-        <div class="linha">
-            <span>Em andamento</span>
-            <strong id="lavourasAndamento">0</strong>
-        </div>
-
-        <div class="linha">
-            <span>Colhidas</span>
-            <strong id="lavourasColhidas">0</strong>
-        </div>
-
-    </div>
-
-    <!-- FINANÇAS -->
-
-    <div class="secao-titulo">
-        <h2>Relatório financeiro</h2>
-        <p>Dados obtidos do banco financeiro local</p>
-    </div>
-
-    <section class="grade">
-
-        <div class="card">
-            <div class="icone">💰</div>
-            <span>Receitas totais</span>
-            <strong id="receitasTotais">R$ 0,00</strong>
-        </div>
-
-        <div class="card vermelho">
-            <div class="icone">💸</div>
-            <span>Despesas totais</span>
-            <strong id="despesasTotais">R$ 0,00</strong>
-        </div>
-
-        <div class="card">
-            <div class="icone">📊</div>
-            <span>Saldo geral</span>
-            <strong id="saldoGeral">R$ 0,00</strong>
-        </div>
-
-        <div class="card neutro">
-            <div class="icone">🧾</div>
-            <span>Lançamentos</span>
-            <strong id="lancamentosTotal">0</strong>
-        </div>
-
-    </section>
-
-    <div class="bloco" style="margin-top:14px;">
-
-        <div class="linha">
-            <span>Receitas deste mês</span>
-            <strong class="valor-verde" id="receitasMes">R$ 0,00</strong>
-        </div>
-
-        <div class="linha">
-            <span>Despesas deste mês</span>
-            <strong class="valor-vermelho" id="despesasMes">R$ 0,00</strong>
-        </div>
-
-        <div class="linha">
-            <span>Resultado do mês</span>
-            <strong id="resultadoMes">R$ 0,00</strong>
-        </div>
-
-        <div class="linha">
-            <span>Receitas de vendas</span>
-            <strong id="receitasVendas">R$ 0,00</strong>
-        </div>
-
-    </div>
-
-    <!-- CATEGORIAS FINANCEIRAS -->
-
-    <div class="secao-titulo">
-        <h2>Despesas por categoria</h2>
-    </div>
-
-    <div class="bloco">
-        <div id="despesasCategorias" class="lista-categorias">
-            <div class="estado-vazio">Nenhuma despesa cadastrada.</div>
-        </div>
-    </div>
-
-    <div class="secao-titulo">
-        <h2>Receitas por categoria</h2>
-    </div>
-
-    <div class="bloco">
-        <div id="receitasCategorias" class="lista-categorias">
-            <div class="estado-vazio">Nenhuma receita cadastrada.</div>
-        </div>
-    </div>
-
-    <!-- ÚLTIMA ATUALIZAÇÃO -->
-
-    <div class="bloco">
-        <div class="linha">
-            <span>Última atualização</span>
-            <strong id="ultimaAtualizacao">Aguardando...</strong>
-        </div>
-    </div>
-
-    <div class="aviso">
-        Os relatórios utilizam os cadastros existentes no mesmo navegador
-        e endereço do site. Dados de outro aparelho não aparecem
-        automaticamente neste banco local.
-    </div>
-
-</main>
+        <section class="secao">
+
+            <div class="secao-cabecalho">
+                <h2>Relatório financeiro</h2>
+                <span>Movimentações registradas</span>
+            </div>
+
+            <div class="grade-tripla">
+
+                <div class="financeiro-card">
+                    <span>Receitas totais</span>
+                    <strong class="receita" id="receitasTotais">
+                        R$ 0,00
+                    </strong>
+                </div>
+
+                <div class="financeiro-card">
+                    <span>Despesas totais</span>
+                    <strong class="despesa" id="despesasTotais">
+                        R$ 0,00
+                    </strong>
+                </div>
+
+                <div class="financeiro-card">
+                    <span>Saldo geral</span>
+                    <strong class="saldo" id="saldoGeral">
+                        R$ 0,00
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <div class="grade-dupla" style="margin-top:15px;">
+
+                <div class="painel">
+
+                    <h3>Resultado do mês atual</h3>
+
+                    <div class="informacao-linha">
+                        <span>Receitas do mês</span>
+                        <strong class="receita" id="receitasMes">R$ 0,00</strong>
+                    </div>
+
+                    <div class="informacao-linha">
+                        <span>Despesas do mês</span>
+                        <strong class="despesa" id="despesasMes">R$ 0,00</strong>
+                    </div>
+
+                    <div class="informacao-linha">
+                        <span>Resultado mensal</span>
+                        <strong id="resultadoMes">R$ 0,00</strong>
+                    </div>
+
+                    <div class="informacao-linha">
+                        <span>Total de lançamentos</span>
+                        <strong id="lancamentosTotal">0</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="painel">
+
+                    <h3>Receitas e despesas</h3>
+
+                    <div id="graficoFinanceiro">
+
+                        <div class="mensagem-vazia">
+                            Carregando informações financeiras...
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="grade-dupla" style="margin-top:15px;">
+
+                <div class="painel">
+                    <h3>Receitas por categoria</h3>
+
+                    <div id="receitasCategorias">
+                        <div class="mensagem-vazia">Nenhuma receita registrada.</div>
+                    </div>
+                </div>
+
+                <div class="painel">
+                    <h3>Despesas por categoria</h3>
+
+                    <div id="despesasCategorias">
+                        <div class="mensagem-vazia">Nenhuma despesa registrada.</div>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <footer class="rodape">
+            AgroGestor+ · Relatórios da propriedade
+        </footer>
+
+    </main>
+
 </div>
 
-<!-- MENU INFERIOR -->
 
-<nav class="menu-inferior">
+<!-- SUPABASE -->
 
-    <a href="principal.html" class="menu-item">
-        <span>⌂</span>
-        Início
-    </a>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
 
-    <a href="rebanho.html" class="menu-item">
-        <span>🐄</span>
-        Rebanho
-    </a>
-
-    <a href="lavoura.html" class="menu-item">
-        <span>🌱</span>
-        Lavoura
-    </a>
-
-    <a href="adicionar.html" class="menu-item">
-        <div class="menu-adicionar">+</div>
-    </a>
-
-    <a href="relatorios.html" class="menu-item ativo">
-        <span>📊</span>
-        Relatórios
-    </a>
-
-</nav>
 
 <script>
 
-// =====================================
-// CONFIGURAÇÕES E FUNÇÕES GERAIS
-// =====================================
+    // =====================================================
+    // CONFIGURAÇÕES
+    // =====================================================
 
-const CHAVE_AREA_FAZENDA = "agro_area_fazenda";
+    const db = window.agroSupabase;
 
-function lerLista(chave) {
+    let usuarioAtual = null;
 
-    try {
-        const dados = JSON.parse(localStorage.getItem(chave) || "[]");
-        return Array.isArray(dados) ? dados : [];
-    } catch (erro) {
-        return [];
+    let animais = [];
+    let lavouras = [];
+    let maquinas = [];
+    let estoque = [];
+    let lancamentos = [];
+
+    let areaFazenda = 0;
+
+    const formatarMoeda = valor => {
+        return Number(valor || 0).toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        });
+    };
+
+    const formatarNumero = valor => {
+        return Number(valor || 0).toLocaleString("pt-BR", {
+            maximumFractionDigits: 2
+        });
+    };
+
+    const formatarArea = valor => {
+        return `${formatarNumero(valor)} ha`;
+    };
+
+    function elemento(id) {
+        return document.getElementById(id);
     }
 
-}
+    function definirTexto(id, valor) {
+        const campo = elemento(id);
 
-function moeda(valor) {
-
-    return Number(valor || 0).toLocaleString("pt-BR", {
-        style: "currency",
-        currency: "BRL"
-    });
-
-}
-
-function numero(valor, casas = 2) {
-
-    return Number(valor || 0).toLocaleString("pt-BR", {
-        minimumFractionDigits: 0,
-        maximumFractionDigits: casas
-    });
-
-}
-
-function mostrar(id, valor) {
-
-    const elemento = document.getElementById(id);
-
-    if (elemento) {
-        elemento.textContent = valor;
+        if (campo) {
+            campo.textContent = valor;
+        }
     }
 
-}
+    function mostrarAviso(mensagem, tipo = "erro") {
 
-function dataHoje() {
+        const aviso = elemento("avisoSistema");
 
-    const hoje = new Date();
-
-    return hoje.getFullYear() + "-" +
-        String(hoje.getMonth() + 1).padStart(2, "0") + "-" +
-        String(hoje.getDate()).padStart(2, "0");
-
-}
-
-// =====================================
-// ÁREA DA FAZENDA
-// =====================================
-
-function obterAreaFazenda() {
-
-    const valor = Number(
-        localStorage.getItem(CHAVE_AREA_FAZENDA)
-    );
-
-    return Number.isFinite(valor) && valor > 0 ? valor : null;
-
-}
-
-function salvarAreaFazenda() {
-
-    const campo = document.getElementById("tamanhoFazenda");
-    const valor = Number(campo.value);
-
-    if (!Number.isFinite(valor) || valor <= 0) {
-        alert("Informe uma área válida em hectares.");
-        return;
-    }
-
-    localStorage.setItem(CHAVE_AREA_FAZENDA, String(valor));
-
-    atualizarRelatorios();
-
-    alert("Área da fazenda salva com sucesso!");
-
-}
-
-// =====================================
-// RELATÓRIO DE LAVOURAS
-// =====================================
-
-function atualizarLavouras() {
-
-    const lavouras = lerLista("agro_lavouras");
-
-    const area = lavouras.reduce((total, item) => {
-        return total + Number(item.area || 0);
-    }, 0);
-
-    const andamento = lavouras.filter(item =>
-        String(item.status || "").toLowerCase().includes("andamento") ||
-        String(item.status || "").toLowerCase().includes("plantada")
-    ).length;
-
-    const colhidas = lavouras.filter(item =>
-        String(item.status || "").toLowerCase().includes("colhid")
-    ).length;
-
-    mostrar("lavourasTotal", lavouras.length);
-    mostrar("lavourasArea", numero(area) + " ha");
-    mostrar("lavourasAndamento", andamento);
-    mostrar("lavourasColhidas", colhidas);
-
-    mostrar("areaPlantada", numero(area) + " ha");
-    mostrar("relatorioAreaPlantada", numero(area) + " ha");
-
-    const areaFazenda = obterAreaFazenda();
-
-    if (areaFazenda !== null) {
-
-        mostrar("areaFazenda", numero(areaFazenda) + " ha");
-        mostrar("relatorioAreaFazenda", numero(areaFazenda) + " ha");
-
-        const restante = areaFazenda - area;
-
-        mostrar(
-            "areaNaoPlantada",
-            numero(restante) + " ha"
-        );
-
-    } else {
-
-        mostrar("areaFazenda", "Não informado");
-        mostrar("relatorioAreaFazenda", "Não informado");
-        mostrar("areaNaoPlantada", "Não calculada");
+        aviso.textContent = mensagem;
+        aviso.className = `aviso ${tipo}`;
 
     }
 
-    const campo = document.getElementById("tamanhoFazenda");
+    function ocultarAviso() {
 
-    if (document.activeElement !== campo) {
-        campo.value = areaFazenda ?? "";
+        const aviso = elemento("avisoSistema");
+
+        aviso.textContent = "";
+        aviso.className = "aviso";
+
     }
 
-}
+    function normalizarTexto(valor) {
 
-// =====================================
-// RELATÓRIO DE ANIMAIS
-// =====================================
+        return String(valor || "")
+            .trim()
+            .toLowerCase()
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "");
 
-function atualizarAnimais() {
-
-    // Chave principal utilizada pelo projeto.
-    // As demais são alternativas para compatibilidade.
-    let animais = lerLista("agro_animais");
-
-    if (animais.length === 0) {
-        animais = lerLista("agro_rebanho");
     }
 
-    if (animais.length === 0) {
-        animais = lerLista("agro_animais_cadastrados");
+    function escaparHTML(valor) {
+
+        return String(valor ?? "").replace(/[&<>"']/g, caractere => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        })[caractere]);
+
     }
 
-    mostrar("totalAnimais", animais.length);
-    mostrar("rebanhoTotal", animais.length);
 
-    let machos = 0;
-    let femeas = 0;
-    let outros = 0;
+    // =====================================================
+    // AUTENTICAÇÃO
+    // =====================================================
 
-    animais.forEach(animal => {
+    async function verificarUsuario() {
 
-        const sexo = String(
-            animal.sexo || animal.genero || ""
-        ).toLowerCase();
+        if (!db) {
 
-        if (
-            sexo.includes("macho") ||
-            sexo === "m"
-        ) {
-            machos++;
-        } else if (
-            sexo.includes("fêmea") ||
-            sexo.includes("femea") ||
-            sexo === "f"
-        ) {
-            femeas++;
-        } else {
-            outros++;
+            mostrarAviso(
+                "Não foi possível conectar ao Supabase. Confira o arquivo supabase.js."
+            );
+
+            return false;
         }
 
-    });
+        const { data, error } = await db.auth.getUser();
 
-    mostrar(
-        "rebanhoMachos",
-        animais.length ? machos : "Não identificado"
-    );
+        if (error || !data.user) {
 
-    mostrar(
-        "rebanhoFemeas",
-        animais.length ? femeas : "Não identificado"
-    );
+            window.location.href = "login.html";
 
-    mostrar(
-        "rebanhoOutros",
-        animais.length ? outros : "Não identificado"
-    );
+            return false;
+        }
 
-}
+        usuarioAtual = data.user;
 
-// =====================================
-// RELATÓRIO DE MÁQUINAS
-// =====================================
-
-function atualizarMaquinas() {
-
-    const maquinas = lerLista("agro_maquinas");
-
-    const tratores = maquinas.filter(maquina => {
-
-        const tipo = String(
-            maquina.tipo || maquina.nome || ""
-        ).toLowerCase();
-
-        return tipo.includes("trator");
-
-    }).length;
-
-    const disponiveis = maquinas.filter(m =>
-        m.status === "Disponível"
-    ).length;
-
-    const manutencao = maquinas.filter(m =>
-        m.status === "Em manutenção"
-    ).length;
-
-    const inativas = maquinas.filter(m =>
-        m.status === "Inativa"
-    ).length;
-
-    mostrar("totalMaquinas", maquinas.length);
-    mostrar("maquinasTotal", maquinas.length);
-    mostrar("totalTratores", tratores);
-    mostrar("maquinasTratores", tratores);
-    mostrar("outrasMaquinas", maquinas.length - tratores);
-    mostrar("maquinasDisponiveis", disponiveis);
-    mostrar("maquinasManutencao", manutencao);
-    mostrar("maquinasInativas", inativas);
-
-}
-
-// =====================================
-// RELATÓRIO DE ESTOQUE
-// =====================================
-
-function atualizarEstoque() {
-
-    const produtos = lerLista("agro_estoque");
-
-    const baixos = produtos.filter(p =>
-        Number(p.quantidade) > 0 &&
-        Number(p.quantidade) <= Number(p.minimo)
-    ).length;
-
-    const zerados = produtos.filter(p =>
-        Number(p.quantidade) === 0
-    ).length;
-
-    mostrar("totalProdutos", produtos.length);
-    mostrar("estoqueProdutos", produtos.length);
-    mostrar("estoqueBaixo", baixos);
-    mostrar("estoqueZerado", zerados);
-
-    const unidades = {};
-
-    produtos.forEach(produto => {
-
-        const unidade = produto.unidade || "Não informada";
-
-        unidades[unidade] =
-            (unidades[unidade] || 0) +
-            Number(produto.quantidade || 0);
-
-    });
-
-    const elemento = document.getElementById("estoquePorUnidade");
-
-    const nomes = Object.keys(unidades);
-
-    if (nomes.length === 0) {
-
-        elemento.innerHTML =
-            '<div class="estado-vazio">Nenhum produto cadastrado.</div>';
-
-        return;
+        return true;
 
     }
 
-    elemento.innerHTML = nomes.map(unidade => `
 
-        <div class="categoria-linha">
-            <span>${unidade}</span>
-            <strong>${numero(unidades[unidade])}</strong>
-        </div>
+    // =====================================================
+    // CARREGAMENTO INDIVIDUAL DOS MÓDULOS
+    // =====================================================
 
-    `).join("");
+    async function consultarTabela(nomeTabela) {
 
-}
+        const { data, error } = await db
+            .from(nomeTabela)
+            .select("*")
+            .eq("user_id", usuarioAtual.id);
 
-// =====================================
-// BANCO FINANCEIRO INDEXEDDB
-// =====================================
+        if (error) {
 
-function abrirBancoFinanceiro() {
+            console.error(
+                `Erro ao consultar ${nomeTabela}:`,
+                error
+            );
 
-    return new Promise((resolve, reject) => {
+            return {
+                sucesso: false,
+                dados: [],
+                erro: error
+            };
+        }
 
-        if (!window.indexedDB) {
-            reject(new Error("IndexedDB não disponível."));
+        return {
+            sucesso: true,
+            dados: data || [],
+            erro: null
+        };
+
+    }
+
+
+    // =====================================================
+    // CARREGAR CONFIGURAÇÃO DA PROPRIEDADE
+    // =====================================================
+
+    async function carregarConfiguracoes() {
+
+        const { data, error } = await db
+            .from("configuracoes_relatorios")
+            .select("area_fazenda")
+            .eq("user_id", usuarioAtual.id)
+            .maybeSingle();
+
+        if (error) {
+
+            console.error(
+                "Erro ao carregar configuração da área:",
+                error
+            );
+
+            areaFazenda = 0;
+
+            return false;
+        }
+
+        areaFazenda = Number(data?.area_fazenda || 0);
+
+        elemento("tamanhoFazenda").value =
+            areaFazenda || "";
+
+        return true;
+
+    }
+
+
+    // =====================================================
+    // ATUALIZAR TODOS OS DADOS
+    // =====================================================
+
+    async function atualizarRelatorios() {
+
+        if (!usuarioAtual) return;
+
+        const botao = elemento("botaoAtualizar");
+
+        botao.disabled = true;
+        botao.textContent = "Atualizando...";
+
+        ocultarAviso();
+
+        try {
+
+            /*
+             * Cada tabela é consultada separadamente.
+             * Se um módulo apresentar erro, os demais
+             * ainda poderão carregar normalmente.
+             */
+
+            const resultados = await Promise.all([
+
+                consultarTabela("animais"),
+
+                consultarTabela("lavouras"),
+
+                consultarTabela("maquinas"),
+
+                consultarTabela("estoque"),
+
+                consultarTabela("lancamentos_financeiros"),
+
+                carregarConfiguracoes()
+
+            ]);
+
+            const nomes = [
+                "animais",
+                "lavouras",
+                "maquinas",
+                "estoque",
+                "financeiro"
+            ];
+
+            const erros = [];
+
+            resultados.slice(0, 5).forEach((resultado, indice) => {
+
+                if (!resultado.sucesso) {
+                    erros.push(nomes[indice]);
+                }
+
+            });
+
+            animais = resultados[0].dados;
+            lavouras = resultados[1].dados;
+            maquinas = resultados[2].dados;
+            estoque = resultados[3].dados;
+            lancamentos = resultados[4].dados;
+
+            renderizarRelatorios();
+
+            elemento("ultimaAtualizacao").textContent =
+                "Última atualização: " +
+                new Date().toLocaleString("pt-BR");
+
+            elemento("pontoStatus").classList.toggle(
+                "erro",
+                erros.length > 0
+            );
+
+            if (erros.length > 0) {
+
+                mostrarAviso(
+                    "Alguns módulos não puderam ser consultados: " +
+                    erros.join(", ") +
+                    ". Verifique se as tabelas, colunas e permissões RLS estão configuradas.",
+                    "erro"
+                );
+
+            }
+
+        } catch (erro) {
+
+            console.error("Erro geral nos relatórios:", erro);
+
+            mostrarAviso(
+                "Ocorreu um erro ao atualizar os relatórios."
+            );
+
+        } finally {
+
+            botao.disabled = false;
+            botao.textContent = "↻ Atualizar";
+
+        }
+
+    }
+
+
+    // =====================================================
+    // RENDERIZAR TODOS OS RELATÓRIOS
+    // =====================================================
+
+    function renderizarRelatorios() {
+
+        atualizarResumoGeral();
+
+        atualizarRelatorioArea();
+
+        atualizarRelatorioAnimais();
+
+        atualizarRelatorioMaquinas();
+
+        atualizarRelatorioEstoque();
+
+        atualizarRelatorioLavouras();
+
+        atualizarRelatorioFinanceiro();
+
+    }
+
+
+    // =====================================================
+    // RESUMO GERAL
+    // =====================================================
+
+    function atualizarResumoGeral() {
+
+        definirTexto("totalAnimais", animais.length);
+
+        definirTexto("totalMaquinas", maquinas.length);
+
+        definirTexto("totalProdutos", estoque.length);
+
+        definirTexto("lavourasTotal", lavouras.length);
+
+    }
+
+
+    // =====================================================
+    // ÁREA DA FAZENDA
+    // =====================================================
+
+    function obterAreaLavoura(lavoura) {
+
+        return Number(
+            lavoura.area ??
+            lavoura.area_plantada ??
+            lavoura.tamanho ??
+            0
+        ) || 0;
+
+    }
+
+    function atualizarRelatorioArea() {
+
+        const areaPlantada = lavouras.reduce(
+            (total, lavoura) => total + obterAreaLavoura(lavoura),
+            0
+        );
+
+        const areaDisponivel = Math.max(
+            0,
+            areaFazenda - areaPlantada
+        );
+
+        definirTexto(
+            "relatorioAreaFazenda",
+            formatarArea(areaFazenda)
+        );
+
+        definirTexto(
+            "relatorioAreaPlantada",
+            formatarArea(areaPlantada)
+        );
+
+        definirTexto(
+            "areaNaoPlantada",
+            formatarArea(areaDisponivel)
+        );
+
+        definirTexto(
+            "quantidadeLavouras",
+            lavouras.length
+        );
+
+        definirTexto(
+            "lavourasArea",
+            formatarArea(areaPlantada)
+        );
+
+    }
+
+
+    async function salvarAreaFazenda() {
+
+        const valor = Number(
+            elemento("tamanhoFazenda").value
+        );
+
+        if (!Number.isFinite(valor) || valor < 0) {
+
+            alert("Informe uma área válida.");
+
             return;
         }
 
-        const requisicao = indexedDB.open("AgroGestorFinanceiro");
+        const botao = document.querySelector(".campo-area button");
 
-        requisicao.onsuccess = function(event) {
+        botao.disabled = true;
+        botao.textContent = "Salvando...";
 
-            const db = event.target.result;
-
-            if (!db.objectStoreNames.contains("lancamentos")) {
-                resolve([]);
-                db.close();
-                return;
-            }
-
-            const transacao = db.transaction(
-                "lancamentos",
-                "readonly"
+        const { error } = await db
+            .from("configuracoes_relatorios")
+            .upsert(
+                {
+                    user_id: usuarioAtual.id,
+                    area_fazenda: valor,
+                    updated_at: new Date().toISOString()
+                },
+                {
+                    onConflict: "user_id"
+                }
             );
 
-            const consulta = transacao
-                .objectStore("lancamentos")
-                .getAll();
+        botao.disabled = false;
+        botao.textContent = "Salvar";
 
-            consulta.onsuccess = function() {
-                resolve(consulta.result || []);
-                db.close();
-            };
+        if (error) {
 
-            consulta.onerror = function() {
-                db.close();
-                reject(consulta.error);
-            };
+            console.error("Erro ao salvar área:", error);
 
-        };
+            mostrarAviso(
+                "Não foi possível salvar a área da fazenda. Verifique a tabela configuracoes_relatorios e suas permissões."
+            );
 
-        requisicao.onerror = function() {
-            reject(requisicao.error);
-        };
+            return;
+        }
 
-    });
+        areaFazenda = valor;
 
-}
+        atualizarRelatorioArea();
 
-// =====================================
-// RELATÓRIO FINANCEIRO
-// =====================================
+        mostrarAviso(
+            "Área da propriedade salva com sucesso!",
+            "sucesso"
+        );
 
-function agruparCategorias(lancamentos, tipo) {
+    }
 
-    const grupos = {};
 
-    lancamentos
-        .filter(item => item.tipo === tipo)
-        .forEach(item => {
+    // =====================================================
+    // REBANHO
+    // =====================================================
 
-            const categoria = item.categoria || "Outros";
+    function atualizarRelatorioAnimais() {
 
-            grupos[categoria] =
-                (grupos[categoria] || 0) +
-                Number(item.valor || 0);
+        let machos = 0;
+        let femeas = 0;
+
+        animais.forEach(animal => {
+
+            const sexo = normalizarTexto(
+                animal.sexo ??
+                animal.genero ??
+                animal.sexo_animal ??
+                ""
+            );
+
+            if (
+                sexo === "macho" ||
+                sexo === "masculino" ||
+                sexo === "m"
+            ) {
+
+                machos++;
+
+            } else if (
+                sexo === "femea" ||
+                sexo === "feminino" ||
+                sexo === "f"
+            ) {
+
+                femeas++;
+
+            }
 
         });
 
-    return Object.entries(grupos)
-        .sort((a, b) => b[1] - a[1]);
+        const outros = animais.length - machos - femeas;
 
-}
+        definirTexto("rebanhoTotal", animais.length);
 
-function exibirCategorias(id, grupos) {
+        definirTexto("rebanhoMachos", machos);
 
-    const elemento = document.getElementById(id);
+        definirTexto("rebanhoFemeas", femeas);
 
-    if (grupos.length === 0) {
-
-        elemento.innerHTML =
-            '<div class="estado-vazio">Nenhum lançamento cadastrado.</div>';
-
-        return;
+        definirTexto("rebanhoOutros", outros);
 
     }
 
-    const maior = Math.max(...grupos.map(item => item[1]), 1);
 
-    elemento.innerHTML = grupos.map(([nome, valor]) => {
+    // =====================================================
+    // MÁQUINAS
+    // =====================================================
 
-        const porcentagem = (valor / maior) * 100;
+    function atualizarRelatorioMaquinas() {
 
-        return `
-            <div>
-                <div class="categoria-linha">
-                    <span>${nome}</span>
-                    <strong>${moeda(valor)}</strong>
-                </div>
+        let tratores = 0;
+        let disponiveis = 0;
+        let manutencao = 0;
+        let inativas = 0;
 
-                <div class="barra-fundo">
-                    <div class="barra" style="width:${porcentagem}%"></div>
-                </div>
-            </div>
-        `;
+        maquinas.forEach(maquina => {
 
-    }).join("");
+            const tipo = normalizarTexto(maquina.tipo);
 
-}
+            const status = normalizarTexto(maquina.status);
 
-async function atualizarFinancas() {
+            if (tipo.includes("trator")) {
+                tratores++;
+            }
 
-    try {
+            if (
+                status === "disponivel" ||
+                status === "disponivel para uso"
+            ) {
 
-        const lancamentos = await abrirBancoFinanceiro();
+                disponiveis++;
 
-        const receitas = lancamentos
-            .filter(item => item.tipo === "Receita")
-            .reduce((total, item) =>
-                total + Number(item.valor || 0), 0
+            } else if (
+                status.includes("manutencao")
+            ) {
+
+                manutencao++;
+
+            } else if (
+                status === "inativa" ||
+                status === "inativo"
+            ) {
+
+                inativas++;
+
+            }
+
+        });
+
+        definirTexto("maquinasTotal", maquinas.length);
+
+        definirTexto("maquinasTratores", tratores);
+
+        definirTexto(
+            "outrasMaquinas",
+            maquinas.length - tratores
+        );
+
+        definirTexto(
+            "maquinasDisponiveis",
+            disponiveis
+        );
+
+        definirTexto(
+            "maquinasManutencao",
+            manutencao
+        );
+
+        definirTexto(
+            "maquinasInativas",
+            inativas
+        );
+
+    }
+
+
+    // =====================================================
+    // ESTOQUE
+    // =====================================================
+
+    function atualizarRelatorioEstoque() {
+
+        let unidades = 0;
+        let baixo = 0;
+        let zerado = 0;
+
+        const porUnidade = {};
+
+        const produtosAlerta = [];
+
+        estoque.forEach(produto => {
+
+            const quantidade = Number(
+                produto.quantidade || 0
             );
 
-        const despesas = lancamentos
-            .filter(item => item.tipo === "Despesa")
-            .reduce((total, item) =>
-                total + Number(item.valor || 0), 0
+            const minimo = Number(
+                produto.minimo || 0
             );
+
+            const unidade = produto.unidade || "Não informada";
+
+            unidades += quantidade;
+
+            porUnidade[unidade] =
+                (porUnidade[unidade] || 0) + quantidade;
+
+            if (quantidade <= 0) {
+
+                zerado++;
+
+                produtosAlerta.push({
+                    nome: produto.nome,
+                    quantidade,
+                    unidade,
+                    status: "Zerado"
+                });
+
+            } else if (quantidade <= minimo) {
+
+                baixo++;
+
+                produtosAlerta.push({
+                    nome: produto.nome,
+                    quantidade,
+                    unidade,
+                    status: "Baixo"
+                });
+
+            }
+
+        });
+
+        definirTexto(
+            "estoqueProdutos",
+            estoque.length
+        );
+
+        definirTexto(
+            "estoqueUnidades",
+            formatarNumero(unidades)
+        );
+
+        definirTexto("estoqueBaixo", baixo);
+
+        definirTexto("estoqueZerado", zerado);
+
+        renderizarUnidadesEstoque(porUnidade);
+
+        renderizarAlertasEstoque(produtosAlerta);
+
+    }
+
+
+    function renderizarUnidadesEstoque(dados) {
+
+        const container = elemento("estoquePorUnidade");
+
+        const unidades = Object.entries(dados);
+
+        if (!unidades.length) {
+
+            container.innerHTML = `
+                <div class="mensagem-vazia">
+                    Nenhum produto cadastrado.
+                </div>
+            `;
+
+            return;
+        }
+
+        const maior = Math.max(
+            ...unidades.map(item => item[1]),
+            1
+        );
+
+        container.innerHTML = unidades.map(([unidade, quantidade]) => {
+
+            const percentual = (quantidade / maior) * 100;
+
+            return `
+                <div class="barra-item">
+
+                    <div class="barra-info">
+                        <strong>${escaparHTML(unidade)}</strong>
+                        <span>${formatarNumero(quantidade)}</span>
+                    </div>
+
+                    <div class="barra-fundo">
+                        <div
+                            class="barra-preenchimento"
+                            style="width:${percentual}%"
+                        ></div>
+                    </div>
+
+                </div>
+            `;
+
+        }).join("");
+
+    }
+
+
+    function renderizarAlertasEstoque(produtos) {
+
+        const corpo = elemento("tabelaEstoqueAlerta");
+
+        if (!produtos.length) {
+
+            corpo.innerHTML = `
+                <tr>
+                    <td colspan="3" class="mensagem-vazia">
+                        Nenhum produto precisa de atenção.
+                    </td>
+                </tr>
+            `;
+
+            return;
+        }
+
+        corpo.innerHTML = produtos.map(produto => {
+
+            const classe = produto.status === "Zerado"
+                ? "badge-vermelho"
+                : "badge-laranja";
+
+            return `
+                <tr>
+
+                    <td>${escaparHTML(produto.nome)}</td>
+
+                    <td>
+                        ${formatarNumero(produto.quantidade)}
+                        ${escaparHTML(produto.unidade)}
+                    </td>
+
+                    <td>
+                        <span class="badge ${classe}">
+                            ${produto.status}
+                        </span>
+                    </td>
+
+                </tr>
+            `;
+
+        }).join("");
+
+    }
+
+
+    // =====================================================
+    // LAVOURAS
+    // =====================================================
+
+    function atualizarRelatorioLavouras() {
+
+        let andamento = 0;
+        let colhidas = 0;
+
+        lavouras.forEach(lavoura => {
+
+            const status = normalizarTexto(lavoura.status);
+
+            if (
+                status.includes("colhid") ||
+                status.includes("finaliz") ||
+                status.includes("concluid")
+            ) {
+
+                colhidas++;
+
+            } else if (
+                status.includes("andamento") ||
+                status.includes("plantad") ||
+                status.includes("desenvolvimento") ||
+                status.includes("ativa")
+            ) {
+
+                andamento++;
+
+            }
+
+        });
+
+        definirTexto(
+            "lavourasTotal",
+            lavouras.length
+        );
+
+        definirTexto(
+            "lavourasAndamento",
+            andamento
+        );
+
+        definirTexto(
+            "lavourasColhidas",
+            colhidas
+        );
+
+    }
+
+
+    // =====================================================
+    // FINANCEIRO
+    // =====================================================
+
+    function obterTipoFinanceiro(lancamento) {
+
+        return normalizarTexto(lancamento.tipo);
+
+    }
+
+
+    function obterDataFinanceira(lancamento) {
+
+        const valor = lancamento.data;
+
+        if (!valor) return null;
+
+        const data = new Date(`${valor}T00:00:00`);
+
+        if (Number.isNaN(data.getTime())) return null;
+
+        return data;
+
+    }
+
+
+    function atualizarRelatorioFinanceiro() {
+
+        let receitas = 0;
+        let despesas = 0;
+
+        let receitasMes = 0;
+        let despesasMes = 0;
+
+        const receitasPorCategoria = {};
+        const despesasPorCategoria = {};
+
+        const agora = new Date();
+
+        const mesAtual = agora.getMonth();
+        const anoAtual = agora.getFullYear();
+
+        lancamentos.forEach(lancamento => {
+
+            const valor = Number(lancamento.valor || 0);
+
+            const tipo = obterTipoFinanceiro(lancamento);
+
+            const categoria =
+                lancamento.categoria || "Sem categoria";
+
+            const data = obterDataFinanceira(lancamento);
+
+            if (
+                tipo === "receita" ||
+                tipo === "entrada"
+            ) {
+
+                receitas += valor;
+
+                receitasPorCategoria[categoria] =
+                    (receitasPorCategoria[categoria] || 0) + valor;
+
+                if (
+                    data &&
+                    data.getMonth() === mesAtual &&
+                    data.getFullYear() === anoAtual
+                ) {
+
+                    receitasMes += valor;
+
+                }
+
+            } else if (
+                tipo === "despesa" ||
+                tipo === "saida" ||
+                tipo === "saída"
+            ) {
+
+                despesas += valor;
+
+                despesasPorCategoria[categoria] =
+                    (despesasPorCategoria[categoria] || 0) + valor;
+
+                if (
+                    data &&
+                    data.getMonth() === mesAtual &&
+                    data.getFullYear() === anoAtual
+                ) {
+
+                    despesasMes += valor;
+
+                }
+
+            }
+
+        });
 
         const saldo = receitas - despesas;
 
-        mostrar("receitasTotais", moeda(receitas));
-        mostrar("despesasTotais", moeda(despesas));
-        mostrar("saldoGeral", moeda(saldo));
-        mostrar("lancamentosTotal", lancamentos.length);
+        const resultadoMes = receitasMes - despesasMes;
 
-        const mesAtual = dataHoje().slice(0, 7);
-
-        const doMes = lancamentos.filter(item =>
-            String(item.data || "").startsWith(mesAtual)
+        definirTexto(
+            "receitasTotais",
+            formatarMoeda(receitas)
         );
 
-        const receitasMes = doMes
-            .filter(item => item.tipo === "Receita")
-            .reduce((total, item) =>
-                total + Number(item.valor || 0), 0
-            );
-
-        const despesasMes = doMes
-            .filter(item => item.tipo === "Despesa")
-            .reduce((total, item) =>
-                total + Number(item.valor || 0), 0
-            );
-
-        mostrar("receitasMes", moeda(receitasMes));
-        mostrar("despesasMes", moeda(despesasMes));
-        mostrar("resultadoMes", moeda(receitasMes - despesasMes));
-
-        const receitasVendas = lancamentos
-            .filter(item =>
-                item.tipo === "Receita" &&
-                String(item.categoria || "").toLowerCase().includes("venda")
-            )
-            .reduce((total, item) =>
-                total + Number(item.valor || 0), 0
-            );
-
-        mostrar("receitasVendas", moeda(receitasVendas));
-
-        exibirCategorias(
-            "despesasCategorias",
-            agruparCategorias(lancamentos, "Despesa")
+        definirTexto(
+            "despesasTotais",
+            formatarMoeda(despesas)
         );
 
-        exibirCategorias(
+        definirTexto(
+            "saldoGeral",
+            formatarMoeda(saldo)
+        );
+
+        definirTexto(
+            "receitasMes",
+            formatarMoeda(receitasMes)
+        );
+
+        definirTexto(
+            "despesasMes",
+            formatarMoeda(despesasMes)
+        );
+
+        definirTexto(
+            "resultadoMes",
+            formatarMoeda(resultadoMes)
+        );
+
+        definirTexto(
+            "lancamentosTotal",
+            lancamentos.length
+        );
+
+        elemento("resultadoMes").style.color =
+            resultadoMes >= 0
+                ? "var(--verde)"
+                : "var(--vermelho)";
+
+        renderizarGraficoFinanceiro(
+            receitas,
+            despesas
+        );
+
+        renderizarCategorias(
             "receitasCategorias",
-            agruparCategorias(lancamentos, "Receita")
+            receitasPorCategoria,
+            "verde"
         );
 
-    } catch (erro) {
-
-        mostrar("receitasTotais", "Indisponível");
-        mostrar("despesasTotais", "Indisponível");
-        mostrar("saldoGeral", "Indisponível");
-
-        console.error("Erro ao consultar finanças:", erro);
-
-    }
-
-}
-
-// =====================================
-// ATUALIZAR TODOS OS RELATÓRIOS
-// =====================================
-
-let atualizando = false;
-
-async function atualizarRelatorios() {
-
-    if (atualizando) return;
-
-    atualizando = true;
-
-    try {
-
-        atualizarLavouras();
-        atualizarAnimais();
-        atualizarMaquinas();
-        atualizarEstoque();
-
-        await atualizarFinancas();
-
-        mostrar(
-            "ultimaAtualizacao",
-            new Date().toLocaleTimeString("pt-BR")
+        renderizarCategorias(
+            "despesasCategorias",
+            despesasPorCategoria,
+            "vermelho"
         );
 
-        mostrar(
-            "estadoAtualizacao",
-            "Relatórios atualizados automaticamente"
+    }
+
+
+    // =====================================================
+    // GRÁFICO FINANCEIRO
+    // =====================================================
+
+    function renderizarGraficoFinanceiro(receitas, despesas) {
+
+        const container = elemento("graficoFinanceiro");
+
+        const maior = Math.max(
+            receitas,
+            despesas,
+            1
         );
 
-    } finally {
+        const percentualReceitas =
+            (receitas / maior) * 100;
 
-        atualizando = false;
+        const percentualDespesas =
+            (despesas / maior) * 100;
+
+        container.innerHTML = `
+
+            <div class="barra-item">
+
+                <div class="barra-info">
+                    <strong>Receitas</strong>
+                    <span>${formatarMoeda(receitas)}</span>
+                </div>
+
+                <div class="barra-fundo">
+                    <div
+                        class="barra-preenchimento"
+                        style="width:${percentualReceitas}%"
+                    ></div>
+                </div>
+
+            </div>
+
+
+            <div class="barra-item">
+
+                <div class="barra-info">
+                    <strong>Despesas</strong>
+                    <span>${formatarMoeda(despesas)}</span>
+                </div>
+
+                <div class="barra-fundo">
+                    <div
+                        class="barra-preenchimento vermelho"
+                        style="width:${percentualDespesas}%"
+                    ></div>
+                </div>
+
+            </div>
+
+        `;
 
     }
 
-}
 
-// =====================================
-// EVENTOS E INICIALIZAÇÃO
-// =====================================
+    // =====================================================
+    // CATEGORIAS FINANCEIRAS
+    // =====================================================
 
-// Atualiza quando outra aba modifica o localStorage.
-window.addEventListener("storage", atualizarRelatorios);
+    function renderizarCategorias(id, categorias, cor) {
 
-// Atualiza quando o usuário volta para a página.
-window.addEventListener("pageshow", atualizarRelatorios);
+        const container = elemento(id);
 
-document.addEventListener("visibilitychange", function() {
+        const lista = Object.entries(categorias)
+            .sort((a, b) => b[1] - a[1]);
 
-    if (!document.hidden) {
-        atualizarRelatorios();
+        if (!lista.length) {
+
+            container.innerHTML = `
+                <div class="mensagem-vazia">
+                    Nenhum lançamento registrado.
+                </div>
+            `;
+
+            return;
+        }
+
+        const maior = Math.max(
+            ...lista.map(item => item[1]),
+            1
+        );
+
+        container.innerHTML = lista.map(([categoria, valor]) => {
+
+            const percentual = (valor / maior) * 100;
+
+            const classe = cor === "vermelho"
+                ? "vermelho"
+                : "";
+
+            return `
+
+                <div class="barra-item">
+
+                    <div class="barra-info">
+                        <strong>${escaparHTML(categoria)}</strong>
+                        <span>${formatarMoeda(valor)}</span>
+                    </div>
+
+                    <div class="barra-fundo">
+                        <div
+                            class="barra-preenchimento ${classe}"
+                            style="width:${percentual}%"
+                        ></div>
+                    </div>
+
+                </div>
+
+            `;
+
+        }).join("");
+
     }
 
-});
 
-// Verifica mudanças feitas nas outras páginas
-// mesmo quando elas não disparam evento storage.
-setInterval(function() {
+    // =====================================================
+    // INICIALIZAÇÃO
+    // =====================================================
 
-    if (!document.hidden) {
-        atualizarRelatorios();
+    async function iniciarRelatorios() {
+
+        const autenticado = await verificarUsuario();
+
+        if (!autenticado) return;
+
+        await atualizarRelatorios();
+
     }
 
-}, 2000);
 
-// Primeira atualização.
-atualizarRelatorios();
+    // =====================================================
+    // ATUALIZAÇÃO AUTOMÁTICA
+    // =====================================================
+
+    document.addEventListener(
+        "visibilitychange",
+        () => {
+
+            if (
+                document.visibilityState === "visible" &&
+                usuarioAtual
+            ) {
+
+                atualizarRelatorios();
+
+            }
+
+        }
+    );
+
+
+    // Atualiza os dados a cada 30 segundos.
+
+    setInterval(() => {
+
+        if (usuarioAtual) {
+            atualizarRelatorios();
+        }
+
+    }, 30000);
+
+
+    iniciarRelatorios();
 
 </script>
 
