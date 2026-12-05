@@ -5,6 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <meta name="theme-color" content="#07852f">
+    <meta name="description" content="Gerencie os animais da sua propriedade rural com o AgroGestor+.">
+
     <title>Meus Animais - AgroGestor+</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,6 +22,7 @@
             --verde-escuro: #176321;
             --verde-claro: #62ad3d;
             --verde-fundo: #edf6e9;
+            --verde-suave: #f2f8ef;
 
             --texto: #263326;
             --cinza: #718071;
@@ -74,125 +78,109 @@
         }
 
         /* =====================================
-           BARRA LATERAL
+           MENU LATERAL PADRONIZADO
         ===================================== */
 
-        .navegacao {
-            position: fixed;
-            top: 0;
-            left: 0;
-            bottom: 0;
-
-            width: 250px;
-            height: 100vh;
-
-            background: var(--branco);
-            border-right: 1px solid var(--borda);
-
-            display: flex;
-            flex-direction: column;
-
-            padding: 25px 16px;
-
-            z-index: 100;
+        .menu-lateral {
+            display: none;
         }
 
-        .marca {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-
-            padding: 5px 8px 30px;
-            border-bottom: 1px solid var(--borda);
-            margin-bottom: 25px;
-        }
-
-        .marca img {
-            width: 48px;
-            height: 48px;
-            object-fit: contain;
-        }
-
-        .marca-texto strong {
-            display: block;
-            font-size: 17px;
+        .logo-menu h2 {
+            font-size: 24px;
             color: var(--verde-escuro);
             font-weight: 800;
         }
 
-        .marca-texto span {
-            display: block;
-            font-size: 11px;
-            color: var(--cinza);
-            margin-top: 3px;
+        .logo-menu span {
+            color: var(--verde-principal);
         }
 
-        .menu-titulo {
-            font-size: 10px;
-            font-weight: 800;
-            color: #9aa69a;
-            text-transform: uppercase;
-            letter-spacing: 1.2px;
+        .logo-menu p {
+            margin-top: 6px;
+            color: var(--cinza);
+            font-size: 11px;
+        }
 
+        .titulo-menu {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #9aa39c;
             padding: 0 12px;
             margin-bottom: 12px;
-        }
-
-        .menu-links {
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-        }
-
-        .nav-item {
-            display: flex;
-            align-items: center;
-            gap: 13px;
-
-            width: 100%;
-            min-height: 48px;
-
-            padding: 0 13px;
-
-            border-radius: 11px;
-
-            color: #647264;
-            font-size: 13px;
-            font-weight: 600;
-
-            transition: 0.2s;
-        }
-
-        .nav-item svg {
-            width: 20px;
-            height: 20px;
             flex-shrink: 0;
         }
 
-        .nav-item:hover {
-            background: var(--verde-fundo);
+        .links-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding-right: 3px;
+            scrollbar-width: thin;
+            scrollbar-color: #cbdcc9 transparent;
+        }
+
+        .links-menu::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .links-menu::-webkit-scrollbar-thumb {
+            background: #cbdcc9;
+            border-radius: 10px;
+        }
+
+        .links-menu::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .link-lateral {
+            min-height: 43px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 8px 13px;
+            border-radius: 11px;
+            text-decoration: none;
+            color: #647067;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .2s;
+            flex-shrink: 0;
+        }
+
+        .link-lateral:hover {
+            background: var(--verde-suave);
+            color: var(--verde-principal);
+        }
+
+        .link-lateral.ativo {
+            background: var(--verde-claro);
             color: var(--verde-escuro);
         }
 
-        .nav-item.ativo {
-            background: var(--verde-fundo);
-            color: var(--verde-escuro);
-            font-weight: 800;
+        .icone-lateral {
+            width: 23px;
+            height: 23px;
+            object-fit: contain;
+            flex-shrink: 0;
         }
 
-        .nav-item.ativo svg {
-            stroke: var(--verde-principal);
+        .link-lateral span {
+            min-width: 0;
         }
 
-        .rodape-menu {
-            margin-top: auto;
-
-            padding: 15px 12px 5px;
+        .menu-rodape {
+            margin-top: 15px;
+            padding: 16px 12px 0;
             border-top: 1px solid var(--borda);
-
             font-size: 11px;
-            color: #94a094;
+            color: var(--cinza);
             line-height: 1.6;
+            flex-shrink: 0;
         }
 
         /* =====================================
@@ -202,9 +190,7 @@
         .pagina {
             flex: 1;
             min-height: 100vh;
-
-            margin-left: 250px;
-
+            width: 100%;
             background: #f5f7f4;
             overflow: hidden;
         }
@@ -215,40 +201,30 @@
 
         .topo {
             position: relative;
-
             background: linear-gradient(
                 120deg,
                 var(--verde-escuro),
                 var(--verde-principal)
             );
-
             color: white;
-
             padding: 35px 40px 65px;
-
             overflow: hidden;
         }
 
         .topo::after {
             content: "";
-
             position: absolute;
-
             width: 300px;
             height: 300px;
-
             right: -100px;
             top: -180px;
-
             border-radius: 50%;
-
             background: rgba(255, 255, 255, 0.08);
         }
 
         .topo-conteudo {
             position: relative;
             z-index: 1;
-
             max-width: 1450px;
             margin: auto;
         }
@@ -276,13 +252,9 @@
             display: flex;
             align-items: center;
             gap: 8px;
-
             padding: 10px 15px;
-
             border-radius: 30px;
-
             background: rgba(255, 255, 255, 0.13);
-
             font-size: 11px;
             font-weight: 700;
         }
@@ -301,9 +273,7 @@
         .conteudo {
             width: 100%;
             max-width: 1500px;
-
             margin: auto;
-
             padding: 0 40px 45px;
         }
 
@@ -315,9 +285,7 @@
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 18px;
-
             margin-top: -35px;
-
             position: relative;
             z-index: 2;
         }
@@ -326,32 +294,22 @@
             display: flex;
             align-items: center;
             gap: 17px;
-
             background: white;
-
             padding: 23px;
-
             border-radius: 16px;
-
             border: 1px solid #edf1eb;
-
             box-shadow: var(--sombra);
-
             min-height: 110px;
         }
 
         .resumo-imagem {
             width: 54px;
             height: 54px;
-
             border-radius: 15px;
-
             background: var(--verde-fundo);
-
             display: flex;
             align-items: center;
             justify-content: center;
-
             color: var(--verde-principal);
             flex-shrink: 0;
         }
@@ -386,7 +344,6 @@
             align-items: center;
             justify-content: space-between;
             gap: 15px;
-
             margin-bottom: 20px;
         }
 
@@ -407,19 +364,13 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-
             background: var(--verde-principal);
             color: white;
-
             padding: 12px 17px;
-
             border-radius: 10px;
-
             border: none;
-
             font-size: 12px;
             font-weight: 800;
-
             transition: 0.2s;
             white-space: nowrap;
         }
@@ -442,7 +393,6 @@
             display: grid;
             grid-template-columns: 1fr 230px;
             gap: 13px;
-
             margin-bottom: 20px;
         }
 
@@ -455,10 +405,8 @@
             left: 15px;
             top: 50%;
             transform: translateY(-50%);
-
             width: 18px;
             height: 18px;
-
             color: #8c9a8b;
         }
 
@@ -466,19 +414,13 @@
         .filtro {
             width: 100%;
             height: 48px;
-
             border: 1px solid var(--borda);
             border-radius: 10px;
-
             background: white;
-
             padding: 0 14px;
-
             color: var(--texto);
             font-size: 12px;
-
             outline: none;
-
             transition: 0.2s;
         }
 
@@ -508,14 +450,10 @@
 
         .animal-card {
             background: white;
-
             border: 1px solid var(--borda);
             border-radius: 14px;
-
             padding: 19px;
-
             box-shadow: 0 3px 12px rgba(30, 70, 30, 0.035);
-
             transition: 0.2s;
         }
 
@@ -533,13 +471,9 @@
         .animal-foto {
             width: 75px;
             height: 75px;
-
             border-radius: 13px;
-
             object-fit: cover;
-
             background: var(--verde-fundo);
-
             flex-shrink: 0;
         }
 
@@ -547,13 +481,10 @@
             display: flex;
             align-items: center;
             justify-content: center;
-
             color: var(--verde-principal);
-
             font-size: 11px;
             font-weight: 700;
             text-align: center;
-
             padding: 5px;
         }
 
@@ -565,9 +496,7 @@
         .animal-identificacao h3 {
             font-size: 15px;
             font-weight: 800;
-
             color: var(--verde-escuro);
-
             overflow-wrap: anywhere;
         }
 
@@ -579,16 +508,11 @@
 
         .etiqueta {
             display: inline-flex;
-
             margin-top: 8px;
-
             padding: 5px 9px;
-
             border-radius: 20px;
-
             background: var(--verde-fundo);
             color: var(--verde-escuro);
-
             font-size: 10px;
             font-weight: 800;
         }
@@ -597,9 +521,7 @@
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 13px;
-
             border-top: 1px solid #edf1eb;
-
             margin-top: 17px;
             padding-top: 15px;
         }
@@ -610,37 +532,26 @@
 
         .detalhe span {
             display: block;
-
             color: #94a094;
-
             font-size: 10px;
             font-weight: 600;
-
             margin-bottom: 5px;
         }
 
         .detalhe strong {
             display: block;
-
             color: var(--texto);
-
             font-size: 11px;
             font-weight: 700;
-
             overflow-wrap: anywhere;
         }
 
         .observacao {
             margin-top: 14px;
-
             padding: 11px 12px;
-
             background: #f8faf7;
-
             border-radius: 8px;
-
             color: #718071;
-
             font-size: 11px;
             line-height: 1.5;
         }
@@ -649,7 +560,6 @@
             display: flex;
             justify-content: flex-end;
             gap: 8px;
-
             margin-top: 15px;
         }
 
@@ -657,17 +567,12 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-
             border: 1px solid var(--borda);
             border-radius: 8px;
-
             padding: 8px 11px;
-
             background: white;
-
             font-size: 10px;
             font-weight: 700;
-
             transition: 0.2s;
         }
 
@@ -694,16 +599,13 @@
         }
 
         /* =====================================
-           ESTADOS VAZIOS E CARREGAMENTO
+           ESTADOS VAZIOS
         ===================================== */
 
         .vazio {
             text-align: center;
-
             padding: 55px 20px;
-
             background: white;
-
             border: 1px dashed #cbdcc5;
             border-radius: 14px;
         }
@@ -711,17 +613,12 @@
         .vazio-icone {
             width: 65px;
             height: 65px;
-
             border-radius: 50%;
-
             background: var(--verde-fundo);
-
             color: var(--verde-principal);
-
             display: flex;
             align-items: center;
             justify-content: center;
-
             margin: 0 auto 17px;
         }
 
@@ -748,17 +645,12 @@
 
         .modal {
             display: none;
-
             position: fixed;
             inset: 0;
-
             z-index: 500;
-
             background: rgba(14, 30, 14, 0.62);
-
             align-items: center;
             justify-content: center;
-
             padding: 15px;
         }
 
@@ -768,17 +660,12 @@
 
         .modal-conteudo {
             background: white;
-
             width: 100%;
             max-width: 600px;
-
             max-height: 90vh;
             overflow-y: auto;
-
             border-radius: 17px;
-
             padding: 25px;
-
             box-shadow: 0 15px 60px rgba(0, 0, 0, 0.2);
         }
 
@@ -786,7 +673,6 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-
             margin-bottom: 22px;
         }
 
@@ -798,14 +684,10 @@
         .fechar-modal {
             width: 35px;
             height: 35px;
-
             border: none;
             border-radius: 9px;
-
             background: #f0f3ef;
-
             color: #5c6b5b;
-
             font-size: 20px;
         }
 
@@ -820,12 +702,9 @@
 
         .campo label {
             display: block;
-
             font-size: 11px;
             font-weight: 700;
-
             color: #526152;
-
             margin-bottom: 7px;
         }
 
@@ -833,19 +712,13 @@
         .campo select,
         .campo textarea {
             width: 100%;
-
             min-height: 44px;
-
             border: 1px solid var(--borda);
             border-radius: 8px;
-
             padding: 10px 12px;
-
             outline: none;
-
             font-size: 12px;
             color: var(--texto);
-
             background: white;
         }
 
@@ -870,18 +743,13 @@
         .preview-foto {
             width: 100%;
             min-height: 100px;
-
             border: 1px dashed #cbdcc5;
             border-radius: 10px;
-
             background: #f8faf7;
-
             display: flex;
             align-items: center;
             justify-content: center;
-
             margin-top: 10px;
-
             overflow: hidden;
         }
 
@@ -899,18 +767,13 @@
         .botao-salvar {
             width: 100%;
             min-height: 47px;
-
             border: none;
             border-radius: 9px;
-
             background: var(--verde-principal);
             color: white;
-
             font-size: 12px;
             font-weight: 800;
-
             margin-top: 8px;
-
             transition: 0.2s;
         }
 
@@ -937,18 +800,80 @@
         }
 
         /* =====================================
-           RESPONSIVIDADE
+           DESKTOP
         ===================================== */
 
+        @media (min-width: 1000px) {
+
+            .menu-lateral {
+                display: flex;
+                flex-direction: column;
+                position: fixed;
+                left: 0;
+                top: 0;
+                bottom: 0;
+                width: 260px;
+                background: white;
+                padding: 28px 17px;
+                border-right: 1px solid var(--borda);
+                z-index: 100;
+            }
+
+            .logo-menu {
+                padding: 0 12px 28px;
+                border-bottom: 1px solid var(--borda);
+                margin-bottom: 23px;
+                flex-shrink: 0;
+            }
+
+            .pagina {
+                margin-left: 0;
+                padding-left: 260px;
+                width: 100%;
+                min-height: 100vh;
+            }
+
+        }
+
         @media (min-width: 1200px) {
+
             #listaAnimais {
                 display: grid;
                 grid-template-columns: repeat(2, minmax(0, 1fr));
                 align-items: start;
             }
+
         }
 
-        @media (max-width: 1000px) {
+        @media (min-width: 1400px) {
+
+            .menu-lateral {
+                width: 280px;
+            }
+
+            .pagina {
+                padding-left: 280px;
+            }
+
+        }
+
+        /* =====================================
+           TABLETS E CELULARES
+        ===================================== */
+
+        @media (max-width: 999px) {
+
+            .menu-lateral {
+                display: none;
+            }
+
+            .pagina {
+                margin-left: 0;
+                padding-left: 0;
+                min-height: 100vh;
+                padding-bottom: 25px;
+            }
+
             .conteudo {
                 padding-left: 25px;
                 padding-right: 25px;
@@ -959,85 +884,12 @@
                 padding-right: 25px;
             }
 
-            .pagina {
-                margin-left: 220px;
-            }
-
-            .navegacao {
-                width: 220px;
-            }
         }
 
         @media (max-width: 850px) {
 
             .estrutura-app {
                 display: block;
-            }
-
-            .navegacao {
-                position: fixed;
-
-                top: auto;
-                bottom: 0;
-                left: 0;
-                right: 0;
-
-                width: 100%;
-                height: auto;
-
-                padding: 9px 5px calc(9px + env(safe-area-inset-bottom));
-
-                border-right: none;
-                border-top: 1px solid var(--borda);
-
-                flex-direction: row;
-                justify-content: space-around;
-                align-items: center;
-
-                background: white;
-
-                box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.05);
-            }
-
-            .marca,
-            .menu-titulo,
-            .rodape-menu {
-                display: none;
-            }
-
-            .menu-links {
-                width: 100%;
-
-                flex-direction: row;
-                justify-content: space-around;
-                gap: 3px;
-            }
-
-            .nav-item {
-                flex: 1;
-
-                min-height: 53px;
-
-                padding: 5px 3px;
-
-                border-radius: 9px;
-
-                flex-direction: column;
-                justify-content: center;
-                gap: 4px;
-
-                font-size: 9px;
-            }
-
-            .nav-item svg {
-                width: 19px;
-                height: 19px;
-            }
-
-            .pagina {
-                margin-left: 0;
-                min-height: 100vh;
-                padding-bottom: 80px;
             }
 
             .topo {
@@ -1051,6 +903,7 @@
             .conteudo {
                 padding: 0 20px 35px;
             }
+
         }
 
         @media (max-width: 550px) {
@@ -1153,9 +1006,11 @@
             .modal-conteudo {
                 padding: 19px;
             }
+
         }
 
         @media (max-width: 360px) {
+
             .conteudo {
                 padding-left: 13px;
                 padding-right: 13px;
@@ -1182,15 +1037,18 @@
             .animal-cabecalho {
                 gap: 10px;
             }
+
         }
 
         @media (prefers-reduced-motion: reduce) {
+
             *,
             *::before,
             *::after {
                 scroll-behavior: auto !important;
                 transition: none !important;
             }
+
         }
     </style>
 </head>
@@ -1200,141 +1058,82 @@
     <div class="estrutura-app">
 
         <!-- =====================================
-             NAVEGAÇÃO LATERAL
+             MENU LATERAL
         ====================================== -->
 
-        <aside class="navegacao">
+        <aside class="menu-lateral">
 
-            <div class="marca">
-
-                <img src="AgroGestor.png" alt="Logo AgroGestor+">
-
-                <div class="marca-texto">
-                    <strong>AgroGestor+</strong>
-                    <span>Gestão inteligente rural</span>
-                </div>
-
+            <div class="logo-menu">
+                <h2>AgroGestor<span>+</span></h2>
+                <p>Gestão inteligente da sua fazenda</p>
             </div>
 
-            <div class="menu-titulo">
+            <div class="titulo-menu">
                 Menu principal
             </div>
 
-            <nav class="menu-links">
+            <nav class="links-menu" aria-label="Menu principal">
 
-                <a href="principal.html" class="nav-item">
-
-                    <svg viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2">
-                        <path d="m3 10 9-7 9 7"></path>
-                        <path d="M5 9v12h14V9"></path>
-                        <path d="M9 21v-8h6v8"></path>
-                    </svg>
-
+                <a href="./principal.html" class="link-lateral" data-pagina="principal.html">
+                    <img src="./Inicio.png" alt="" class="icone-lateral">
                     <span>Início</span>
-
                 </a>
 
-                <a href="rebanho.html" class="nav-item ativo"
-                    aria-current="page">
-
-                    <svg viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2">
-                        <path d="M12 3c-2 0-3 2-3 4"></path>
-                        <path d="M9 7H5L3 4"></path>
-                        <path d="M15 7h4l2-3"></path>
-                        <path d="M7 8c-2 1-3 3-3 6 0 4 3 7 8 7s8-3 8-7c0-3-1-5-3-6"></path>
-                        <path d="M9 12h.01M15 12h.01"></path>
-                        <path d="M10 16h4"></path>
-                    </svg>
-
-                    <span>Animais</span>
-
-                </a>
-
-                <a href="fazenda.html" class="nav-item">
-
-                    <svg viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2">
-                        <path d="M3 21h18"></path>
-                        <path d="M5 21V8l7-5 7 5v13"></path>
-                        <path d="M9 21v-7h6v7"></path>
-                        <path d="M9 9h.01M15 9h.01"></path>
-                    </svg>
-
+                <a href="./fazenda.html" class="link-lateral" data-pagina="fazenda.html">
+                    <img src="./Fazenda.png" alt="" class="icone-lateral">
                     <span>Fazenda</span>
-
                 </a>
 
-                <a href="lavoura.html" class="nav-item">
+                <a href="./rebanho.html" class="link-lateral" data-pagina="rebanho.html">
+                    <img src="./Animais.png" alt="" class="icone-lateral">
+                    <span>Animais</span>
+                </a>
 
-                    <svg viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2">
-                        <path d="M12 21V11"></path>
-                        <path d="M12 15c-5 0-8-3-8-8 5 0 8 3 8 8Z"></path>
-                        <path d="M12 11c0-5 3-8 8-8 0 5-3 8-8 8Z"></path>
-                    </svg>
-
+                <a href="./lavoura.html" class="link-lateral" data-pagina="lavoura.html">
+                    <img src="./Lavouras.png" alt="" class="icone-lateral">
                     <span>Lavouras</span>
-
                 </a>
 
-                <a href="estoque.html" class="nav-item">
+                <a href="./maquinas.html" class="link-lateral" data-pagina="maquinas.html">
+                    <img src="./Maquinas.png" alt="" class="icone-lateral">
+                    <span>Máquinas</span>
+                </a>
 
-                    <svg viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2">
-                        <path d="m3 7 9-4 9 4-9 4-9-4Z"></path>
-                        <path d="M3 7v10l9 4 9-4V7"></path>
-                        <path d="M12 11v10"></path>
-                    </svg>
-
+                <a href="./estoque.html" class="link-lateral" data-pagina="estoque.html">
+                    <img src="./Estoque.png" alt="" class="icone-lateral">
                     <span>Estoque</span>
-
                 </a>
 
-                <a href="financas.html" class="nav-item">
-
-                    <svg viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2">
-                        <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-                        <path d="M3 10h18"></path>
-                        <path d="M7 15h3"></path>
-                    </svg>
-
-                    <span>Financeiro</span>
-
+                <a href="./financas.html" class="link-lateral" data-pagina="financas.html">
+                    <img src="./Financas.png" alt="" class="icone-lateral">
+                    <span>Finanças</span>
                 </a>
 
-                <a href="relatorios.html" class="nav-item">
-
-                    <svg viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2">
-                        <path d="M4 19V5"></path>
-                        <path d="M4 19h17"></path>
-                        <path d="m7 15 4-4 3 2 5-6"></path>
-                    </svg>
-
+                <a href="./relatorios.html" class="link-lateral" data-pagina="relatorios.html">
+                    <img src="./Relatorios.png" alt="" class="icone-lateral">
                     <span>Relatórios</span>
-
                 </a>
 
-                <a href="ajustes.html" class="nav-item">
+                <a href="./agro-ia.html" class="link-lateral" data-pagina="agro-ia.html">
+                    <img src="./AgroIA.png" alt="" class="icone-lateral">
+                    <span>Agro IA</span>
+                </a>
 
-                    <svg viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="3"></circle>
-                        <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.5 2.6-.2-.1a1.7 1.7 0 0 0-1.8.3l-.1.1h-3l-.1-.2a1.7 1.7 0 0 0-1.5-1l-.2.1-2.6-1.5.1-.2a1.7 1.7 0 0 0-.3-1.8l-.1-.1v-3l.2-.1a1.7 1.7 0 0 0 1-1.5l-.1-.2 1.5-2.6.2.1a1.7 1.7 0 0 0 1.8-.3l.1-.1h3l.1.2a1.7 1.7 0 0 0 1.5 1l.2-.1 2.6 1.5-.1.2a1.7 1.7 0 0 0 .3 1.8l.1.1v3Z"></path>
-                    </svg>
-
+                <a href="./ajustes.html" class="link-lateral" data-pagina="ajustes.html">
+                    <img src="./Ajustes.png" alt="" class="icone-lateral">
                     <span>Ajustes</span>
+                </a>
 
+                <a href="./perfil.html" class="link-lateral" data-pagina="perfil.html">
+                    <img src="./MeuPerfil.png" alt="" class="icone-lateral">
+                    <span>Meu Perfil</span>
                 </a>
 
             </nav>
 
-            <div class="rodape-menu">
-                AgroGestor+<br>
-                Gestão inteligente da sua propriedade.
+            <div class="menu-rodape">
+                AgroGestor+ v2.0<br>
+                Gestão inteligente rural
             </div>
 
         </aside>
@@ -1375,8 +1174,6 @@
 
             <section class="conteudo">
 
-                <!-- RESUMO -->
-
                 <div class="resumo">
 
                     <div class="card-resumo">
@@ -1385,7 +1182,7 @@
 
                             <svg viewBox="0 0 24 24" fill="none"
                                 stroke="currentColor" stroke-width="2">
-                                <path d="M12 3c-2 0-3 2-3 4"></path>
+                                <path d="M12 3c-2-0-3 2-3 4"></path>
                                 <path d="M9 7H5L3 4"></path>
                                 <path d="M15 7h4l2-3"></path>
                                 <path d="M7 8c-2 1-3 3-3 6 0 4 3 7 8 7s8-3 8-7c0-3-1-5-3-6"></path>
@@ -1425,8 +1222,6 @@
                 </div>
 
 
-                <!-- LISTA -->
-
                 <section class="area-lista">
 
                     <div class="titulo-lista">
@@ -1455,8 +1250,6 @@
                     </div>
 
 
-                    <!-- PESQUISA E FILTRO -->
-
                     <div class="ferramentas">
 
                         <div class="busca">
@@ -1476,17 +1269,12 @@
 
                         </div>
 
-
                         <select id="filtroEspecie" class="filtro">
-
                             <option value="">Todas as espécies</option>
-
                         </select>
 
                     </div>
 
-
-                    <!-- ANIMAIS -->
 
                     <div id="listaAnimais">
 
@@ -1539,24 +1327,17 @@
             <form id="formEdicao">
 
                 <div class="campo">
-
-                    <label for="editIdentificacao">
-                        Identificação do animal *
-                    </label>
-
+                    <label for="editIdentificacao">Identificação do animal *</label>
                     <input type="text" id="editIdentificacao" required>
-
                 </div>
 
 
                 <div class="linha-campos">
 
                     <div class="campo">
-
                         <label for="editEspecie">Espécie *</label>
 
                         <select id="editEspecie" required>
-
                             <option value="">Selecione</option>
                             <option value="Bovino">Bovino</option>
                             <option value="Caprino">Caprino</option>
@@ -1564,21 +1345,15 @@
                             <option value="Suíno">Suíno</option>
                             <option value="Equino">Equino</option>
                             <option value="Asinino">Asinino</option>
-                            <option value="Mu ar">Muar</option>
+                            <option value="Muar">Muar</option>
                             <option value="Ave">Ave</option>
                             <option value="Outro">Outro</option>
-
                         </select>
-
                     </div>
 
-
                     <div class="campo">
-
                         <label for="editCategoria">Categoria</label>
-
                         <input type="text" id="editCategoria">
-
                     </div>
 
                 </div>
@@ -1587,26 +1362,18 @@
                 <div class="linha-campos">
 
                     <div class="campo">
-
                         <label for="editRaca">Raça</label>
-
                         <input type="text" id="editRaca">
-
                     </div>
 
-
                     <div class="campo">
-
                         <label for="editSexo">Sexo *</label>
 
                         <select id="editSexo" required>
-
                             <option value="">Selecione</option>
                             <option value="Macho">Macho</option>
                             <option value="Fêmea">Fêmea</option>
-
                         </select>
-
                     </div>
 
                 </div>
@@ -1615,27 +1382,13 @@
                 <div class="linha-campos">
 
                     <div class="campo">
-
                         <label for="editIdade">Idade (anos)</label>
-
-                        <input
-                            type="number"
-                            id="editIdade"
-                            min="0"
-                            step="1"
-                        >
-
+                        <input type="number" id="editIdade" min="0" step="1">
                     </div>
 
-
                     <div class="campo">
-
-                        <label for="editDataNascimento">
-                            Data de nascimento
-                        </label>
-
+                        <label for="editDataNascimento">Data de nascimento</label>
                         <input type="date" id="editDataNascimento">
-
                     </div>
 
                 </div>
@@ -1644,45 +1397,28 @@
                 <div class="linha-campos">
 
                     <div class="campo">
-
                         <label for="editPeso">Peso (kg)</label>
-
-                        <input
-                            type="number"
-                            id="editPeso"
-                            min="0"
-                            step="0.01"
-                        >
-
+                        <input type="number" id="editPeso" min="0" step="0.01">
                     </div>
 
-
                     <div class="campo">
-
                         <label for="editData">Data de cadastro</label>
-
                         <input type="date" id="editData">
-
                     </div>
 
                 </div>
 
 
                 <div class="campo">
-
                     <label for="editObservacoes">Observações</label>
 
                     <textarea id="editObservacoes"
                         placeholder="Informações adicionais sobre o animal..."></textarea>
-
                 </div>
 
 
                 <div class="campo">
-
-                    <label for="fotoAnimalInput">
-                        Foto do animal
-                    </label>
+                    <label for="fotoAnimalInput">Foto do animal</label>
 
                     <input
                         type="file"
@@ -1693,7 +1429,6 @@
                     <div class="preview-foto" id="previewFoto">
                         <span>Nenhuma foto selecionada</span>
                     </div>
-
                 </div>
 
 
@@ -1713,7 +1448,6 @@
     ====================================== -->
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
     <script src="./supabase.js"></script>
 
 
@@ -1727,6 +1461,37 @@
 
 
         // =====================================
+        // MENU LATERAL
+        // =====================================
+
+        function destacarPaginaAtual() {
+
+            const paginaAtual =
+                window.location.pathname.split("/").pop().toLowerCase() ||
+                "principal.html";
+
+            document.querySelectorAll(".link-lateral").forEach(link => {
+
+                const paginaLink = link.dataset.pagina?.toLowerCase();
+
+                const ativo = paginaLink === paginaAtual;
+
+                link.classList.toggle("ativo", ativo);
+
+                if (ativo) {
+                    link.setAttribute("aria-current", "page");
+                } else {
+                    link.removeAttribute("aria-current");
+                }
+
+            });
+
+        }
+
+        destacarPaginaAtual();
+
+
+        // =====================================
         // CONFIGURAÇÕES
         // =====================================
 
@@ -1735,13 +1500,9 @@
         const BUCKET_FOTOS = "animais";
 
         let usuarioAtual = null;
-
         let animais = [];
-
         let animalEmEdicao = null;
-
         let fotoSelecionada = null;
-
         let urlPreviewAtual = null;
 
 
@@ -1752,13 +1513,9 @@
         const el = id => document.getElementById(id);
 
         const listaAnimais = el("listaAnimais");
-
         const pesquisa = el("pesquisa");
-
         const filtroEspecie = el("filtroEspecie");
-
         const formEdicao = el("formEdicao");
-
         const fotoAnimalInput = el("fotoAnimalInput");
 
 
@@ -1834,9 +1591,7 @@
 
             if (!dataNascimento) return null;
 
-            const nascimento = new Date(
-                dataNascimento + "T00:00:00"
-            );
+            const nascimento = new Date(dataNascimento + "T00:00:00");
 
             if (Number.isNaN(nascimento.getTime())) {
                 return null;
@@ -1960,9 +1715,7 @@
             animais = data || [];
 
             atualizarResumo();
-
             atualizarFiltroEspecies();
-
             renderizarAnimais();
 
         }
@@ -1977,11 +1730,9 @@
             el("totalAnimais").textContent = animais.length;
 
             const especies = new Set(
-
                 animais
                     .map(animal => animal.especie)
                     .filter(Boolean)
-
             );
 
             el("totalEspecies").textContent = especies.size;
@@ -2000,11 +1751,9 @@
             const especieSelecionada = filtroEspecie.value;
 
             const especies = [...new Set(
-
                 animais
                     .map(animal => animal.especie)
                     .filter(Boolean)
-
             )].sort((a, b) => a.localeCompare(b, "pt-BR"));
 
 
@@ -2018,7 +1767,6 @@
                 const option = document.createElement("option");
 
                 option.value = especie;
-
                 option.textContent = especie;
 
                 filtroEspecie.appendChild(option);
@@ -2034,7 +1782,7 @@
 
 
         // =====================================
-        // ÍCONE DE ANIMAL SEM FOTO
+        // ANIMAL SEM FOTO
         // =====================================
 
         function criarFotoVazia() {
@@ -2054,9 +1802,7 @@
 
         function renderizarAnimais() {
 
-            const termo = pesquisa.value
-                .trim()
-                .toLowerCase();
+            const termo = pesquisa.value.trim().toLowerCase();
 
             const especie = filtroEspecie.value;
 
@@ -2064,21 +1810,17 @@
             const filtrados = animais.filter(animal => {
 
                 const texto = [
-
                     animal.identificacao,
                     animal.especie,
                     animal.raca,
                     animal.sexo,
                     animal.categoria
-
                 ].join(" ").toLowerCase();
-
 
                 const correspondePesquisa = texto.includes(termo);
 
                 const correspondeEspecie =
                     !especie || animal.especie === especie;
-
 
                 return correspondePesquisa && correspondeEspecie;
 
@@ -2160,9 +1902,7 @@
                     ? escaparHTML(animal.peso) + " kg"
                     : "Não informado";
 
-                const idade = escaparHTML(
-                    mostrarIdade(animal)
-                );
+                const idade = escaparHTML(mostrarIdade(animal));
 
                 const dataCadastro = escaparHTML(
                     formatarData(animal.data_cadastro)
@@ -2301,8 +2041,6 @@
             }).join("");
 
 
-            // Tratamento das imagens que não carregarem.
-
             listaAnimais.querySelectorAll(".animal-foto").forEach(imagem => {
 
                 imagem.addEventListener("error", function () {
@@ -2378,14 +2116,10 @@
             const fotoUrl = obterUrlImagem(animal.foto_url);
 
             if (fotoUrl) {
-
                 mostrarPreviewUrl(fotoUrl);
-
             } else {
-
                 el("previewFoto").innerHTML =
                     "<span>Nenhuma foto selecionada</span>";
-
             }
 
 
@@ -2405,7 +2139,6 @@
             el("modalEdicao").classList.remove("aberto");
 
             animalEmEdicao = null;
-
             fotoSelecionada = null;
 
             fotoAnimalInput.value = "";
@@ -2460,18 +2193,12 @@
 
             const botaoExcluir = event.target.closest("[data-excluir]");
 
-
             if (botaoEditar) {
-
                 abrirEdicao(botaoEditar.dataset.editar);
-
             }
 
-
             if (botaoExcluir) {
-
                 excluirAnimal(botaoExcluir.dataset.excluir);
-
             }
 
         });
@@ -2534,7 +2261,6 @@
             fotoSelecionada = null;
 
             limparPreview();
-
 
             if (!arquivo) return;
 
@@ -2625,7 +2351,6 @@
 
                         canvas.height = altura;
 
-
                         const contexto = canvas.getContext("2d");
 
                         contexto.drawImage(
@@ -2701,7 +2426,6 @@
 
             const imagemProcessada = await redimensionarImagem(arquivo);
 
-
             const nomeArquivo =
                 usuarioAtual.id + "/" +
                 crypto.randomUUID() + ".jpg";
@@ -2734,7 +2458,6 @@
                 .from(BUCKET_FOTOS)
                 .getPublicUrl(nomeArquivo);
 
-
             return data.publicUrl;
 
         }
@@ -2747,7 +2470,6 @@
         formEdicao.addEventListener("submit", async event => {
 
             event.preventDefault();
-
 
             if (!animalEmEdicao) return;
 
@@ -2791,8 +2513,6 @@
                 const observacoes =
                     el("editObservacoes").value.trim();
 
-
-                // Validações básicas.
 
                 if (!identificacao || !especie || !sexo) {
 
@@ -2889,34 +2609,22 @@
 
 
                 if (fotoSelecionada) {
-
                     fotoUrl = await enviarFoto(fotoSelecionada);
-
                 }
 
 
                 const dados = {
 
                     identificacao: identificacao,
-
                     especie: especie,
-
                     categoria: categoria || null,
-
                     raca: raca || null,
-
                     sexo: sexo,
-
                     idade: idade,
-
                     data_nascimento: nascimento || null,
-
                     peso: peso,
-
                     data_cadastro: dataCadastro || null,
-
                     observacoes: observacoes || null,
-
                     foto_url: fotoUrl
 
                 };
@@ -2975,7 +2683,6 @@
             const confirmar = confirm(
                 "Tem certeza de que deseja excluir este animal?"
             );
-
 
             if (!confirmar) return;
 

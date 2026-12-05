@@ -1,1413 +1,1998 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Finanças - AgroGestor+</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-:root {
-    --verde-principal: #07852f;
-    --verde-escuro: #176321;
-    --fundo: #f8f9fb;
-    --branco: #fff;
-    --cinza: #666;
-    --borda: #e5e5e5;
-    --vermelho: #c62828;
-}
+    <title>Finanças - AgroGestor+</title>
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
+    <style>
+        :root {
+            --verde-principal: #07852f;
+            --verde-escuro: #176321;
+            --verde-claro: #62ad3d;
+            --verde-fundo: #eaf5e9;
+            --fundo: #f5f7f5;
+            --branco: #fff;
+            --cinza: #666;
+            --borda: #e5eae5;
+            --vermelho: #c62828;
+            --largura-menu: 245px;
+        }
 
-body {
-    background: var(--fundo);
-    color: #222;
-}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
 
-.container {
-    max-width: 430px;
-    min-height: 100vh;
-    margin: auto;
-    padding-bottom: 100px;
-}
+        body {
+            background: var(--fundo);
+            color: #222;
+            min-height: 100vh;
+        }
 
-header {
-    background: var(--verde-principal);
-    color: white;
-    padding: 25px 20px;
-    border-radius: 0 0 22px 22px;
-}
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
 
-header h1 {
-    font-size: 23px;
-    margin-bottom: 6px;
-}
+        button {
+            cursor: pointer;
+        }
 
-header p {
-    font-size: 13px;
-    opacity: .9;
-}
+        /* =====================================
+           MENU LATERAL - COMPUTADOR
+        ===================================== */
 
-.conteudo {
-    padding: 18px;
-}
+        .navegacao {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--largura-menu);
+            height: 100vh;
+            background: var(--branco);
+            border-right: 1px solid var(--borda);
+            display: flex;
+            flex-direction: column;
+            padding: 22px 15px 18px;
+            z-index: 200;
+            overflow-y: auto;
+        }
 
-.resumo {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 22px;
-}
+        .marca {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 8px 24px;
+            border-bottom: 1px solid var(--borda);
+        }
 
-.card-resumo {
-    background: white;
-    border-radius: 14px;
-    padding: 16px;
-    box-shadow: 0 2px 8px #0000000a;
-}
+        .marca img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
 
-.card-resumo span {
-    display: block;
-    color: var(--cinza);
-    font-size: 12px;
-    margin-bottom: 9px;
-}
+        .marca-texto {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
 
-.card-resumo strong {
-    color: var(--verde-principal);
-    font-size: 19px;
-    overflow-wrap: anywhere;
-}
+        .marca-texto strong {
+            color: var(--verde-escuro);
+            font-size: 19px;
+        }
 
-.card-resumo.despesa strong {
-    color: var(--vermelho);
-}
+        .marca-texto span {
+            color: var(--cinza);
+            font-size: 11px;
+        }
 
-.card-resumo.saldo strong {
-    color: #176321;
-}
+        .titulo-menu {
+            color: #999;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 24px 12px 12px;
+        }
 
-.secao-titulo {
-    margin: 22px 0 14px;
-}
+        .links-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
 
-.secao-titulo h2 {
-    font-size: 18px;
-}
+        .link-lateral {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 12px;
+            min-height: 46px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #626b62;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .2s;
+        }
 
-.formulario, .lancamento-card, .relatorio {
-    background: white;
-    padding: 17px;
-    border-radius: 15px;
-    box-shadow: 0 2px 8px #0000000a;
-    margin-bottom: 16px;
-}
+        .link-lateral:hover {
+            background: #f1f7f0;
+            color: var(--verde-escuro);
+        }
 
-.campo {
-    margin-bottom: 14px;
-}
+        .link-lateral.ativo {
+            background: var(--verde-fundo);
+            color: var(--verde-escuro);
+            font-weight: bold;
+        }
 
-.campo label {
-    display: block;
-    font-size: 13px;
-    font-weight: bold;
-    margin-bottom: 7px;
-}
+        .icone-lateral {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
 
-.campo input, .campo select, .campo textarea {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid var(--borda);
-    border-radius: 9px;
-    font-size: 14px;
-    outline: none;
-    background: white;
-}
+        .menu-rodape {
+            margin-top: auto;
+            padding: 18px 10px 0;
+            border-top: 1px solid var(--borda);
+            color: #999;
+            font-size: 11px;
+            text-align: center;
+        }
 
-.campo input:focus,
-.campo select:focus,
-.campo textarea:focus {
-    border-color: var(--verde-principal);
-}
+        /* =====================================
+           CONTEÚDO PRINCIPAL
+        ===================================== */
 
-.campo textarea {
-    resize: vertical;
-    min-height: 70px;
-}
+        .layout-principal {
+            margin-left: var(--largura-menu);
+            min-height: 100vh;
+            padding: 28px;
+        }
 
-.btn-principal {
-    width: 100%;
-    padding: 14px;
-    border: none;
-    border-radius: 10px;
-    background: var(--verde-principal);
-    color: white;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-}
+        .container {
+            width: 100%;
+            max-width: 1250px;
+            margin: 0 auto;
+            padding-bottom: 30px;
+        }
 
-.btn-secundario {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid var(--verde-principal);
-    border-radius: 10px;
-    background: white;
-    color: var(--verde-principal);
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 10px;
-}
+        header {
+            background: linear-gradient(
+                120deg,
+                var(--verde-principal),
+                var(--verde-escuro)
+            );
+            color: white;
+            padding: 27px 30px;
+            border-radius: 18px;
+            margin-bottom: 24px;
+            box-shadow: 0 5px 16px #1763211a;
+        }
 
-.filtros {
-    display: grid;
-    gap: 10px;
-    margin-bottom: 15px;
-}
+        header h1 {
+            font-size: 26px;
+            margin-bottom: 7px;
+        }
 
-.filtros input, .filtros select {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid var(--borda);
-    border-radius: 9px;
-    background: white;
-    font-size: 14px;
-}
+        header p {
+            font-size: 14px;
+            opacity: .92;
+        }
 
-.lancamento-card h3 {
-    font-size: 16px;
-    color: var(--verde-escuro);
-    margin-bottom: 9px;
-}
+        .conteudo {
+            width: 100%;
+        }
 
-.lancamento-info {
-    font-size: 13px;
-    color: #666;
-    line-height: 1.8;
-}
+        /* =====================================
+           AVISOS
+        ===================================== */
 
-.valor {
-    font-size: 19px;
-    font-weight: bold;
-    margin-top: 10px;
-}
+        .aviso {
+            background: #fff7df;
+            color: #795900;
+            padding: 14px 16px;
+            border-radius: 11px;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            border: 1px solid #f5e8bd;
+        }
 
-.valor.receita {
-    color: var(--verde-principal);
-}
+        /* =====================================
+           RESUMO FINANCEIRO
+        ===================================== */
 
-.valor.despesa {
-    color: var(--vermelho);
-}
+        .resumo {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 15px;
+            margin-bottom: 28px;
+        }
 
-.tipo {
-    display: inline-block;
-    padding: 5px 10px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: bold;
-}
+        .card-resumo {
+            background: white;
+            border: 1px solid var(--borda);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 3px 12px #00000006;
+            transition: .2s;
+            min-width: 0;
+        }
 
-.tipo-receita {
-    background: #e2f5e6;
-    color: #176321;
-}
+        .card-resumo:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px #0000000b;
+        }
 
-.tipo-despesa {
-    background: #ffe9e9;
-    color: #c62828;
-}
+        .card-resumo span {
+            display: block;
+            color: var(--cinza);
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
 
-.acoes {
-    display: flex;
-    gap: 8px;
-    margin-top: 14px;
-}
+        .card-resumo strong {
+            color: var(--verde-principal);
+            font-size: 21px;
+            overflow-wrap: anywhere;
+        }
 
-.btn-editar, .btn-excluir {
-    flex: 1;
-    border: none;
-    padding: 10px;
-    border-radius: 8px;
-    font-weight: bold;
-    cursor: pointer;
-}
+        .card-resumo.despesa strong {
+            color: var(--vermelho);
+        }
 
-.btn-editar {
-    background: #e8f3e9;
-    color: var(--verde-escuro);
-}
+        .card-resumo.saldo strong {
+            color: var(--verde-escuro);
+        }
 
-.btn-excluir {
-    background: #ffe9e9;
-    color: #c62828;
-}
+        /* =====================================
+           TÍTULOS
+        ===================================== */
 
-.vazio {
-    text-align: center;
-    padding: 25px 10px;
-    color: #888;
-    font-size: 14px;
-    background: white;
-    border-radius: 14px;
-}
+        .secao-titulo {
+            margin: 25px 0 15px;
+        }
 
-.relatorio-linha {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--borda);
-    font-size: 13px;
-}
+        .secao-titulo h2 {
+            font-size: 19px;
+            color: #263326;
+        }
 
-.relatorio-linha:last-child {
-    border-bottom: none;
-}
+        /* =====================================
+           RELATÓRIOS
+        ===================================== */
 
-.relatorio-linha strong {
-    text-align: right;
-}
+        .relatorio {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid var(--borda);
+            box-shadow: 0 3px 12px #00000006;
+            margin-bottom: 18px;
+        }
 
-.aviso {
-    background: #fff7df;
-    color: #795900;
-    padding: 12px;
-    border-radius: 10px;
-    font-size: 12px;
-    line-height: 1.5;
-    margin-bottom: 15px;
-}
+        .relatorio-linha {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--borda);
+            font-size: 13px;
+        }
 
-/* MENU INFERIOR */
+        .relatorio-linha:last-child {
+            border-bottom: none;
+        }
 
-.menu-inferior {
-    position: fixed;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100%;
-    max-width: 430px;
-    height: 68px;
-    background: white;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    box-shadow: 0 -2px 12px #00000012;
-    border-radius: 16px 16px 0 0;
-    z-index: 100;
-}
+        .relatorio-linha span {
+            color: #666;
+        }
 
-.menu-item {
-    text-decoration: none;
-    color: #777;
-    font-size: 10px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
-    flex: 1;
-}
+        .relatorio-linha strong {
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
 
-.menu-item span {
-    font-size: 21px;
-}
+        /* =====================================
+           FORMULÁRIO
+        ===================================== */
 
-.menu-item.ativo {
-    color: var(--verde-principal);
-    font-weight: bold;
-}
+        .formulario,
+        .lancamento-card {
+            background: white;
+            padding: 22px;
+            border-radius: 15px;
+            border: 1px solid var(--borda);
+            box-shadow: 0 3px 12px #00000006;
+            margin-bottom: 18px;
+        }
 
-.menu-adicionar {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: var(--verde-principal);
-    color: white;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 28px;
-    margin-top: -25px;
-    box-shadow: 0 3px 8px #00000025;
-}
-</style>
+        .formulario {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .campo {
+            min-width: 0;
+        }
+
+        .campo label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #414b41;
+        }
+
+        .campo input,
+        .campo select,
+        .campo textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid var(--borda);
+            border-radius: 9px;
+            font-size: 14px;
+            outline: none;
+            background: white;
+            color: #333;
+            transition: .2s;
+        }
+
+        .campo input:focus,
+        .campo select:focus,
+        .campo textarea:focus {
+            border-color: var(--verde-principal);
+            box-shadow: 0 0 0 3px #07852f13;
+        }
+
+        .campo textarea {
+            resize: vertical;
+            min-height: 85px;
+        }
+
+        .campo-completo {
+            grid-column: 1 / -1;
+        }
+
+        .btn-principal {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: var(--verde-principal);
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            transition: .2s;
+        }
+
+        .btn-principal:hover {
+            background: var(--verde-escuro);
+        }
+
+        .btn-principal:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .btn-secundario {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--verde-principal);
+            border-radius: 10px;
+            background: white;
+            color: var(--verde-principal);
+            font-size: 14px;
+            font-weight: bold;
+            transition: .2s;
+            margin-top: 10px;
+        }
+
+        .btn-secundario:hover {
+            background: var(--verde-fundo);
+        }
+
+        /* =====================================
+           HISTÓRICO E FILTROS
+        ===================================== */
+
+        .filtros {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1.5fr;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .filtros input,
+        .filtros select {
+            width: 100%;
+            min-width: 0;
+            padding: 13px;
+            border: 1px solid var(--borda);
+            border-radius: 9px;
+            background: white;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .filtros input:focus,
+        .filtros select:focus {
+            border-color: var(--verde-principal);
+        }
+
+        #listaLancamentos {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .lancamento-card {
+            margin-bottom: 0;
+            min-width: 0;
+        }
+
+        .lancamento-card h3 {
+            font-size: 17px;
+            color: var(--verde-escuro);
+            margin-bottom: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .lancamento-info {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.9;
+            overflow-wrap: anywhere;
+        }
+
+        .lancamento-info strong {
+            color: #343d34;
+        }
+
+        .valor {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .valor.receita {
+            color: var(--verde-principal);
+        }
+
+        .valor.despesa {
+            color: var(--vermelho);
+        }
+
+        .tipo {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .tipo-receita {
+            background: #e2f5e6;
+            color: #176321;
+        }
+
+        .tipo-despesa {
+            background: #ffe9e9;
+            color: #c62828;
+        }
+
+        .acoes {
+            display: flex;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .btn-editar,
+        .btn-excluir {
+            flex: 1;
+            border: none;
+            padding: 11px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 12px;
+            transition: .2s;
+        }
+
+        .btn-editar {
+            background: #e8f3e9;
+            color: var(--verde-escuro);
+        }
+
+        .btn-editar:hover {
+            background: #d8ebda;
+        }
+
+        .btn-excluir {
+            background: #ffe9e9;
+            color: #c62828;
+        }
+
+        .btn-excluir:hover {
+            background: #ffdada;
+        }
+
+        .vazio {
+            text-align: center;
+            padding: 30px 15px;
+            color: #888;
+            font-size: 14px;
+            background: white;
+            border: 1px solid var(--borda);
+            border-radius: 14px;
+            grid-column: 1 / -1;
+        }
+
+        /* =====================================
+           BACKUP
+        ===================================== */
+
+        .texto-backup {
+            font-size: 13px;
+            line-height: 1.7;
+            color: #666;
+        }
+
+        /* =====================================
+           MENU INFERIOR MOBILE
+        ===================================== */
+
+        .menu-inferior {
+            display: none;
+        }
+
+        /* =====================================
+           RESPONSIVIDADE
+        ===================================== */
+
+        @media (max-width: 1100px) {
+
+            .resumo {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            #listaLancamentos {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+        }
+
+        @media (max-width: 700px) {
+
+            .navegacao {
+                display: none;
+            }
+
+            .layout-principal {
+                margin-left: 0;
+                padding: 0;
+            }
+
+            .container {
+                max-width: 600px;
+                padding: 0 0 105px;
+            }
+
+            header {
+                border-radius: 0 0 22px 22px;
+                padding: 25px 20px;
+                margin-bottom: 18px;
+            }
+
+            header h1 {
+                font-size: 23px;
+            }
+
+            header p {
+                font-size: 13px;
+            }
+
+            .conteudo {
+                padding: 0 16px;
+            }
+
+            .aviso {
+                font-size: 12px;
+                padding: 12px;
+            }
+
+            .resumo {
+                gap: 11px;
+                margin-bottom: 23px;
+            }
+
+            .card-resumo {
+                padding: 15px;
+                border-radius: 13px;
+            }
+
+            .card-resumo span {
+                font-size: 11px;
+            }
+
+            .card-resumo strong {
+                font-size: 18px;
+            }
+
+            .secao-titulo h2 {
+                font-size: 18px;
+            }
+
+            .relatorio,
+            .formulario,
+            .lancamento-card {
+                padding: 17px;
+            }
+
+            .formulario {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .campo-completo {
+                grid-column: auto;
+            }
+
+            .filtros {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            #listaLancamentos {
+                grid-template-columns: 1fr;
+                gap: 13px;
+            }
+
+            .menu-inferior {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                height: 70px;
+                background: white;
+                display: flex;
+                justify-content: space-around;
+                align-items: center;
+                box-shadow: 0 -3px 15px #00000012;
+                border-top: 1px solid #edf0ed;
+                z-index: 300;
+                padding-bottom: env(safe-area-inset-bottom);
+            }
+
+            .menu-item {
+                text-decoration: none;
+                color: #858585;
+                font-size: 10px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 5px;
+                flex: 1;
+                height: 100%;
+                font-weight: 500;
+            }
+
+            .menu-item svg {
+                width: 22px;
+                height: 22px;
+                stroke: currentColor;
+                fill: none;
+                stroke-width: 1.8;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+
+            .menu-item.ativo {
+                color: var(--verde-principal);
+                font-weight: bold;
+            }
+
+        }
+
+        @media (max-width: 370px) {
+
+            .conteudo {
+                padding: 0 12px;
+            }
+
+            .card-resumo {
+                padding: 12px;
+            }
+
+            .card-resumo strong {
+                font-size: 16px;
+            }
+
+            .acoes {
+                gap: 6px;
+            }
+
+        }
+
+    </style>
 </head>
 
 <body>
 
-<div class="container">
+    <!-- =====================================
+         MENU LATERAL - COMPUTADOR
+    ===================================== -->
 
-<header>
-    <h1>Controle Financeiro</h1>
-    <p>Gerencie as receitas e despesas da propriedade</p>
-</header>
+    <aside class="navegacao">
 
-<main class="conteudo">
+        <div class="marca">
 
-   <div class="aviso">
-    Seus lançamentos financeiros são armazenados com segurança
-    na sua conta do AgroGestor+. Você pode acessar seus dados
-    em outros dispositivos utilizando seu login.
-</div>
+            <img src="./AgroGestor.png" alt="Logo AgroGestor+">
 
-    <!-- RESUMO FINANCEIRO -->
-
-    <section class="resumo">
-
-        <div class="card-resumo">
-            <span>Total de receitas</span>
-            <strong id="totalReceitas">R$ 0,00</strong>
-        </div>
-
-        <div class="card-resumo despesa">
-            <span>Total de despesas</span>
-            <strong id="totalDespesas">R$ 0,00</strong>
-        </div>
-
-        <div class="card-resumo saldo">
-            <span>Saldo geral</span>
-            <strong id="saldoGeral">R$ 0,00</strong>
-        </div>
-
-        <div class="card-resumo">
-            <span>Movimentações</span>
-            <strong id="totalLancamentos">0</strong>
-        </div>
-
-    </section>
-
-    <!-- RESUMO DO MÊS -->
-
-    <div class="secao-titulo">
-        <h2>Resumo do mês</h2>
-    </div>
-
-    <div class="relatorio">
-        <div class="relatorio-linha">
-            <span>Receitas do mês</span>
-            <strong id="receitasMes">R$ 0,00</strong>
-        </div>
-
-        <div class="relatorio-linha">
-            <span>Despesas do mês</span>
-            <strong id="despesasMes">R$ 0,00</strong>
-        </div>
-
-        <div class="relatorio-linha">
-            <span>Resultado do mês</span>
-            <strong id="saldoMes">R$ 0,00</strong>
-        </div>
-    </div>
-
-    <!-- CADASTRO -->
-
-    <div class="secao-titulo">
-        <h2 id="tituloFormulario">Novo lançamento</h2>
-    </div>
-
-    <form class="formulario" id="formFinancas">
-
-        <div class="campo">
-            <label for="tipo">Tipo de movimentação</label>
-            <select id="tipo" required>
-                <option value="Receita">Receita</option>
-                <option value="Despesa">Despesa</option>
-            </select>
-        </div>
-
-        <div class="campo">
-            <label for="descricao">Descrição</label>
-            <input type="text" id="descricao"
-                placeholder="Ex: Venda de animais" required>
-        </div>
-
-        <div class="campo">
-            <label for="categoria">Categoria</label>
-            <select id="categoria" required>
-                <option value="">Selecione uma categoria</option>
-                <option>Venda de animais</option>
-                <option>Venda de produtos agrícolas</option>
-                <option>Venda de leite</option>
-                <option>Outras vendas</option>
-                <option>Compra de animais</option>
-                <option>Ração e alimentação</option>
-                <option>Sementes e fertilizantes</option>
-                <option>Medicamentos veterinários</option>
-                <option>Combustível</option>
-                <option>Manutenção de máquinas</option>
-                <option>Funcionários</option>
-                <option>Energia e água</option>
-                <option>Impostos e taxas</option>
-                <option>Outras despesas</option>
-            </select>
-        </div>
-
-        <div class="campo">
-            <label for="valor">Valor (R$)</label>
-            <input type="number" id="valor"
-                placeholder="Ex: 1500,00"
-                min="0.01" step="0.01" required>
-        </div>
-
-        <div class="campo">
-            <label for="data">Data da movimentação</label>
-            <input type="date" id="data" required>
-        </div>
-
-        <div class="campo">
-            <label for="pagamento">Forma de pagamento</label>
-            <select id="pagamento" required>
-                <option value="">Selecione</option>
-                <option>Dinheiro</option>
-                <option>Pix</option>
-                <option>Cartão de débito</option>
-                <option>Cartão de crédito</option>
-                <option>Transferência bancária</option>
-                <option>Boleto</option>
-                <option>Outro</option>
-            </select>
-        </div>
-
-        <div class="campo">
-            <label for="observacoes">Observações</label>
-            <textarea id="observacoes"
-                placeholder="Informações adicionais..."></textarea>
-        </div>
-
-        <button type="submit" class="btn-principal" id="btnSalvar">
-            Salvar lançamento
-        </button>
-
-        <button type="button" class="btn-secundario"
-            id="btnCancelar" hidden onclick="cancelarEdicao()">
-            Cancelar edição
-        </button>
-
-    </form>
-
-    <!-- HISTÓRICO -->
-
-    <div class="secao-titulo">
-        <h2>Histórico financeiro</h2>
-    </div>
-
-    <div class="filtros">
-
-        <input type="month" id="filtroMes">
-
-        <select id="filtroTipo">
-            <option value="">Todas as movimentações</option>
-            <option value="Receita">Somente receitas</option>
-            <option value="Despesa">Somente despesas</option>
-        </select>
-
-        <input type="text" id="pesquisa"
-            placeholder="Pesquisar lançamento...">
-
-    </div>
-
-    <div id="listaLancamentos"></div>
-
-    <!-- BACKUP -->
-
-    <div class="secao-titulo">
-        <h2>Segurança dos dados</h2>
-    </div>
-
-    <div class="relatorio">
-        <p style="font-size:13px;line-height:1.6;color:#666;">
-            Salve uma cópia dos seus lançamentos para poder recuperar
-            suas informações caso precise trocar de aparelho ou navegador.
-        </p>
-
-        <button class="btn-principal" type="button"
-            onclick="exportarBackup()" style="margin-top:14px;">
-            Exportar backup financeiro
-        </button>
-
-        <button class="btn-secundario" type="button"
-            onclick="document.getElementById('arquivoBackup').click()">
-            Importar backup financeiro
-        </button>
-
-        <input type="file" id="arquivoBackup"
-            accept=".json,application/json" hidden>
-    </div>
-
-</main>
-</div>
-
-<!-- MENU INFERIOR -->
-
-<nav class="menu-inferior">
-
-    <a href="principal.html" class="menu-item">
-        <span>⌂</span>
-        Início
-    </a>
-
-    <a href="animais.html" class="menu-item">
-        <span>🐄</span>
-        Rebanho
-    </a>
-
-    <a href="lavoura.html" class="menu-item">
-        <span>🌱</span>
-        Lavoura
-    </a>
-
-    <a href="adicionar.html" class="menu-item">
-        <div class="menu-adicionar">+</div>
-    </a>
-
-    <a href="financas.html" class="menu-item ativo">
-        <span>💰</span>
-        Finanças
-    </a>
-
-</nav>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./supabase.js"></script>
-<script>
-
-// ============================================
-// AGROGESTOR+ - CONTROLE FINANCEIRO
-// INTEGRAÇÃO COM SUPABASE
-// ============================================
-
-const db = window.agroSupabase;
-
-let usuarioAtual = null;
-let lancamentos = [];
-let editandoId = null;
-
-const form = document.getElementById("formFinancas");
-
-
-// ============================================
-// VERIFICAR AUTENTICAÇÃO
-// ============================================
-
-async function verificarUsuario() {
-
-    if (!db) {
-        throw new Error("Conexão com Supabase não encontrada.");
-    }
-
-    const { data, error } = await db.auth.getUser();
-
-    if (error || !data.user) {
-        window.location.href = "entrar.html";
-        return false;
-    }
-
-    usuarioAtual = data.user;
-
-    return true;
-}
-
-
-// ============================================
-// FORMATAÇÃO
-// ============================================
-
-function moeda(valor) {
-
-    return Number(valor || 0).toLocaleString("pt-BR", {
-        style: "currency",
-        currency: "BRL"
-    });
-
-}
-
-
-function dataAtual() {
-
-    const hoje = new Date();
-
-    const ano = hoje.getFullYear();
-
-    const mes = String(hoje.getMonth() + 1).padStart(2, "0");
-
-    const dia = String(hoje.getDate()).padStart(2, "0");
-
-    return `${ano}-${mes}-${dia}`;
-
-}
-
-
-function escaparHTML(valor) {
-
-    return String(valor ?? "").replace(/[&<>"']/g, caractere => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    })[caractere]);
-
-}
-
-
-// ============================================
-// CARREGAR LANÇAMENTOS DO SUPABASE
-// ============================================
-
-async function carregarLancamentos() {
-
-    try {
-
-        const { data, error } = await db
-            .from("lancamentos_financeiros")
-            .select("*")
-            .eq("user_id", usuarioAtual.id)
-            .order("data", { ascending: false })
-            .order("created_at", { ascending: false });
-
-        if (error) {
-            throw error;
-        }
-
-        lancamentos = data || [];
-
-        atualizarResumo();
-
-        exibirLancamentos();
-
-    } catch (erro) {
-
-        console.error("Erro ao carregar lançamentos:", erro);
-
-        document.getElementById("listaLancamentos").innerHTML = `
-            <div class="vazio">
-                Não foi possível carregar os lançamentos financeiros.
+            <div class="marca-texto">
+                <strong>AgroGestor+</strong>
+                <span>Gestão inteligente rural</span>
             </div>
-        `;
 
-        alert("Erro ao consultar os dados financeiros no Supabase.");
+        </div>
 
-    }
+        <div class="titulo-menu">Menu principal</div>
 
-}
+        <nav class="links-menu">
 
+            <a href="principal.html" class="link-lateral" data-pagina="principal.html">
+                <img src="./Inicio.png" class="icone-lateral" alt="">
+                Início
+            </a>
 
-// ============================================
-// RESUMOS FINANCEIROS
-// ============================================
+            <a href="fazenda.html" class="link-lateral" data-pagina="fazenda.html">
+                <img src="./Fazenda.png" class="icone-lateral" alt="">
+                Fazenda
+            </a>
 
-function atualizarResumo() {
+            <a href="rebanho.html" class="link-lateral" data-pagina="rebanho.html">
+                <img src="./Animais.png" class="icone-lateral" alt="">
+                Animais
+            </a>
 
-    const receitas = lancamentos
-        .filter(item => item.tipo === "Receita")
-        .reduce((total, item) => total + Number(item.valor), 0);
+            <a href="lavoura.html" class="link-lateral" data-pagina="lavoura.html">
+                <img src="./Lavouras.png" class="icone-lateral" alt="">
+                Lavouras
+            </a>
 
-    const despesas = lancamentos
-        .filter(item => item.tipo === "Despesa")
-        .reduce((total, item) => total + Number(item.valor), 0);
+            <a href="maquinas.html" class="link-lateral" data-pagina="maquinas.html">
+                <img src="./Maquinas.png" class="icone-lateral" alt="">
+                Máquinas
+            </a>
 
+            <a href="estoque.html" class="link-lateral" data-pagina="estoque.html">
+                <img src="./Estoque.png" class="icone-lateral" alt="">
+                Estoque
+            </a>
 
-    document.getElementById("totalReceitas").textContent =
-        moeda(receitas);
+            <a href="financas.html" class="link-lateral" data-pagina="financas.html">
+                <img src="./Financas.png" class="icone-lateral" alt="">
+                Finanças
+            </a>
 
-    document.getElementById("totalDespesas").textContent =
-        moeda(despesas);
+            <a href="relatorios.html" class="link-lateral" data-pagina="relatorios.html">
+                <img src="./Relatorios.png" class="icone-lateral" alt="">
+                Relatórios
+            </a>
 
-    document.getElementById("saldoGeral").textContent =
-        moeda(receitas - despesas);
+          
 
-    document.getElementById("totalLancamentos").textContent =
-        lancamentos.length;
+            <a href="agro-ia.html" class="link-lateral" data-pagina="agro-ia.html">
+                <img src="./AgroIA.png" class="icone-lateral" alt="">
+                Agro IA
+            </a>
 
+            <a href="ajustes.html" class="link-lateral" data-pagina="ajustes.html">
+                <img src="./Ajustes.png" class="icone-lateral" alt="">
+                Ajustes
+            </a>
 
-    // Resumo do mês atual
+            <a href="perfil.html" class="link-lateral" data-pagina="perfil.html">
+                <img src="./MeuPerfil.png" class="icone-lateral" alt="">
+                Meu Perfil
+            </a>
 
-    const mesAtual = dataAtual().slice(0, 7);
+        </nav>
 
-    const lancamentosMes = lancamentos.filter(item =>
-        item.data.startsWith(mesAtual)
-    );
+        <div class="menu-rodape">
+            AgroGestor+ · Gestão rural inteligente
+        </div>
 
+    </aside>
 
-    const receitasMes = lancamentosMes
-        .filter(item => item.tipo === "Receita")
-        .reduce((total, item) => total + Number(item.valor), 0);
+    <!-- =====================================
+         CONTEÚDO PRINCIPAL
+    ===================================== -->
 
-    const despesasMes = lancamentosMes
-        .filter(item => item.tipo === "Despesa")
-        .reduce((total, item) => total + Number(item.valor), 0);
+    <div class="layout-principal">
 
+        <div class="container">
 
-    document.getElementById("receitasMes").textContent =
-        moeda(receitasMes);
+            <header>
+                <h1>Controle Financeiro</h1>
+                <p>Gerencie as receitas e despesas da propriedade</p>
+            </header>
 
-    document.getElementById("despesasMes").textContent =
-        moeda(despesasMes);
+            <main class="conteudo">
 
-    document.getElementById("saldoMes").textContent =
-        moeda(receitasMes - despesasMes);
+                <div class="aviso">
+                    Seus lançamentos financeiros são armazenados com segurança
+                    na sua conta do AgroGestor+. Você pode acessar seus dados
+                    em outros dispositivos utilizando seu login.
+                </div>
 
-}
+                <!-- RESUMO FINANCEIRO -->
 
+                <section class="resumo">
 
-// ============================================
-// EXIBIR LANÇAMENTOS
-// ============================================
+                    <div class="card-resumo">
+                        <span>Total de receitas</span>
+                        <strong id="totalReceitas">R$ 0,00</strong>
+                    </div>
 
-function exibirLancamentos() {
+                    <div class="card-resumo despesa">
+                        <span>Total de despesas</span>
+                        <strong id="totalDespesas">R$ 0,00</strong>
+                    </div>
 
-    const lista = document.getElementById("listaLancamentos");
+                    <div class="card-resumo saldo">
+                        <span>Saldo geral</span>
+                        <strong id="saldoGeral">R$ 0,00</strong>
+                    </div>
 
-    const mes = document.getElementById("filtroMes").value;
+                    <div class="card-resumo">
+                        <span>Movimentações</span>
+                        <strong id="totalLancamentos">0</strong>
+                    </div>
 
-    const tipo = document.getElementById("filtroTipo").value;
+                </section>
 
-    const pesquisa = document.getElementById("pesquisa")
-        .value.toLowerCase().trim();
+                <!-- RESUMO DO MÊS -->
 
+                <div class="secao-titulo">
+                    <h2>Resumo do mês</h2>
+                </div>
 
-    const filtrados = lancamentos
+                <div class="relatorio">
 
-        .filter(item => !mes || item.data.startsWith(mes))
+                    <div class="relatorio-linha">
+                        <span>Receitas do mês</span>
+                        <strong id="receitasMes">R$ 0,00</strong>
+                    </div>
 
-        .filter(item => !tipo || item.tipo === tipo)
+                    <div class="relatorio-linha">
+                        <span>Despesas do mês</span>
+                        <strong id="despesasMes">R$ 0,00</strong>
+                    </div>
 
-        .filter(item =>
-            item.descricao.toLowerCase().includes(pesquisa) ||
-            item.categoria.toLowerCase().includes(pesquisa)
-        );
-
-
-    if (filtrados.length === 0) {
-
-        lista.innerHTML = `
-            <div class="vazio">
-                Nenhum lançamento encontrado.
-            </div>
-        `;
-
-        return;
-
-    }
-
-
-    lista.innerHTML = filtrados.map(item => {
-
-        const receita = item.tipo === "Receita";
-
-        const dataFormatada = item.data
-            .split("-").reverse().join("/");
-
-        return `
-
-            <div class="lancamento-card">
-
-                <h3>${escaparHTML(item.descricao)}</h3>
-
-                <span class="tipo ${
-                    receita ? "tipo-receita" : "tipo-despesa"
-                }">
-
-                    ${escaparHTML(item.tipo)}
-
-                </span>
-
-
-                <div class="lancamento-info">
-
-                    <strong>Categoria:</strong>
-                    ${escaparHTML(item.categoria)}<br>
-
-                    <strong>Data:</strong>
-                    ${dataFormatada}<br>
-
-                    <strong>Pagamento:</strong>
-                    ${escaparHTML(item.pagamento)}<br>
-
-                    <strong>Observações:</strong>
-                    ${escaparHTML(item.observacoes || "Nenhuma")}
+                    <div class="relatorio-linha">
+                        <span>Resultado do mês</span>
+                        <strong id="saldoMes">R$ 0,00</strong>
+                    </div>
 
                 </div>
 
+                <!-- CADASTRO -->
 
-                <div class="valor ${
-                    receita ? "receita" : "despesa"
-                }">
+                <div class="secao-titulo">
+                    <h2 id="tituloFormulario">Novo lançamento</h2>
+                </div>
 
-                    ${receita ? "+" : "-"} ${moeda(item.valor)}
+                <form class="formulario" id="formFinancas">
+
+                    <div class="campo">
+                        <label for="tipo">Tipo de movimentação</label>
+
+                        <select id="tipo" required>
+                            <option value="Receita">Receita</option>
+                            <option value="Despesa">Despesa</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="descricao">Descrição</label>
+
+                        <input
+                            type="text"
+                            id="descricao"
+                            placeholder="Ex: Venda de animais"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="categoria">Categoria</label>
+
+                        <select id="categoria" required>
+                            <option value="">Selecione uma categoria</option>
+                            <option>Venda de animais</option>
+                            <option>Venda de produtos agrícolas</option>
+                            <option>Venda de leite</option>
+                            <option>Outras vendas</option>
+                            <option>Compra de animais</option>
+                            <option>Ração e alimentação</option>
+                            <option>Sementes e fertilizantes</option>
+                            <option>Medicamentos veterinários</option>
+                            <option>Combustível</option>
+                            <option>Manutenção de máquinas</option>
+                            <option>Funcionários</option>
+                            <option>Energia e água</option>
+                            <option>Impostos e taxas</option>
+                            <option>Outras despesas</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="valor">Valor (R$)</label>
+
+                        <input
+                            type="number"
+                            id="valor"
+                            placeholder="Ex: 1500,00"
+                            min="0.01"
+                            step="0.01"
+                            required
+                        >
+                    </div>
+
+                    <div class="campo">
+                        <label for="data">Data da movimentação</label>
+
+                        <input type="date" id="data" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="pagamento">Forma de pagamento</label>
+
+                        <select id="pagamento" required>
+                            <option value="">Selecione</option>
+                            <option>Dinheiro</option>
+                            <option>Pix</option>
+                            <option>Cartão de débito</option>
+                            <option>Cartão de crédito</option>
+                            <option>Transferência bancária</option>
+                            <option>Boleto</option>
+                            <option>Outro</option>
+                        </select>
+                    </div>
+
+                    <div class="campo campo-completo">
+                        <label for="observacoes">Observações</label>
+
+                        <textarea
+                            id="observacoes"
+                            placeholder="Informações adicionais..."
+                        ></textarea>
+                    </div>
+
+                    <div class="campo campo-completo">
+
+                        <button
+                            type="submit"
+                            class="btn-principal"
+                            id="btnSalvar"
+                        >
+                            Salvar lançamento
+                        </button>
+
+                        <button
+                            type="button"
+                            class="btn-secundario"
+                            id="btnCancelar"
+                            hidden
+                            onclick="cancelarEdicao()"
+                        >
+                            Cancelar edição
+                        </button>
+
+                    </div>
+
+                </form>
+
+                <!-- HISTÓRICO -->
+
+                <div class="secao-titulo">
+                    <h2>Histórico financeiro</h2>
+                </div>
+
+                <div class="filtros">
+
+                    <input type="month" id="filtroMes">
+
+                    <select id="filtroTipo">
+                        <option value="">Todas as movimentações</option>
+                        <option value="Receita">Somente receitas</option>
+                        <option value="Despesa">Somente despesas</option>
+                    </select>
+
+                    <input
+                        type="text"
+                        id="pesquisa"
+                        placeholder="Pesquisar lançamento..."
+                    >
 
                 </div>
 
+                <div id="listaLancamentos">
+                    <div class="vazio">Carregando lançamentos...</div>
+                </div>
 
-                <div class="acoes">
+                <!-- BACKUP -->
+
+                <div class="secao-titulo">
+                    <h2>Segurança dos dados</h2>
+                </div>
+
+                <div class="relatorio">
+
+                    <p class="texto-backup">
+                        Salve uma cópia dos seus lançamentos para poder recuperar
+                        suas informações caso precise trocar de aparelho ou navegador.
+                    </p>
 
                     <button
-                        class="btn-editar"
-                        onclick="editarLancamento('${item.id}')">
-
-                        Editar
-
+                        class="btn-principal"
+                        type="button"
+                        onclick="exportarBackup()"
+                        style="margin-top:14px;"
+                    >
+                        Exportar backup financeiro
                     </button>
-
 
                     <button
-                        class="btn-excluir"
-                        onclick="excluirLancamento('${item.id}')">
-
-                        Excluir
-
+                        class="btn-secundario"
+                        type="button"
+                        onclick="document.getElementById('arquivoBackup').click()"
+                    >
+                        Importar backup financeiro
                     </button>
+
+                    <input
+                        type="file"
+                        id="arquivoBackup"
+                        accept=".json,application/json"
+                        hidden
+                    >
 
                 </div>
 
-            </div>
+            </main>
 
-        `;
+        </div>
 
-    }).join("");
+    </div>
 
-}
+    <!-- =====================================
+         MENU INFERIOR - CELULAR
+    ===================================== -->
 
+    <nav class="menu-inferior">
 
-// ============================================
-// OBTER DADOS DO FORMULÁRIO
-// ============================================
+        <a href="principal.html" class="menu-item" data-pagina="principal.html">
+            <svg viewBox="0 0 24 24">
+                <path d="M3 10.5 12 3l9 7.5"></path>
+                <path d="M5.5 9.5V21h13V9.5"></path>
+                <path d="M9 21v-7h6v7"></path>
+            </svg>
+            <span>Início</span>
+        </a>
 
-function obterDadosFormulario() {
+        <a href="rebanho.html" class="menu-item" data-pagina="rebanho.html">
+            <svg viewBox="0 0 24 24">
+                <path d="M7 10 5 7 2.5 8"></path>
+                <path d="m17 10 2-3 2.5 1"></path>
+                <path d="M7 10c0-2 2-3 5-3s5 1 5 3v6c0 2-2 4-5 4s-5-2-5-4z"></path>
+                <path d="M9 13h.01M15 13h.01"></path>
+                <path d="M10 17h4"></path>
+            </svg>
+            <span>Animais</span>
+        </a>
 
-    return {
+        <a href="fazenda.html" class="menu-item" data-pagina="fazenda.html">
+            <svg viewBox="0 0 24 24">
+                <path d="M3 21V9l9-6 9 6v12"></path>
+                <path d="M8 21v-7h8v7"></path>
+                <path d="M3 11h18"></path>
+            </svg>
+            <span>Fazenda</span>
+        </a>
 
-        user_id: usuarioAtual.id,
+        <a href="lavoura.html" class="menu-item" data-pagina="lavoura.html">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 21V10"></path>
+                <path d="M12 14C5 14 4 9 4 5c5 0 8 3 8 9Z"></path>
+                <path d="M12 17c0-6 3-9 8-9 0 5-2 9-8 9Z"></path>
+            </svg>
+            <span>Lavoura</span>
+        </a>
 
-        tipo: document.getElementById("tipo").value,
+        <a href="financas.html" class="menu-item" data-pagina="financas.html">
+            <svg viewBox="0 0 24 24">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <path d="M3 10h18"></path>
+                <path d="M7 15h4"></path>
+                <path d="M16 14h.01"></path>
+            </svg>
+            <span>Finanças</span>
+        </a>
 
-        descricao: document.getElementById("descricao")
-            .value.trim(),
+    </nav>
 
-        categoria: document.getElementById("categoria").value,
+    <!-- SUPABASE -->
 
-        valor: Number(document.getElementById("valor").value),
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./supabase.js"></script>
 
-        data: document.getElementById("data").value,
+    <script>
 
-        pagamento: document.getElementById("pagamento").value,
+        // ============================================
+        // AGROGESTOR+ - CONTROLE FINANCEIRO
+        // INTEGRAÇÃO COM SUPABASE
+        // ============================================
 
-        observacoes: document.getElementById("observacoes")
-            .value.trim()
+        const db = window.agroSupabase;
 
-    };
+        let usuarioAtual = null;
+        let lancamentos = [];
+        let editandoId = null;
 
-}
+        const form = document.getElementById("formFinancas");
 
+        // ============================================
+        // MENU ATIVO
+        // ============================================
 
-// ============================================
-// CADASTRAR E EDITAR
-// ============================================
+        function atualizarMenuAtivo() {
 
-form.addEventListener("submit", async function(event) {
+            const paginaAtual = window.location.pathname
+                .split("/")
+                .pop()
+                .toLowerCase();
 
-    event.preventDefault();
+            document.querySelectorAll("[data-pagina]").forEach(link => {
 
-    const dados = obterDadosFormulario();
+                const paginaLink = link.dataset.pagina.toLowerCase();
 
+                link.classList.toggle(
+                    "ativo",
+                    paginaLink === paginaAtual
+                );
 
-    if (
-        !dados.descricao ||
-        !dados.categoria ||
-        !dados.data ||
-        !dados.pagamento
-    ) {
-
-        alert("Preencha todos os campos obrigatórios.");
-
-        return;
-
-    }
-
-
-    if (
-        !Number.isFinite(dados.valor) ||
-        dados.valor <= 0
-    ) {
-
-        alert("Informe um valor financeiro válido.");
-
-        return;
-
-    }
-
-
-    const botao = document.getElementById("btnSalvar");
-
-    botao.disabled = true;
-
-    botao.textContent = "Salvando...";
-
-
-    try {
-
-        let resultado;
-
-
-        if (editandoId) {
-
-            // ATUALIZAR
-
-            resultado = await db
-                .from("lancamentos_financeiros")
-                .update({
-                    tipo: dados.tipo,
-                    descricao: dados.descricao,
-                    categoria: dados.categoria,
-                    valor: dados.valor,
-                    data: dados.data,
-                    pagamento: dados.pagamento,
-                    observacoes: dados.observacoes,
-                    updated_at: new Date().toISOString()
-                })
-                .eq("id", editandoId)
-                .eq("user_id", usuarioAtual.id);
-
-
-        } else {
-
-            // CADASTRAR
-
-            resultado = await db
-                .from("lancamentos_financeiros")
-                .insert(dados);
+            });
 
         }
 
+        // ============================================
+        // VERIFICAR AUTENTICAÇÃO
+        // ============================================
 
-        if (resultado.error) {
-            throw resultado.error;
+        async function verificarUsuario() {
+
+            if (!db) {
+                throw new Error("Conexão com Supabase não encontrada. Confira o arquivo supabase.js.");
+            }
+
+            const { data, error } = await db.auth.getUser();
+
+            if (error || !data.user) {
+                window.location.replace("./entrar.html");
+                return false;
+            }
+
+            usuarioAtual = data.user;
+
+            return true;
         }
 
-
-        cancelarEdicao();
-
-        await carregarLancamentos();
-
-        alert(
-            editandoId
-                ? "Lançamento atualizado com sucesso!"
-                : "Lançamento cadastrado com sucesso!"
-        );
-
-
-    } catch (erro) {
-
-        console.error("Erro ao salvar:", erro);
-
-        alert(
-            "Não foi possível salvar o lançamento.\n\n" +
-            (erro.message || "Verifique sua conexão e tente novamente.")
-        );
-
-    } finally {
-
-        botao.disabled = false;
-
-        if (!editandoId) {
-            botao.textContent = "Salvar lançamento";
-        }
-
-    }
-
-});
-
-
-// ============================================
-// EDITAR LANÇAMENTO
-// ============================================
-
-function editarLancamento(id) {
-
-    const item = lancamentos.find(lancamento =>
-        lancamento.id === id
-    );
-
-    if (!item) {
-        return;
-    }
-
-
-    editandoId = item.id;
-
-
-    document.getElementById("tipo").value = item.tipo;
-
-    document.getElementById("descricao").value =
-        item.descricao;
-
-    document.getElementById("categoria").value =
-        item.categoria;
-
-    document.getElementById("valor").value =
-        item.valor;
-
-    document.getElementById("data").value =
-        item.data;
-
-    document.getElementById("pagamento").value =
-        item.pagamento;
-
-    document.getElementById("observacoes").value =
-        item.observacoes || "";
-
-
-    document.getElementById("tituloFormulario").textContent =
-        "Editar lançamento";
-
-    document.getElementById("btnSalvar").textContent =
-        "Salvar alterações";
-
-    document.getElementById("btnCancelar").hidden = false;
-
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-
-}
-
-
-// ============================================
-// CANCELAR EDIÇÃO
-// ============================================
-
-function cancelarEdicao() {
-
-    editandoId = null;
-
-    form.reset();
-
-    document.getElementById("data").value = dataAtual();
-
-    document.getElementById("tituloFormulario").textContent =
-        "Novo lançamento";
-
-    document.getElementById("btnSalvar").textContent =
-        "Salvar lançamento";
-
-    document.getElementById("btnCancelar").hidden = true;
-
-}
-
-
-// ============================================
-// EXCLUIR LANÇAMENTO
-// ============================================
-
-async function excluirLancamento(id) {
-
-    const confirmar = confirm(
-        "Deseja realmente excluir este lançamento financeiro?"
-    );
-
-    if (!confirmar) {
-        return;
-    }
-
-
-    try {
-
-        const { error } = await db
-            .from("lancamentos_financeiros")
-            .delete()
-            .eq("id", id)
-            .eq("user_id", usuarioAtual.id);
-
-
-        if (error) {
-            throw error;
-        }
-
-
-        if (editandoId === id) {
-            cancelarEdicao();
-        }
-
-
-        await carregarLancamentos();
-
-        alert("Lançamento excluído com sucesso!");
-
-
-    } catch (erro) {
-
-        console.error("Erro ao excluir:", erro);
-
-        alert("Não foi possível excluir o lançamento.");
-
-    }
-
-}
-
-
-// ============================================
-// EXPORTAR BACKUP
-// ============================================
-
-function exportarBackup() {
-
-    try {
-
-        const backup = {
-
-            sistema: "AgroGestor+",
-
-            tipo: "backup-financeiro",
-
-            versao: 2,
-
-            dataExportacao: new Date().toISOString(),
-
-            lancamentos: lancamentos.map(item => ({
-
-                tipo: item.tipo,
-
-                descricao: item.descricao,
-
-                categoria: item.categoria,
-
-                valor: Number(item.valor),
-
-                data: item.data,
-
-                pagamento: item.pagamento,
-
-                observacoes: item.observacoes || ""
-
-            }))
-
-        };
-
-
-        const arquivo = new Blob(
-            [JSON.stringify(backup, null, 2)],
-            { type: "application/json" }
-        );
-
-
-        const url = URL.createObjectURL(arquivo);
-
-        const link = document.createElement("a");
-
-        link.href = url;
-
-        link.download = "backup-financeiro-agrogestor.json";
-
-        link.click();
-
-        URL.revokeObjectURL(url);
-
-
-    } catch (erro) {
-
-        console.error(erro);
-
-        alert("Erro ao exportar o backup.");
-
-    }
-
-}
-
-
-// ============================================
-// IMPORTAR BACKUP
-// ============================================
-
-document.getElementById("arquivoBackup")
-.addEventListener("change", async function(event) {
-
-    const arquivo = event.target.files[0];
-
-    if (!arquivo) {
-        return;
-    }
-
-
-    try {
-
-        const texto = await arquivo.text();
-
-        const backup = JSON.parse(texto);
-
-
-        if (
-            backup.sistema !== "AgroGestor+" ||
-            backup.tipo !== "backup-financeiro" ||
-            !Array.isArray(backup.lancamentos)
-        ) {
-
-            throw new Error("Arquivo de backup inválido.");
+        // ============================================
+        // FORMATAÇÃO
+        // ============================================
+
+        function moeda(valor) {
+
+            return Number(valor || 0).toLocaleString("pt-BR", {
+                style: "currency",
+                currency: "BRL"
+            });
 
         }
 
+        function dataAtual() {
 
-        if (backup.lancamentos.length === 0) {
+            const hoje = new Date();
 
-            alert("O arquivo não possui lançamentos.");
+            const ano = hoje.getFullYear();
+            const mes = String(hoje.getMonth() + 1).padStart(2, "0");
+            const dia = String(hoje.getDate()).padStart(2, "0");
 
-            return;
+            return `${ano}-${mes}-${dia}`;
 
         }
 
+        function escaparHTML(valor) {
 
-        const confirmar = confirm(
+            return String(valor ?? "").replace(/[&<>"']/g, caractere => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[caractere]);
 
-            `Deseja importar ${backup.lancamentos.length} lançamento(s)?\n\n` +
-            "Os registros serão adicionados aos existentes."
-
-        );
-
-
-        if (!confirmar) {
-            return;
         }
 
+        // ============================================
+        // CARREGAR LANÇAMENTOS DO SUPABASE
+        // ============================================
 
-        const novosLancamentos = backup.lancamentos.map(item => {
+        async function carregarLancamentos() {
 
-            const valor = Number(item.valor);
+            const lista = document.getElementById("listaLancamentos");
 
-            if (
-                !["Receita", "Despesa"].includes(item.tipo) ||
-                typeof item.descricao !== "string" ||
-                !item.descricao.trim() ||
-                !Number.isFinite(valor) ||
-                valor <= 0 ||
-                typeof item.data !== "string" ||
-                !/^\d{4}-\d{2}-\d{2}$/.test(item.data)
-            ) {
+            lista.innerHTML = `
+                <div class="vazio">
+                    Carregando lançamentos...
+                </div>
+            `;
 
-                throw new Error(
-                    "O backup contém um lançamento inválido."
+            try {
+
+                const { data, error } = await db
+                    .from("lancamentos_financeiros")
+                    .select("*")
+                    .eq("user_id", usuarioAtual.id)
+                    .order("data", { ascending: false })
+                    .order("created_at", { ascending: false });
+
+                if (error) {
+                    throw error;
+                }
+
+                lancamentos = data || [];
+
+                atualizarResumo();
+                exibirLancamentos();
+
+            } catch (erro) {
+
+                console.error("Erro ao carregar lançamentos:", erro);
+
+                lista.innerHTML = `
+                    <div class="vazio">
+                        Não foi possível carregar os lançamentos financeiros.
+                    </div>
+                `;
+
+                mostrarAlerta(
+                    "Erro ao consultar os dados financeiros: " + erro.message,
+                    "erro"
                 );
 
             }
 
+        }
+
+        // ============================================
+        // ALERTAS
+        // ============================================
+
+        function mostrarAlerta(texto, tipo = "sucesso") {
+
+            let alerta = document.getElementById("alertaFinanceiro");
+
+            if (!alerta) {
+
+                alerta = document.createElement("div");
+
+                alerta.id = "alertaFinanceiro";
+                alerta.className = "aviso";
+
+                document.querySelector(".conteudo").prepend(alerta);
+
+            }
+
+            alerta.textContent = texto;
+
+            if (tipo === "erro") {
+                alerta.style.background = "#ffe9e9";
+                alerta.style.color = "#c62828";
+                alerta.style.borderColor = "#ffd0d0";
+            } else {
+                alerta.style.background = "#e2f5e6";
+                alerta.style.color = "#176321";
+                alerta.style.borderColor = "#c8e9ce";
+            }
+
+            alerta.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+            setTimeout(() => {
+                alerta.remove();
+            }, 5000);
+
+        }
+
+        // ============================================
+        // RESUMOS FINANCEIROS
+        // ============================================
+
+        function atualizarResumo() {
+
+            const receitas = lancamentos
+                .filter(item => item.tipo === "Receita")
+                .reduce((total, item) => total + Number(item.valor || 0), 0);
+
+            const despesas = lancamentos
+                .filter(item => item.tipo === "Despesa")
+                .reduce((total, item) => total + Number(item.valor || 0), 0);
+
+            document.getElementById("totalReceitas").textContent =
+                moeda(receitas);
+
+            document.getElementById("totalDespesas").textContent =
+                moeda(despesas);
+
+            document.getElementById("saldoGeral").textContent =
+                moeda(receitas - despesas);
+
+            document.getElementById("totalLancamentos").textContent =
+                lancamentos.length;
+
+            // Resumo do mês atual
+
+            const mesAtual = dataAtual().slice(0, 7);
+
+            const lancamentosMes = lancamentos.filter(item =>
+                String(item.data || "").startsWith(mesAtual)
+            );
+
+            const receitasMes = lancamentosMes
+                .filter(item => item.tipo === "Receita")
+                .reduce((total, item) => total + Number(item.valor || 0), 0);
+
+            const despesasMes = lancamentosMes
+                .filter(item => item.tipo === "Despesa")
+                .reduce((total, item) => total + Number(item.valor || 0), 0);
+
+            document.getElementById("receitasMes").textContent =
+                moeda(receitasMes);
+
+            document.getElementById("despesasMes").textContent =
+                moeda(despesasMes);
+
+            document.getElementById("saldoMes").textContent =
+                moeda(receitasMes - despesasMes);
+
+        }
+
+        // ============================================
+        // EXIBIR LANÇAMENTOS
+        // ============================================
+
+        function exibirLancamentos() {
+
+            const lista = document.getElementById("listaLancamentos");
+
+            const mes = document.getElementById("filtroMes").value;
+            const tipo = document.getElementById("filtroTipo").value;
+
+            const pesquisa = document
+                .getElementById("pesquisa")
+                .value.toLowerCase().trim();
+
+            const filtrados = lancamentos
+
+                .filter(item => !mes || String(item.data || "").startsWith(mes))
+
+                .filter(item => !tipo || item.tipo === tipo)
+
+                .filter(item => {
+
+                    const descricao = String(item.descricao || "").toLowerCase();
+                    const categoria = String(item.categoria || "").toLowerCase();
+
+                    return descricao.includes(pesquisa) ||
+                        categoria.includes(pesquisa);
+
+                });
+
+            if (filtrados.length === 0) {
+
+                lista.innerHTML = `
+                    <div class="vazio">
+                        Nenhum lançamento encontrado.
+                    </div>
+                `;
+
+                return;
+
+            }
+
+            lista.innerHTML = filtrados.map(item => {
+
+                const receita = item.tipo === "Receita";
+
+                const dataFormatada = item.data
+                    ? item.data.split("-").reverse().join("/")
+                    : "Não informada";
+
+                const idSeguro = escaparHTML(item.id);
+
+                return `
+
+                    <div class="lancamento-card">
+
+                        <h3>${escaparHTML(item.descricao)}</h3>
+
+                        <span class="tipo ${
+                            receita ? "tipo-receita" : "tipo-despesa"
+                        }">
+                            ${escaparHTML(item.tipo)}
+                        </span>
+
+                        <div class="lancamento-info">
+
+                            <strong>Categoria:</strong>
+                            ${escaparHTML(item.categoria)}
+                            <br>
+
+                            <strong>Data:</strong>
+                            ${dataFormatada}
+                            <br>
+
+                            <strong>Pagamento:</strong>
+                            ${escaparHTML(item.pagamento)}
+                            <br>
+
+                            <strong>Observações:</strong>
+                            ${escaparHTML(item.observacoes || "Nenhuma")}
+
+                        </div>
+
+                        <div class="valor ${
+                            receita ? "receita" : "despesa"
+                        }">
+                            ${receita ? "+" : "-"} ${moeda(item.valor)}
+                        </div>
+
+                        <div class="acoes">
+
+                            <button
+                                class="btn-editar"
+                                onclick="editarLancamento('${idSeguro}')"
+                            >
+                                Editar
+                            </button>
+
+                            <button
+                                class="btn-excluir"
+                                onclick="excluirLancamento('${idSeguro}')"
+                            >
+                                Excluir
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            }).join("");
+
+        }
+
+        // ============================================
+        // OBTER DADOS DO FORMULÁRIO
+        // ============================================
+
+        function obterDadosFormulario() {
 
             return {
 
                 user_id: usuarioAtual.id,
 
-                tipo: item.tipo,
+                tipo: document.getElementById("tipo").value,
 
-                descricao: item.descricao.trim(),
+                descricao: document.getElementById("descricao")
+                    .value.trim(),
 
-                categoria: String(item.categoria || "Outros"),
+                categoria: document.getElementById("categoria").value,
 
-                valor: valor,
+                valor: Number(document.getElementById("valor").value),
 
-                data: item.data,
+                data: document.getElementById("data").value,
 
-                pagamento: String(item.pagamento || "Outro"),
+                pagamento: document.getElementById("pagamento").value,
 
-                observacoes: String(item.observacoes || "")
+                observacoes: document.getElementById("observacoes")
+                    .value.trim()
 
             };
 
+        }
+
+        // ============================================
+        // CADASTRAR E EDITAR
+        // ============================================
+
+        form.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            if (!usuarioAtual) {
+                mostrarAlerta("Sua sessão não está disponível. Entre novamente.", "erro");
+                return;
+            }
+
+            const dados = obterDadosFormulario();
+
+            if (
+                !dados.descricao ||
+                !dados.categoria ||
+                !dados.data ||
+                !dados.pagamento
+            ) {
+
+                mostrarAlerta("Preencha todos os campos obrigatórios.", "erro");
+                return;
+
+            }
+
+            if (
+                !Number.isFinite(dados.valor) ||
+                dados.valor <= 0
+            ) {
+
+                mostrarAlerta("Informe um valor financeiro válido.", "erro");
+                return;
+
+            }
+
+            const botao = document.getElementById("btnSalvar");
+
+            const idEmEdicao = editandoId;
+
+            botao.disabled = true;
+            botao.textContent = "Salvando...";
+
+            try {
+
+                let resultado;
+
+                if (idEmEdicao) {
+
+                    resultado = await db
+                        .from("lancamentos_financeiros")
+                        .update({
+                            tipo: dados.tipo,
+                            descricao: dados.descricao,
+                            categoria: dados.categoria,
+                            valor: dados.valor,
+                            data: dados.data,
+                            pagamento: dados.pagamento,
+                            observacoes: dados.observacoes
+                        })
+                        .eq("id", idEmEdicao)
+                        .eq("user_id", usuarioAtual.id);
+
+                } else {
+
+                    resultado = await db
+                        .from("lancamentos_financeiros")
+                        .insert(dados);
+
+                }
+
+                if (resultado.error) {
+                    throw resultado.error;
+                }
+
+                cancelarEdicao();
+
+                await carregarLancamentos();
+
+                mostrarAlerta(
+                    idEmEdicao
+                        ? "Lançamento atualizado com sucesso!"
+                        : "Lançamento cadastrado com sucesso!"
+                );
+
+            } catch (erro) {
+
+                console.error("Erro ao salvar:", erro);
+
+                mostrarAlerta(
+                    "Não foi possível salvar o lançamento: " +
+                    (erro.message || "Verifique sua conexão."),
+                    "erro"
+                );
+
+            } finally {
+
+                botao.disabled = false;
+
+                botao.textContent = editandoId
+                    ? "Salvar alterações"
+                    : "Salvar lançamento";
+
+            }
+
         });
 
+        // ============================================
+        // EDITAR LANÇAMENTO
+        // ============================================
 
-        // Inserção em lote no Supabase
+        function editarLancamento(id) {
 
-        const { error } = await db
-            .from("lancamentos_financeiros")
-            .insert(novosLancamentos);
+            const item = lancamentos.find(lancamento =>
+                String(lancamento.id) === String(id)
+            );
 
+            if (!item) {
+                return;
+            }
 
-        if (error) {
-            throw error;
+            editandoId = item.id;
+
+            document.getElementById("tipo").value = item.tipo;
+
+            document.getElementById("descricao").value =
+                item.descricao || "";
+
+            document.getElementById("categoria").value =
+                item.categoria || "";
+
+            document.getElementById("valor").value =
+                item.valor ?? "";
+
+            document.getElementById("data").value =
+                item.data || "";
+
+            document.getElementById("pagamento").value =
+                item.pagamento || "";
+
+            document.getElementById("observacoes").value =
+                item.observacoes || "";
+
+            document.getElementById("tituloFormulario").textContent =
+                "Editar lançamento";
+
+            document.getElementById("btnSalvar").textContent =
+                "Salvar alterações";
+
+            document.getElementById("btnCancelar").hidden = false;
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
         }
 
+        // ============================================
+        // CANCELAR EDIÇÃO
+        // ============================================
 
-        await carregarLancamentos();
+        function cancelarEdicao() {
 
-        alert("Backup importado com sucesso!");
+            editandoId = null;
 
+            form.reset();
 
-    } catch (erro) {
+            document.getElementById("data").value = dataAtual();
 
-        console.error("Erro ao importar backup:", erro);
+            document.getElementById("tituloFormulario").textContent =
+                "Novo lançamento";
 
-        alert(
-            "Não foi possível importar o backup.\n\n" +
-            (erro.message || "Verifique o arquivo.")
-        );
+            document.getElementById("btnSalvar").textContent =
+                "Salvar lançamento";
 
-    } finally {
+            document.getElementById("btnCancelar").hidden = true;
 
-        event.target.value = "";
-
-    }
-
-});
-
-
-// ============================================
-// FILTROS
-// ============================================
-
-document.getElementById("filtroMes")
-.addEventListener("change", exibirLancamentos);
-
-document.getElementById("filtroTipo")
-.addEventListener("change", exibirLancamentos);
-
-document.getElementById("pesquisa")
-.addEventListener("input", exibirLancamentos);
-
-
-// ============================================
-// INICIALIZAÇÃO
-// ============================================
-
-async function iniciarSistema() {
-
-    try {
-
-        const autenticado = await verificarUsuario();
-
-        if (!autenticado) {
-            return;
         }
 
+        // ============================================
+        // EXCLUIR LANÇAMENTO
+        // ============================================
 
-        document.getElementById("data").value = dataAtual();
+        async function excluirLancamento(id) {
 
+            if (!usuarioAtual) {
+                mostrarAlerta("Sua sessão não está disponível. Entre novamente.", "erro");
+                return;
+            }
 
-        await carregarLancamentos();
+            const confirmar = confirm(
+                "Deseja realmente excluir este lançamento financeiro?"
+            );
 
+            if (!confirmar) {
+                return;
+            }
 
-    } catch (erro) {
+            try {
 
-        console.error("Erro ao iniciar finanças:", erro);
+                const { error } = await db
+                    .from("lancamentos_financeiros")
+                    .delete()
+                    .eq("id", id)
+                    .eq("user_id", usuarioAtual.id);
 
-        alert(
-            "Não foi possível iniciar o controle financeiro. " +
-            "Verifique a conexão com o Supabase."
-        );
+                if (error) {
+                    throw error;
+                }
 
-    }
+                if (String(editandoId) === String(id)) {
+                    cancelarEdicao();
+                }
 
-}
+                await carregarLancamentos();
 
+                mostrarAlerta("Lançamento excluído com sucesso!");
 
-iniciarSistema();
+            } catch (erro) {
 
-</script>
+                console.error("Erro ao excluir:", erro);
 
-</script>
+                mostrarAlerta(
+                    "Não foi possível excluir o lançamento: " + erro.message,
+                    "erro"
+                );
+
+            }
+
+        }
+
+        // ============================================
+        // EXPORTAR BACKUP
+        // ============================================
+
+        function exportarBackup() {
+
+            try {
+
+                const backup = {
+
+                    sistema: "AgroGestor+",
+
+                    tipo: "backup-financeiro",
+
+                    versao: 2,
+
+                    dataExportacao: new Date().toISOString(),
+
+                    lancamentos: lancamentos.map(item => ({
+
+                        tipo: item.tipo,
+                        descricao: item.descricao,
+                        categoria: item.categoria,
+                        valor: Number(item.valor),
+                        data: item.data,
+                        pagamento: item.pagamento,
+                        observacoes: item.observacoes || ""
+
+                    }))
+
+                };
+
+                const arquivo = new Blob(
+                    [JSON.stringify(backup, null, 2)],
+                    { type: "application/json" }
+                );
+
+                const url = URL.createObjectURL(arquivo);
+
+                const link = document.createElement("a");
+
+                link.href = url;
+                link.download = "backup-financeiro-agrogestor.json";
+
+                document.body.appendChild(link);
+                link.click();
+                link.remove();
+
+                URL.revokeObjectURL(url);
+
+            } catch (erro) {
+
+                console.error(erro);
+
+                mostrarAlerta("Erro ao exportar o backup.", "erro");
+
+            }
+
+        }
+
+        // ============================================
+        // IMPORTAR BACKUP
+        // ============================================
+
+        document.getElementById("arquivoBackup")
+            .addEventListener("change", async function(event) {
+
+                const arquivo = event.target.files[0];
+
+                if (!arquivo) {
+                    return;
+                }
+
+                try {
+
+                    const texto = await arquivo.text();
+
+                    const backup = JSON.parse(texto);
+
+                    if (
+                        backup.sistema !== "AgroGestor+" ||
+                        backup.tipo !== "backup-financeiro" ||
+                        !Array.isArray(backup.lancamentos)
+                    ) {
+
+                        throw new Error("Arquivo de backup inválido.");
+
+                    }
+
+                    if (backup.lancamentos.length === 0) {
+
+                        mostrarAlerta("O arquivo não possui lançamentos.", "erro");
+                        return;
+
+                    }
+
+                    const confirmar = confirm(
+                        `Deseja importar ${backup.lancamentos.length} lançamento(s)?\n\n` +
+                        "Os registros serão adicionados aos existentes."
+                    );
+
+                    if (!confirmar) {
+                        return;
+                    }
+
+                    const novosLancamentos = backup.lancamentos.map(item => {
+
+                        const valor = Number(item.valor);
+
+                        if (
+                            !["Receita", "Despesa"].includes(item.tipo) ||
+                            typeof item.descricao !== "string" ||
+                            !item.descricao.trim() ||
+                            !Number.isFinite(valor) ||
+                            valor <= 0 ||
+                            typeof item.data !== "string" ||
+                            !/^\d{4}-\d{2}-\d{2}$/.test(item.data)
+                        ) {
+
+                            throw new Error(
+                                "O backup contém um lançamento inválido."
+                            );
+
+                        }
+
+                        return {
+
+                            user_id: usuarioAtual.id,
+
+                            tipo: item.tipo,
+
+                            descricao: item.descricao.trim(),
+
+                            categoria: String(item.categoria || "Outros"),
+
+                            valor: valor,
+
+                            data: item.data,
+
+                            pagamento: String(item.pagamento || "Outro"),
+
+                            observacoes: String(item.observacoes || "")
+
+                        };
+
+                    });
+
+                    const { error } = await db
+                        .from("lancamentos_financeiros")
+                        .insert(novosLancamentos);
+
+                    if (error) {
+                        throw error;
+                    }
+
+                    await carregarLancamentos();
+
+                    mostrarAlerta("Backup importado com sucesso!");
+
+                } catch (erro) {
+
+                    console.error("Erro ao importar backup:", erro);
+
+                    mostrarAlerta(
+                        "Não foi possível importar o backup: " +
+                        (erro.message || "Verifique o arquivo."),
+                        "erro"
+                    );
+
+                } finally {
+
+                    event.target.value = "";
+
+                }
+
+            });
+
+        // ============================================
+        // FILTROS
+        // ============================================
+
+        document.getElementById("filtroMes")
+            .addEventListener("change", exibirLancamentos);
+
+        document.getElementById("filtroTipo")
+            .addEventListener("change", exibirLancamentos);
+
+        document.getElementById("pesquisa")
+            .addEventListener("input", exibirLancamentos);
+
+        // ============================================
+        // INICIALIZAÇÃO
+        // ============================================
+
+        async function iniciarSistema() {
+
+            atualizarMenuAtivo();
+
+            try {
+
+                const autenticado = await verificarUsuario();
+
+                if (!autenticado) {
+                    return;
+                }
+
+                document.getElementById("data").value = dataAtual();
+
+                await carregarLancamentos();
+
+            } catch (erro) {
+
+                console.error("Erro ao iniciar finanças:", erro);
+
+                mostrarAlerta(
+                    "Não foi possível iniciar o controle financeiro: " +
+                    erro.message,
+                    "erro"
+                );
+
+            }
+
+        }
+
+        iniciarSistema();
+
+    </script>
 
 </body>
 </html>

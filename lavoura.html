@@ -2,24 +2,17 @@
 <html lang="pt-BR">
 
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Lavoura - AgroGestor+</title>
 
     <!-- SUPABASE -->
-
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
     <script src="./supabase.js"></script>
 
-
     <style>
-
         :root {
-
             --verde-principal: #398b2d;
             --verde-escuro: #176321;
             --verde-claro: #62ad3d;
@@ -34,694 +27,702 @@
             --vermelho: #c0392b;
             --vermelho-fundo: #fff0f0;
 
+            --sombra: 0 3px 12px #00000008;
         }
-
 
         * {
-
             margin: 0;
             padding: 0;
-
             box-sizing: border-box;
-
             font-family: Arial, sans-serif;
-
         }
-
 
         body {
-
             background: #f2f5f1;
-
             color: var(--texto);
-
             padding-bottom: 85px;
-
         }
 
+        /* =====================================
+           MENU LATERAL DESKTOP
+        ===================================== */
+
+        .navegacao {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 245px;
+            height: 100vh;
+            background: #ffffff;
+            border-right: 1px solid var(--borda);
+            padding: 22px 15px;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            overflow-y: auto;
+        }
+
+        .marca {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 8px 22px;
+        }
+
+        .marca img {
+            width: 43px;
+            height: 43px;
+            object-fit: contain;
+        }
+
+        .marca strong {
+            color: var(--verde-escuro);
+            font-size: 19px;
+        }
+
+        .titulo-menu {
+            color: var(--cinza);
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: .8px;
+            padding: 10px 10px 12px;
+        }
+
+        .links-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .link-lateral {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 12px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #536153;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .link-lateral:hover {
+            background: var(--verde-fundo);
+            color: var(--verde-escuro);
+        }
+
+        .link-lateral.ativo {
+            background: #e7f3e3;
+            color: var(--verde-escuro);
+            font-weight: bold;
+        }
+
+        .icone-lateral {
+            width: 23px;
+            height: 23px;
+            object-fit: contain;
+        }
+
+        .menu-rodape {
+            margin-top: auto;
+            padding: 18px 10px 5px;
+            color: var(--cinza);
+            font-size: 11px;
+            border-top: 1px solid var(--borda);
+        }
+
+        /* =====================================
+           ESTRUTURA DA PÁGINA
+        ===================================== */
 
         .pagina {
-
             width: 100%;
-
             max-width: 430px;
-
             min-height: 100vh;
-
             margin: auto;
-
             background: #f8faf7;
-
             position: relative;
-
         }
 
-
-        /* CABEÇALHO */
+        /* =====================================
+           CABEÇALHO
+        ===================================== */
 
         header {
-
             background: var(--verde-escuro);
-
             color: white;
-
             padding: 22px 18px 25px;
-
             border-radius: 0 0 22px 22px;
-
         }
-
 
         .topo {
-
             display: flex;
-
             align-items: center;
-
             gap: 12px;
-
         }
-
 
         .voltar {
-
             color: white;
-
             text-decoration: none;
-
             font-size: 25px;
-
+            line-height: 1;
         }
-
 
         .logo {
-
             width: 43px;
-
             height: 43px;
-
             object-fit: contain;
-
         }
-
 
         .titulo h1 {
-
             font-size: 21px;
-
         }
-
 
         .titulo p {
-
             font-size: 12px;
-
             opacity: .85;
-
             margin-top: 4px;
-
         }
 
+        /* =====================================
+           CONTEÚDO
+        ===================================== */
 
         .conteudo {
-
             padding: 18px;
-
         }
-
 
         .subtitulo {
-
             font-size: 17px;
-
             margin-bottom: 13px;
-
             color: var(--texto);
-
         }
 
-
-        /* MENSAGENS */
+        /* =====================================
+           MENSAGENS
+        ===================================== */
 
         .mensagem {
-
             display: none;
-
             padding: 12px;
-
             border-radius: 9px;
-
             font-size: 13px;
-
             margin-bottom: 15px;
-
             line-height: 1.5;
-
         }
-
 
         .mensagem.sucesso {
-
             display: block;
-
             background: #e7f5e5;
-
             color: var(--verde-escuro);
-
         }
-
 
         .mensagem.erro {
-
             display: block;
-
             background: var(--vermelho-fundo);
-
             color: var(--vermelho);
-
         }
 
-
-        /* RESUMO */
+        /* =====================================
+           RESUMO
+        ===================================== */
 
         .resumo {
-
             display: grid;
-
             grid-template-columns: 1fr 1fr;
-
             gap: 12px;
-
             margin-bottom: 23px;
-
         }
-
 
         .card-resumo {
-
             background: white;
-
             padding: 16px;
-
             border-radius: 15px;
-
             border: 1px solid var(--borda);
-
-            box-shadow: 0 3px 10px #00000008;
-
+            box-shadow: var(--sombra);
+            transition: transform .2s, box-shadow .2s;
         }
 
+        .card-resumo:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px #0000000d;
+        }
 
         .card-resumo .icone {
-
             font-size: 23px;
-
             margin-bottom: 9px;
-
         }
-
 
         .card-resumo span {
-
             display: block;
-
             font-size: 12px;
-
             color: var(--cinza);
-
         }
-
 
         .card-resumo strong {
-
             display: block;
-
             font-size: 23px;
-
             color: var(--verde-escuro);
-
             margin-top: 5px;
-
         }
 
-
-        /* FORMULÁRIO */
+        /* =====================================
+           FORMULÁRIO
+        ===================================== */
 
         .formulario {
-
             background: white;
-
             padding: 17px;
-
             border-radius: 17px;
-
             border: 1px solid var(--borda);
-
             margin-bottom: 23px;
-
-            box-shadow: 0 3px 10px #00000008;
-
+            box-shadow: var(--sombra);
         }
-
 
         .formulario h2 {
-
             font-size: 17px;
-
             margin-bottom: 17px;
-
         }
-
 
         .campo {
-
             margin-bottom: 14px;
-
         }
-
 
         .campo label {
-
             display: block;
-
             font-size: 13px;
-
             font-weight: bold;
-
             margin-bottom: 7px;
-
         }
-
 
         .campo input,
-
         .campo select {
-
             width: 100%;
-
             padding: 12px;
-
             border: 1px solid var(--borda);
-
             border-radius: 10px;
-
             outline: none;
-
             background: #fbfdf9;
-
             color: var(--texto);
-
             font-size: 14px;
-
+            transition: border-color .2s, box-shadow .2s;
         }
-
 
         .campo input:focus,
-
         .campo select:focus {
-
             border-color: var(--verde-principal);
-
+            box-shadow: 0 0 0 3px #398b2d18;
         }
-
 
         .linha {
-
             display: grid;
-
             grid-template-columns: 1fr 1fr;
-
             gap: 10px;
-
         }
-
 
         .botao {
-
             width: 100%;
-
+            min-height: 48px;
             padding: 14px;
-
             background: var(--verde-principal);
-
             color: white;
-
             border: none;
-
             border-radius: 11px;
-
             font-size: 15px;
-
             font-weight: bold;
-
             cursor: pointer;
-
             transition: .2s;
-
         }
-
 
         .botao:hover {
-
             background: var(--verde-escuro);
-
         }
-
 
         .botao:disabled {
-
             opacity: .6;
-
             cursor: not-allowed;
-
         }
 
-
-        /* LISTA */
+        /* =====================================
+           LISTAGEM DE LAVOURAS
+        ===================================== */
 
         .lista {
-
             display: flex;
-
             flex-direction: column;
-
             gap: 12px;
-
         }
-
 
         .lavoura-card {
-
             background: white;
-
             padding: 16px;
-
             border-radius: 15px;
-
             border: 1px solid var(--borda);
-
-            box-shadow: 0 3px 10px #00000008;
-
+            box-shadow: var(--sombra);
+            transition: transform .2s, box-shadow .2s;
         }
 
+        .lavoura-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px #0000000d;
+        }
 
         .lavoura-topo {
-
             display: flex;
-
             justify-content: space-between;
-
             align-items: center;
-
             margin-bottom: 12px;
-
         }
-
 
         .lavoura-nome {
-
             font-size: 16px;
-
             font-weight: bold;
-
         }
-
 
         .cultura-icone {
-
             font-size: 25px;
-
         }
-
 
         .informacoes {
-
             display: grid;
-
             grid-template-columns: 1fr 1fr;
-
             gap: 12px;
-
         }
-
 
         .info span {
-
             display: block;
-
             color: var(--cinza);
-
             font-size: 11px;
-
             margin-bottom: 4px;
-
         }
-
 
         .info strong {
-
             font-size: 13px;
-
             overflow-wrap: anywhere;
-
         }
-
 
         .status {
-
             display: inline-block;
-
             margin-top: 13px;
-
             padding: 6px 10px;
-
             background: var(--verde-fundo);
-
             color: var(--verde-escuro);
-
             border-radius: 20px;
-
             font-size: 11px;
-
             font-weight: bold;
-
         }
-
 
         .status.colhida {
-
             background: #e5f0ff;
-
             color: #2865a4;
-
         }
-
 
         .status.planejada {
-
             background: #fff6df;
-
             color: #966600;
-
         }
-
 
         .acoes {
-
             display: flex;
-
             justify-content: flex-end;
-
             margin-top: 13px;
-
         }
-
 
         .excluir {
-
             border: none;
-
             background: #fff0f0;
-
             color: #c0392b;
-
             padding: 8px 12px;
-
             border-radius: 8px;
-
             cursor: pointer;
-
+            transition: .2s;
         }
-
 
         .excluir:hover {
-
             background: #ffe0e0;
-
         }
-
 
         .vazio {
-
             text-align: center;
-
             padding: 30px 15px;
-
             background: white;
-
             border-radius: 15px;
-
             color: var(--cinza);
-
             font-size: 13px;
-
             border: 1px solid var(--borda);
-
             line-height: 1.6;
-
         }
-
 
         .vazio span {
-
             display: block;
-
             font-size: 35px;
-
             margin-bottom: 10px;
-
         }
-
 
         .carregando {
-
             text-align: center;
-
             padding: 25px;
-
             color: var(--cinza);
-
             font-size: 13px;
-
         }
 
-
-        /* MENU INFERIOR */
+        /* =====================================
+           MENU INFERIOR MOBILE
+        ===================================== */
 
         .menu-inferior {
-
             position: fixed;
-
             bottom: 0;
-
             left: 50%;
-
             transform: translateX(-50%);
-
             width: 100%;
-
             max-width: 430px;
-
             background: white;
-
             border-top: 1px solid var(--borda);
-
             display: grid;
-
-            grid-template-columns: repeat(4, 1fr);
-
-            padding: 10px 4px;
-
-            z-index: 10;
-
+            grid-template-columns: repeat(5, 1fr);
+            padding: 9px 4px;
+            z-index: 110;
         }
-
 
         .menu-inferior a {
-
             text-decoration: none;
-
             color: var(--cinza);
-
             text-align: center;
-
             font-size: 10px;
-
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            min-height: 45px;
         }
 
-
-        .menu-inferior a span {
-
+        .icone-mobile {
+            width: 23px;
+            height: 23px;
             display: block;
-
-            font-size: 21px;
-
-            margin-bottom: 4px;
-
         }
-
 
         .menu-inferior a.ativo {
-
             color: var(--verde-principal);
-
             font-weight: bold;
-
         }
 
+        /* =====================================
+           RODAPÉ
+        ===================================== */
 
         footer {
-
             text-align: center;
-
             color: var(--cinza);
-
             font-size: 11px;
-
             padding: 20px;
-
         }
 
+        /* =====================================
+           COMPUTADOR
+        ===================================== */
 
-        @media (min-width: 500px) {
+        @media (min-width: 901px) {
 
             body {
-
-                padding-top: 20px;
-
+                padding: 0;
+                background: #f2f5f1;
             }
 
+            .navegacao {
+                display: flex;
+            }
 
             .pagina {
-
-                border-radius: 18px;
-
-                overflow: hidden;
-
-                box-shadow: 0 4px 20px #00000012;
-
+                max-width: none;
+                width: calc(100% - 245px);
+                margin-left: 245px;
+                min-height: 100vh;
+                background: #f2f5f1;
+                overflow: visible;
+                border-radius: 0;
+                box-shadow: none;
             }
 
+            header {
+                border-radius: 0 0 20px 20px;
+                padding: 25px 35px;
+            }
+
+            .conteudo {
+                max-width: 1250px;
+                margin: 0 auto;
+                padding: 30px 35px;
+            }
+
+            .resumo {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 16px;
+            }
+
+            .formulario {
+                max-width: 850px;
+                padding: 25px;
+            }
+
+            .lista {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                align-items: start;
+            }
+
+            .menu-inferior {
+                display: none;
+            }
+
+            footer {
+                padding: 25px;
+            }
         }
 
+        /* =====================================
+           CELULAR E TABLET
+        ===================================== */
+
+        @media (max-width: 900px) {
+
+            .navegacao {
+                display: none;
+            }
+
+            .pagina {
+                margin: auto;
+            }
+
+            .menu-inferior {
+                display: grid;
+            }
+        }
+
+        @media (max-width: 360px) {
+
+            .conteudo {
+                padding: 14px;
+            }
+
+            .card-resumo {
+                padding: 12px;
+            }
+
+            .card-resumo strong {
+                font-size: 20px;
+            }
+
+            .linha {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+        }
     </style>
-
 </head>
-
 
 <body>
 
-
 <div class="pagina">
 
+    <!-- =====================================
+         MENU LATERAL DESKTOP
+    ====================================== -->
 
-    <!-- CABEÇALHO -->
+    <aside class="navegacao">
+
+        <div class="marca">
+
+            <img src="./AgroGestor.png" alt="AgroGestor+">
+
+            <strong>AgroGestor+</strong>
+
+        </div>
+
+        <div class="titulo-menu">
+            Menu principal
+        </div>
+
+        <nav class="links-menu">
+
+            <a href="principal.html" class="link-lateral" data-pagina="principal.html">
+                <img src="./Inicio.png" class="icone-lateral" alt="">
+                Início
+            </a>
+
+            <a href="fazenda.html" class="link-lateral" data-pagina="fazenda.html">
+                <img src="./Fazenda.png" class="icone-lateral" alt="">
+                Fazenda
+            </a>
+
+            <a href="rebanho.html" class="link-lateral" data-pagina="rebanho.html">
+                <img src="./Animais.png" class="icone-lateral" alt="">
+                Animais
+            </a>
+
+            <a href="lavoura.html" class="link-lateral" data-pagina="lavoura.html">
+                <img src="./Lavouras.png" class="icone-lateral" alt="">
+                Lavouras
+            </a>
+
+            <a href="maquinas.html" class="link-lateral" data-pagina="maquinas.html">
+                <img src="./Maquinas.png" class="icone-lateral" alt="">
+                Máquinas
+            </a>
+
+            <a href="estoque.html" class="link-lateral" data-pagina="estoque.html">
+                <img src="./Estoque.png" class="icone-lateral" alt="">
+                Estoque
+            </a>
+
+            <a href="financas.html" class="link-lateral" data-pagina="financas.html">
+                <img src="./Financas.png" class="icone-lateral" alt="">
+                Finanças
+            </a>
+
+            <a href="relatorios.html" class="link-lateral" data-pagina="relatorios.html">
+                <img src="./Relatorios.png" class="icone-lateral" alt="">
+                Relatórios
+            </a>
+
+            </a>
+
+            <a href="agro-ia.html" class="link-lateral" data-pagina="agro-ia.html">
+                <img src="./AgroIA.png" class="icone-lateral" alt="">
+                Agro IA
+            </a>
+
+            <a href="ajustes.html" class="link-lateral" data-pagina="ajustes.html">
+                <img src="./Ajustes.png" class="icone-lateral" alt="">
+                Ajustes
+            </a>
+
+            <a href="perfil.html" class="link-lateral" data-pagina="perfil.html">
+                <img src="./MeuPerfil.png" class="icone-lateral" alt="">
+                Meu Perfil
+            </a>
+
+        </nav>
+
+        <div class="menu-rodape">
+            AgroGestor+ • Gestão rural inteligente
+        </div>
+
+    </aside>
+
+    <!-- =====================================
+         CABEÇALHO
+    ====================================== -->
 
     <header>
 
         <div class="topo">
 
-            <a href="principal.html" class="voltar">←</a>
+            <a href="principal.html" class="voltar" aria-label="Voltar">←</a>
 
             <img
                 src="./AgroGestor.png"
@@ -741,89 +742,53 @@
 
     </header>
 
-
-
     <main class="conteudo">
 
-
-        <div id="mensagem" class="mensagem"></div>
-
+        <div id="mensagem" class="mensagem" role="status"></div>
 
         <!-- RESUMO -->
 
         <h2 class="subtitulo">Resumo da produção</h2>
 
+        <section class="resumo">
 
-       <section class="resumo">
+            <div class="card-resumo">
+                <div class="icone">🌱</div>
+                <span>Lavouras cadastradas</span>
+                <strong id="totalLavouras">0</strong>
+            </div>
 
-    <div class="card-resumo">
+            <div class="card-resumo">
+                <div class="icone">🌾</div>
+                <span>Área agrícola</span>
+                <strong id="areaTotal">0 ha</strong>
+            </div>
 
-        <div class="icone">🌱</div>
+            <div class="card-resumo">
+                <div class="icone">🚜</div>
+                <span>Em andamento</span>
+                <strong id="emAndamento">0</strong>
+            </div>
 
-        <span>Lavouras cadastradas</span>
+            <div class="card-resumo">
+                <div class="icone">🧺</div>
+                <span>Colhidas</span>
+                <strong id="colhidas">0</strong>
+            </div>
 
-        <strong id="totalLavouras">0</strong>
+            <div class="card-resumo">
+                <div class="icone">📐</div>
+                <span>Área ocupada</span>
+                <strong id="areaOcupada">0 ha</strong>
+            </div>
 
-    </div>
+            <div class="card-resumo">
+                <div class="icone">🌿</div>
+                <span>Área disponível</span>
+                <strong id="areaDisponivel">0 ha</strong>
+            </div>
 
-
-    <div class="card-resumo">
-
-        <div class="icone">🌾</div>
-
-        <span>Área plantada</span>
-
-        <strong id="areaTotal">0 ha</strong>
-
-    </div>
-
-
-    <div class="card-resumo">
-
-        <div class="icone">🚜</div>
-
-        <span>Em andamento</span>
-
-        <strong id="emAndamento">0</strong>
-
-    </div>
-
-
-    <div class="card-resumo">
-
-        <div class="icone">🧺</div>
-
-        <span>Colhidas</span>
-
-        <strong id="colhidas">0</strong>
-
-    </div>
-
-
-    <div class="card-resumo">
-
-        <div class="icone">📐</div>
-
-        <span>Área ocupada</span>
-
-        <strong id="areaOcupada">0 ha</strong>
-
-    </div>
-
-
-    <div class="card-resumo">
-
-        <div class="icone">🌿</div>
-
-        <span>Área disponível</span>
-
-        <strong id="areaDisponivel">0 ha</strong>
-
-    </div>
-
-</section>
-
-
+        </section>
 
         <!-- CADASTRO -->
 
@@ -831,9 +796,7 @@
 
             <h2>🌱 Cadastrar nova lavoura</h2>
 
-
             <form id="formLavoura">
-
 
                 <div class="campo">
 
@@ -842,28 +805,18 @@
                     <select id="nome" required>
 
                         <option value="">Selecione a cultura</option>
-
                         <option value="Milho">🌽 Milho</option>
-
                         <option value="Soja">🫘 Soja</option>
-
                         <option value="Feijão">🫘 Feijão</option>
-
                         <option value="Arroz">🌾 Arroz</option>
-
                         <option value="Mandioca">🥔 Mandioca</option>
-
                         <option value="Sorgo">🌱 Sorgo</option>
-
                         <option value="Algodão">🌿 Algodão</option>
-
                         <option value="Outra">Outra</option>
 
                     </select>
 
                 </div>
-
-
 
                 <div class="campo">
 
@@ -879,8 +832,6 @@
 
                 </div>
 
-
-
                 <div class="campo">
 
                     <label for="talhao">Nome do talhão ou área</label>
@@ -894,8 +845,6 @@
                     >
 
                 </div>
-
-
 
                 <div class="campo">
 
@@ -912,10 +861,7 @@
 
                 </div>
 
-
-
                 <div class="linha">
-
 
                     <div class="campo">
 
@@ -929,7 +875,6 @@
 
                     </div>
 
-
                     <div class="campo">
 
                         <label for="colheita">Previsão de colheita</label>
@@ -942,10 +887,7 @@
 
                     </div>
 
-
                 </div>
-
-
 
                 <div class="campo">
 
@@ -954,38 +896,28 @@
                     <select id="status" required>
 
                         <option value="Planejada">Planejada</option>
-
                         <option value="Em andamento">Em andamento</option>
-
                         <option value="Colhida">Colhida</option>
 
                     </select>
 
                 </div>
 
-
-
                 <button
                     type="submit"
                     class="botao"
                     id="botaoCadastrar"
                 >
-
                     + Cadastrar lavoura
-
                 </button>
-
 
             </form>
 
         </section>
 
-
-
         <!-- LISTAGEM -->
 
         <h2 class="subtitulo">Minhas lavouras</h2>
-
 
         <section class="lista" id="listaLavouras">
 
@@ -995,66 +927,93 @@
 
         </section>
 
-
     </main>
 
-
-
     <footer>
-
         AgroGestor+ • Sua fazenda na palma da mão
-
     </footer>
 
-
-
-    <!-- MENU -->
+    <!-- =====================================
+         MENU INFERIOR MOBILE
+    ====================================== -->
 
     <nav class="menu-inferior">
 
+        <a href="principal.html" data-pagina="principal.html">
 
-        <a href="principal.html">
-
-            <span>🏠</span>
+            <svg class="icone-mobile" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor"
+                 stroke-width="2">
+                <path d="M3 10.5L12 3l9 7.5"/>
+                <path d="M5 9.5V21h14V9.5"/>
+                <path d="M9 21v-7h6v7"/>
+            </svg>
 
             Início
 
         </a>
 
+        <a href="rebanho.html" data-pagina="rebanho.html">
 
-        <a href="rebanho.html">
+            <svg class="icone-mobile" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor"
+                 stroke-width="2">
+                <path d="M5 10L3 7l4 1"/>
+                <path d="M19 10l2-3-4 1"/>
+                <path d="M7 8h10l2 5-2 6H7l-2-6z"/>
+                <path d="M9 13h.01M15 13h.01"/>
+                <path d="M10 17h4"/>
+            </svg>
 
-            <span>🐄</span>
-
-            Rebanho
+            Animais
 
         </a>
 
+        <a href="fazenda.html" data-pagina="fazenda.html">
 
-        <a href="lavoura.html" class="ativo">
+            <svg class="icone-mobile" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor"
+                 stroke-width="2">
+                <path d="M3 21V9l9-6 9 6v12"/>
+                <path d="M8 21v-7h8v7"/>
+                <path d="M3 11h18"/>
+            </svg>
 
-            <span>🌱</span>
+            Fazenda
+
+        </a>
+
+        <a href="lavoura.html" data-pagina="lavoura.html">
+
+            <svg class="icone-mobile" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor"
+                 stroke-width="2">
+                <path d="M12 21V10"/>
+                <path d="M12 14C5 14 4 8 4 5c6 0 8 3 8 9"/>
+                <path d="M12 17c7 0 8-5 8-8-6 0-8 3-8 8"/>
+            </svg>
 
             Lavoura
 
         </a>
 
+        <a href="financas.html" data-pagina="financas.html">
 
-        <a href="maquinas.html">
+            <svg class="icone-mobile" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor"
+                 stroke-width="2">
+                <rect x="3" y="5" width="18" height="14" rx="2"/>
+                <path d="M3 10h18"/>
+                <path d="M7 15h4"/>
+            </svg>
 
-            <span>🚜</span>
-
-            Máquinas
+            Financeiro
 
         </a>
 
-
     </nav>
 
-
 </div>
-
-
 
 <script>
 
@@ -1065,17 +1024,36 @@
 const db = window.agroSupabase;
 
 let usuarioAtual = null;
-
 let propriedade = null;
-
 let lavouras = [];
 
 const form = document.getElementById("formLavoura");
-
 const lista = document.getElementById("listaLavouras");
-
 const botaoCadastrar = document.getElementById("botaoCadastrar");
 
+// ==========================================
+// DESTAQUE AUTOMÁTICO DO MENU
+// ==========================================
+
+function atualizarMenuAtivo() {
+
+    const paginaAtual = window.location.pathname
+        .split("/")
+        .pop()
+        .toLowerCase();
+
+    document.querySelectorAll("[data-pagina]").forEach(link => {
+
+        const destino = link.dataset.pagina.toLowerCase();
+
+        link.classList.toggle(
+            "ativo",
+            destino === paginaAtual
+        );
+
+    });
+
+}
 
 // ==========================================
 // FORMATAR HECTARES
@@ -1090,7 +1068,6 @@ function formatarHectares(valor) {
 
 }
 
-
 // ==========================================
 // MENSAGENS
 // ==========================================
@@ -1100,9 +1077,7 @@ function mostrarMensagem(texto, tipo) {
     const mensagem = document.getElementById("mensagem");
 
     mensagem.textContent = texto;
-
     mensagem.className = "mensagem " + tipo;
-
     mensagem.style.display = "block";
 
     mensagem.scrollIntoView({
@@ -1111,13 +1086,10 @@ function mostrarMensagem(texto, tipo) {
     });
 
     setTimeout(() => {
-
         mensagem.style.display = "none";
-
     }, 6000);
 
 }
-
 
 // ==========================================
 // AUTENTICAÇÃO
@@ -1138,25 +1110,21 @@ async function verificarUsuario() {
 
     }
 
-
     const { data, error } = await db.auth.getUser();
-
 
     if (error || !data.user) {
 
-        window.location.href = "login.html";
+        window.location.replace("./entrar.html");
 
         return false;
 
     }
-
 
     usuarioAtual = data.user;
 
     return true;
 
 }
-
 
 // ==========================================
 // CARREGAR PROPRIEDADE DO USUÁRIO
@@ -1165,15 +1133,10 @@ async function verificarUsuario() {
 async function carregarPropriedade() {
 
     const { data, error } = await db
-
         .from("propriedades")
-
         .select("id, nome, area_total, area_agricultura")
-
         .eq("user_id", usuarioAtual.id)
-
         .maybeSingle();
-
 
     if (error) {
 
@@ -1187,7 +1150,6 @@ async function carregarPropriedade() {
         return false;
 
     }
-
 
     if (!data) {
 
@@ -1228,41 +1190,34 @@ async function carregarPropriedade() {
 
     }
 
-
     propriedade = data;
-
 
     botaoCadastrar.disabled = false;
 
-
     console.log("Propriedade carregada:", propriedade);
-
 
     return true;
 
 }
 
-
 // ==========================================
 // CALCULAR ÁREA OCUPADA
+// Lavouras colhidas não ocupam mais a área.
 // ==========================================
 
 function calcularAreaOcupada() {
 
-    return lavouras.reduce(
+    return lavouras.reduce((total, item) => {
 
-        (total, item) => {
+        if (item.status === "Colhida") {
+            return total;
+        }
 
-            return total + Number(item.area || 0);
+        return total + Number(item.area || 0);
 
-        },
-
-        0
-
-    );
+    }, 0);
 
 }
-
 
 // ==========================================
 // CALCULAR ÁREA DISPONÍVEL
@@ -1272,16 +1227,12 @@ function calcularAreaDisponivel() {
 
     if (!propriedade) return 0;
 
-
     const limite = Number(propriedade.area_agricultura || 0);
-
     const ocupada = calcularAreaOcupada();
-
 
     return Math.max(limite - ocupada, 0);
 
 }
-
 
 // ==========================================
 // CARREGAR LAVOURAS DO SUPABASE
@@ -1295,19 +1246,12 @@ async function carregarLavouras() {
         </div>
     `;
 
-
     const { data, error } = await db
-
         .from("lavouras")
-
         .select("*")
-
         .eq("user_id", usuarioAtual.id)
-
         .eq("propriedade_id", propriedade.id)
-
         .order("created_at", { ascending: false });
-
 
     if (error) {
 
@@ -1336,17 +1280,13 @@ async function carregarLavouras() {
 
     }
 
-
     lavouras = data || [];
 
-
     exibirLavouras();
-
 
     return true;
 
 }
-
 
 // ==========================================
 // CADASTRAR LAVOURA NO SUPABASE
@@ -1355,9 +1295,7 @@ async function carregarLavouras() {
 async function cadastrarLavoura(novaLavoura) {
 
     const { data, error } = await db
-
         .from("lavouras")
-
         .insert({
 
             user_id: usuarioAtual.id,
@@ -1379,11 +1317,8 @@ async function cadastrarLavoura(novaLavoura) {
             status: novaLavoura.status
 
         })
-
         .select()
-
         .single();
-
 
     if (error) {
 
@@ -1393,11 +1328,9 @@ async function cadastrarLavoura(novaLavoura) {
 
     }
 
-
     return data;
 
 }
-
 
 // ==========================================
 // ATUALIZAR CARDS DE RESUMO
@@ -1405,52 +1338,37 @@ async function cadastrarLavoura(novaLavoura) {
 
 function atualizarResumo() {
 
-
     document.getElementById("totalLavouras")
-
         .textContent = lavouras.length;
 
+    const areaAgricola = Number(
+        propriedade?.area_agricultura || 0
+    );
 
     const ocupada = calcularAreaOcupada();
 
-
-    document.getElementById("areaTotal")
-
-        .textContent = formatarHectares(ocupada);
-
-
-    document.getElementById("areaOcupada")
-
-        .textContent = formatarHectares(ocupada);
-
-
     const disponivel = calcularAreaDisponivel();
 
+    document.getElementById("areaTotal")
+        .textContent = formatarHectares(areaAgricola);
+
+    document.getElementById("areaOcupada")
+        .textContent = formatarHectares(ocupada);
 
     document.getElementById("areaDisponivel")
-
         .textContent = formatarHectares(disponivel);
 
-
     document.getElementById("emAndamento")
-
         .textContent = lavouras.filter(
-
             item => item.status === "Em andamento"
-
         ).length;
 
-
     document.getElementById("colhidas")
-
         .textContent = lavouras.filter(
-
             item => item.status === "Colhida"
-
         ).length;
 
 }
-
 
 // ==========================================
 // ÍCONE DA CULTURA
@@ -1461,28 +1379,19 @@ function iconeCultura(nome) {
     const icones = {
 
         "Milho": "🌽",
-
         "Soja": "🫘",
-
         "Feijão": "🫘",
-
         "Arroz": "🌾",
-
         "Mandioca": "🥔",
-
         "Sorgo": "🌱",
-
         "Algodão": "🌿",
-
         "Outra": "🌱"
 
     };
 
-
     return icones[nome] || "🌱";
 
 }
-
 
 // ==========================================
 // FORMATAR DATA
@@ -1492,14 +1401,11 @@ function formatarData(data) {
 
     if (!data) return "-";
 
-
     const partes = data.split("-");
-
 
     return `${partes[2]}/${partes[1]}/${partes[0]}`;
 
 }
-
 
 // ==========================================
 // EXIBIR LAVOURAS
@@ -1508,7 +1414,6 @@ function formatarData(data) {
 function exibirLavouras() {
 
     lista.innerHTML = "";
-
 
     if (lavouras.length === 0) {
 
@@ -1536,13 +1441,11 @@ function exibirLavouras() {
 
             card.className = "lavoura-card";
 
-
             // TOPO
 
             const topo = document.createElement("div");
 
             topo.className = "lavoura-topo";
-
 
             const nome = document.createElement("div");
 
@@ -1550,16 +1453,13 @@ function exibirLavouras() {
 
             nome.textContent = item.nome;
 
-
             const icone = document.createElement("span");
 
             icone.className = "cultura-icone";
 
             icone.textContent = iconeCultura(item.nome);
 
-
             topo.append(nome, icone);
-
 
             // INFORMAÇÕES
 
@@ -1567,33 +1467,19 @@ function exibirLavouras() {
 
             informacoes.className = "informacoes";
 
-
             const dados = [
 
                 ["Variedade", item.variedade],
 
                 ["Talhão", item.talhao],
 
-                [
-
-                    "Área",
-
-                    formatarHectares(item.area)
-
-                ],
+                ["Área", formatarHectares(item.area)],
 
                 ["Plantio", formatarData(item.plantio)],
 
-                [
-
-                    "Previsão de colheita",
-
-                    formatarData(item.colheita)
-
-                ]
+                ["Previsão de colheita", formatarData(item.colheita)]
 
             ];
-
 
             dados.forEach(([titulo, valor]) => {
 
@@ -1601,16 +1487,13 @@ function exibirLavouras() {
 
                 info.className = "info";
 
-
                 const label = document.createElement("span");
 
                 label.textContent = titulo;
 
-
                 const strong = document.createElement("strong");
 
                 strong.textContent = valor ?? "-";
-
 
                 info.append(label, strong);
 
@@ -1618,30 +1501,21 @@ function exibirLavouras() {
 
             });
 
-
             // STATUS
 
             const status = document.createElement("span");
 
             status.className = "status";
 
-
             if (item.status === "Colhida") {
-
                 status.classList.add("colhida");
-
             }
-
 
             if (item.status === "Planejada") {
-
                 status.classList.add("planejada");
-
             }
 
-
             status.textContent = "● " + item.status;
-
 
             // AÇÕES
 
@@ -1649,36 +1523,24 @@ function exibirLavouras() {
 
             acoes.className = "acoes";
 
-
             const excluir = document.createElement("button");
 
             excluir.className = "excluir";
 
             excluir.textContent = "Excluir";
 
-
             excluir.addEventListener("click", () => {
-
                 removerLavoura(item.id);
-
             });
-
 
             acoes.appendChild(excluir);
 
-
             card.append(
-
                 topo,
-
                 informacoes,
-
                 status,
-
                 acoes
-
             );
-
 
             lista.appendChild(card);
 
@@ -1686,11 +1548,9 @@ function exibirLavouras() {
 
     }
 
-
     atualizarResumo();
 
 }
-
 
 // ==========================================
 // EXCLUIR LAVOURA
@@ -1699,58 +1559,39 @@ function exibirLavouras() {
 async function removerLavoura(id) {
 
     const confirmar = confirm(
-
         "Deseja realmente excluir esta lavoura? Esta ação não poderá ser desfeita."
-
     );
-
 
     if (!confirmar) return;
 
-
     const { error } = await db
-
         .from("lavouras")
-
         .delete()
-
         .eq("id", id)
-
         .eq("user_id", usuarioAtual.id)
-
         .eq("propriedade_id", propriedade.id);
-
 
     if (error) {
 
         console.error("Erro ao excluir lavoura:", error);
 
         mostrarMensagem(
-
             "Não foi possível excluir a lavoura: " + error.message,
-
             "erro"
-
         );
 
         return;
 
     }
 
-
     await carregarLavouras();
 
-
     mostrarMensagem(
-
         "Lavoura excluída com sucesso! Os hectares foram liberados.",
-
         "sucesso"
-
     );
 
 }
-
 
 // ==========================================
 // FORMULÁRIO DE CADASTRO
@@ -1760,21 +1601,16 @@ form.addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
-
     if (!usuarioAtual || !propriedade) {
 
         mostrarMensagem(
-
             "Não foi possível identificar sua propriedade.",
-
             "erro"
-
         );
 
         return;
 
     }
-
 
     const novaLavoura = {
 
@@ -1794,78 +1630,57 @@ form.addEventListener("submit", async function(event) {
 
     };
 
-
-    // ======================================
     // VALIDAÇÕES DOS CAMPOS
-    // ======================================
 
     if (
-
         !novaLavoura.nome ||
-
         !novaLavoura.variedade ||
-
         !novaLavoura.talhao ||
-
         !novaLavoura.plantio ||
-
         !novaLavoura.colheita
-
     ) {
 
         mostrarMensagem(
-
             "Preencha todos os campos obrigatórios.",
-
             "erro"
-
         );
 
         return;
 
     }
 
-
-    if (!Number.isFinite(novaLavoura.area) || novaLavoura.area <= 0) {
+    if (
+        !Number.isFinite(novaLavoura.area) ||
+        novaLavoura.area <= 0
+    ) {
 
         mostrarMensagem(
-
             "Informe uma área válida.",
-
             "erro"
-
         );
 
         return;
 
     }
-
 
     if (novaLavoura.colheita < novaLavoura.plantio) {
 
         mostrarMensagem(
-
             "A previsão de colheita não pode ser anterior ao plantio.",
-
             "erro"
-
         );
 
         return;
 
     }
 
-
-    // ======================================
     // VALIDAÇÃO DA ÁREA AGRÍCOLA
-    // ======================================
 
     const limite = Number(propriedade.area_agricultura || 0);
 
     const ocupada = calcularAreaOcupada();
 
     const disponivel = Math.max(limite - ocupada, 0);
-
 
     if (novaLavoura.area > disponivel + 0.000001) {
 
@@ -1884,56 +1699,37 @@ form.addEventListener("submit", async function(event) {
 
     }
 
-
-    // ======================================
     // SALVAR
-    // ======================================
 
     botaoCadastrar.disabled = true;
 
     botaoCadastrar.textContent = "Salvando no Supabase...";
 
-
     try {
 
         await cadastrarLavoura(novaLavoura);
 
-
         form.reset();
-
 
         await carregarLavouras();
 
-
         mostrarMensagem(
-
             "Lavoura cadastrada com sucesso! A área disponível foi atualizada.",
-
             "sucesso"
-
         );
 
-
         window.scrollTo({
-
             top: 0,
-
             behavior: "smooth"
-
         });
-
 
     } catch (error) {
 
         console.error(error);
 
-
         mostrarMensagem(
-
             "Não foi possível cadastrar a lavoura: " + error.message,
-
             "erro"
-
         );
 
     } finally {
@@ -1946,38 +1742,31 @@ form.addEventListener("submit", async function(event) {
 
 });
 
-
 // ==========================================
 // INICIALIZAÇÃO
 // ==========================================
 
 async function iniciarPagina() {
 
-    botaoCadastrar.disabled = true;
+    atualizarMenuAtivo();
 
+    botaoCadastrar.disabled = true;
 
     const autenticado = await verificarUsuario();
 
-
     if (!autenticado) return;
-
 
     const propriedadeEncontrada = await carregarPropriedade();
 
-
     if (!propriedadeEncontrada) return;
-
 
     await carregarLavouras();
 
 }
 
-
 iniciarPagina();
 
 </script>
 
-
 </body>
-
 </html>

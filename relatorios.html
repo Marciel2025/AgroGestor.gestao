@@ -41,88 +41,87 @@
             font: inherit;
         }
 
+        /* LAYOUT */
+
         .layout {
             display: flex;
             min-height: 100vh;
         }
 
-        /* MENU LATERAL */
+        /* MENU LATERAL DESKTOP */
 
-        .sidebar {
-            width: 250px;
-            background: var(--verde-escuro);
-            color: white;
-            padding: 25px 16px;
-            position: fixed;
-            height: 100vh;
-            left: 0;
-            top: 0;
-            z-index: 100;
-            overflow-y: auto;
-        }
+       .sidebar {
+    width: 245px;
+    background: #ffffff;
+    color: #626b62;
+    padding: 25px 15px;
+    position: fixed;
+    height: 100vh;
+    left: 0;
+    top: 0;
+    z-index: 100;
+    overflow-y: auto;
+    border-right: 1px solid #e5eae5;
+}
 
-        .logo-area {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 35px;
-        }
-
-        .logo-area img {
-            max-width: 175px;
-            max-height: 100px;
-            object-fit: contain;
-        }
+        /* TÍTULO DO MENU */
 
         .menu-titulo {
             font-size: 11px;
             color: #b9d9bd;
             text-transform: uppercase;
             letter-spacing: 1px;
-            margin: 22px 12px 10px;
+            margin: 10px 12px 18px;
         }
 
         .menu {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 5px;
         }
 
-        .menu a {
-            color: #eaf4eb;
-            text-decoration: none;
-            padding: 13px 14px;
-            border-radius: 9px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 14px;
-            transition: .2s;
+       .menu a {
+    color: #626b62;
+    text-decoration: none;
+    padding: 11px 12px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    transition: .2s;
+    border: none;
+}
+
+.menu a:hover,
+.menu a.ativo {
+    background: #eaf5e9;
+    color: #176321;
+}
+
+
+
+        /* REMOVIDA A BARRINHA VERDE DO ITEM ATIVO */
+
+        .icone-lateral {
+            width: 25px;
+            height: 25px;
+            object-fit: contain;
+            flex-shrink: 0;
         }
 
-        .menu a:hover,
-        .menu a.ativo {
-            background: rgba(255, 255, 255, .16);
-            color: white;
-        }
-
-        .menu a.ativo {
-            border-left: 4px solid #a7e18a;
-        }
-
-        .menu-icone {
-            width: 22px;
-            text-align: center;
-            font-size: 17px;
+        .menu-texto {
+            flex: 1;
         }
 
         /* CONTEÚDO */
 
         .conteudo {
-            width: calc(100% - 250px);
-            margin-left: 250px;
+            width: calc(100% - 245px);
+            margin-left: 245px;
             padding: 28px;
             min-width: 0;
+            max-width: 1600px;
         }
 
         .topo {
@@ -164,6 +163,12 @@
             opacity: .92;
         }
 
+        .botao:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
         .botao-verde {
             background: var(--verde);
             color: white;
@@ -191,6 +196,7 @@
             height: 8px;
             background: var(--verde);
             border-radius: 50%;
+            flex-shrink: 0;
         }
 
         .status-ponto.erro {
@@ -297,6 +303,7 @@
             border-radius: 13px;
             padding: 21px;
             box-shadow: var(--sombra);
+            min-width: 0;
         }
 
         .painel h3 {
@@ -392,6 +399,7 @@
             border: 1px solid var(--borda);
             border-radius: 13px;
             box-shadow: var(--sombra);
+            min-width: 0;
         }
 
         .financeiro-card span {
@@ -507,6 +515,11 @@
             cursor: pointer;
         }
 
+        .campo-area button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
         /* MENSAGENS */
 
         .mensagem-vazia {
@@ -545,6 +558,12 @@
             padding: 25px 0 10px;
         }
 
+        /* MENU INFERIOR MOBILE */
+
+        .menu-mobile {
+            display: none;
+        }
+
         /* RESPONSIVIDADE */
 
         @media (max-width: 1100px) {
@@ -555,50 +574,80 @@
 
         @media (max-width: 800px) {
             .sidebar {
-                width: 70px;
-                padding: 20px 8px;
-            }
-
-            .logo-area img {
-                width: 48px;
-            }
-
-            .menu-titulo {
                 display: none;
-            }
-
-            .menu a {
-                justify-content: center;
-                padding: 13px 5px;
-            }
-
-            .menu-texto {
-                display: none;
-            }
-
-            .menu-icone {
-                font-size: 20px;
             }
 
             .conteudo {
-                width: calc(100% - 70px);
-                margin-left: 70px;
-                padding: 20px;
+                width: 100%;
+                margin-left: 0;
+                padding: 22px;
+                padding-bottom: 100px;
+            }
+
+            .menu-mobile {
+                position: fixed;
+                display: flex;
+                align-items: center;
+                justify-content: space-around;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                height: 68px;
+                background: white;
+                border-top: 1px solid var(--borda);
+                box-shadow: 0 -3px 15px rgba(0, 0, 0, .06);
+                z-index: 200;
+                padding: 5px 3px env(safe-area-inset-bottom);
+            }
+
+            .menu-mobile a {
+                flex: 1;
+                min-width: 0;
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 4px;
+                color: #849087;
+                text-decoration: none;
+                font-size: 10px;
+                font-weight: 600;
+            }
+
+            .menu-mobile a svg {
+                width: 22px;
+                height: 22px;
+                stroke: currentColor;
+                fill: none;
+                stroke-width: 1.8;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+
+            .menu-mobile a.ativo {
+                color: var(--verde);
             }
         }
 
         @media (max-width: 600px) {
             .conteudo {
-                padding: 15px;
+                padding: 16px;
+                padding-bottom: 100px;
             }
 
             .topo {
                 align-items: flex-start;
                 flex-direction: column;
+                margin-bottom: 22px;
             }
 
             .topo h1 {
                 font-size: 23px;
+            }
+
+            .topo p {
+                line-height: 1.5;
             }
 
             .acoes-topo {
@@ -607,6 +656,18 @@
 
             .acoes-topo button {
                 flex: 1;
+                padding: 11px 10px;
+                font-size: 12px;
+            }
+
+            .secao-cabecalho {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .secao-cabecalho h2 {
+                font-size: 17px;
             }
 
             .grade-cards {
@@ -644,7 +705,37 @@
             .financeiro-card strong {
                 font-size: 22px;
             }
+
+            .campo-area {
+                flex-direction: column;
+            }
+
+            .campo-area input,
+            .campo-area button {
+                min-height: 43px;
+                width: 100%;
+            }
         }
+
+        @media (max-width: 360px) {
+            .card {
+                padding: 11px;
+            }
+
+            .card-titulo {
+                font-size: 11px;
+            }
+
+            .card-valor {
+                font-size: 19px;
+            }
+
+            .menu-mobile a {
+                font-size: 9px;
+            }
+        }
+
+        /* IMPRESSÃO */
 
         @media print {
             body {
@@ -652,6 +743,7 @@
             }
 
             .sidebar,
+            .menu-mobile,
             .acoes-topo,
             .campo-area button,
             .campo-area input {
@@ -662,6 +754,7 @@
                 width: 100%;
                 margin: 0;
                 padding: 0;
+                max-width: none;
             }
 
             .card,
@@ -686,61 +779,69 @@
 
 <div class="layout">
 
-    <!-- MENU LATERAL -->
+    <!-- MENU LATERAL DESKTOP: SEM LOGO E SEM BARRINHA VERDE -->
 
     <aside class="sidebar">
-
-        <div class="logo-area">
-            <img src="AgroGestor.png" alt="AgroGestor+">
-        </div>
 
         <div class="menu-titulo">Menu principal</div>
 
         <nav class="menu">
 
-            <a href="principal.html">
-                <span class="menu-icone">⌂</span>
+            <a href="./principal.html" data-pagina="principal.html">
+                <img class="icone-lateral" src="./Inicio.png" alt="">
                 <span class="menu-texto">Início</span>
             </a>
 
-            <a href="rebanho.html">
-                <span class="menu-icone">🐄</span>
-                <span class="menu-texto">Rebanho</span>
+            <a href="./fazenda.html" data-pagina="fazenda.html">
+                <img class="icone-lateral" src="./Fazenda.png" alt="">
+                <span class="menu-texto">Fazenda</span>
             </a>
 
-            <a href="lavoura.html">
-                <span class="menu-icone">🌱</span>
+            <a href="./rebanho.html" data-pagina="rebanho.html">
+                <img class="icone-lateral" src="./Animais.png" alt="">
+                <span class="menu-texto">Animais</span>
+            </a>
+
+            <a href="./lavoura.html" data-pagina="lavoura.html">
+                <img class="icone-lateral" src="./Lavouras.png" alt="">
                 <span class="menu-texto">Lavouras</span>
             </a>
 
-            <a href="maquinas.html">
-                <span class="menu-icone">🚜</span>
+            <a href="./maquinas.html" data-pagina="maquinas.html">
+                <img class="icone-lateral" src="./Maquinas.png" alt="">
                 <span class="menu-texto">Máquinas</span>
             </a>
 
-            <a href="estoque.html">
-                <span class="menu-icone">📦</span>
+            <a href="./estoque.html" data-pagina="estoque.html">
+                <img class="icone-lateral" src="./Estoque.png" alt="">
                 <span class="menu-texto">Estoque</span>
             </a>
 
-            <a href="financas.html">
-                <span class="menu-icone">💰</span>
-                <span class="menu-texto">Financeiro</span>
+            <a href="./financas.html" data-pagina="financas.html">
+                <img class="icone-lateral" src="./Financas.png" alt="">
+                <span class="menu-texto">Finanças</span>
             </a>
 
-            <a href="relatorios.html" class="ativo">
-                <span class="menu-icone">📊</span>
+            <a href="./relatorios.html" data-pagina="relatorios.html">
+                <img class="icone-lateral" src="./Relatorios.png" alt="">
                 <span class="menu-texto">Relatórios</span>
             </a>
 
-            <a href="notificacoes.html">
-                <span class="menu-icone">🔔</span>
-                <span class="menu-texto">Notificações</span>
+           
+
+            <a href="./agro-ia.html" data-pagina="agro-ia.html">
+                <img class="icone-lateral" src="./AgroIA.png" alt="">
+                <span class="menu-texto">Agro IA</span>
             </a>
 
-            <a href="perfil.html">
-                <span class="menu-icone">👤</span>
-                <span class="menu-texto">Meu perfil</span>
+            <a href="./ajustes.html" data-pagina="ajustes.html">
+                <img class="icone-lateral" src="./Ajustes.png" alt="">
+                <span class="menu-texto">Ajustes</span>
+            </a>
+
+            <a href="./perfil.html" data-pagina="perfil.html">
+                <img class="icone-lateral" src="./MeuPerfil.png" alt="">
+                <span class="menu-texto">Meu Perfil</span>
             </a>
 
         </nav>
@@ -782,13 +883,8 @@
 
 
         <div class="status-atualizacao">
-
             <span class="status-ponto" id="pontoStatus"></span>
-
-            <span id="ultimaAtualizacao">
-                Preparando relatórios...
-            </span>
-
+            <span id="ultimaAtualizacao">Preparando relatórios...</span>
         </div>
 
 
@@ -811,41 +907,34 @@
                         <span class="card-titulo">Animais cadastrados</span>
                         <div class="card-icone">🐄</div>
                     </div>
-
                     <div class="card-valor" id="totalAnimais">0</div>
                     <div class="card-descricao">Total do rebanho</div>
                 </div>
-
 
                 <div class="card">
                     <div class="card-topo">
                         <span class="card-titulo">Máquinas</span>
                         <div class="card-icone">🚜</div>
                     </div>
-
                     <div class="card-valor" id="totalMaquinas">0</div>
                     <div class="card-descricao">Equipamentos cadastrados</div>
                 </div>
-
 
                 <div class="card">
                     <div class="card-topo">
                         <span class="card-titulo">Produtos no estoque</span>
                         <div class="card-icone">📦</div>
                     </div>
-
                     <div class="card-valor" id="totalProdutos">0</div>
                     <div class="card-descricao">Tipos de produtos cadastrados</div>
                 </div>
-
 
                 <div class="card">
                     <div class="card-topo">
                         <span class="card-titulo">Lavouras</span>
                         <div class="card-icone">🌱</div>
                     </div>
-
-                    <div class="card-valor" id="lavourasTotal">0</div>
+                    <div class="card-valor" id="totalLavourasGeral">0</div>
                     <div class="card-descricao">Cultivos cadastrados</div>
                 </div>
 
@@ -890,7 +979,6 @@
                     </div>
 
                 </div>
-
 
                 <div class="painel">
 
@@ -1093,7 +1181,6 @@
 
             </div>
 
-
             <div class="grade-dupla" style="margin-top:15px;">
 
                 <div class="painel">
@@ -1123,9 +1210,9 @@
                                     </td>
                                 </tr>
                             </tbody>
-
                         </table>
                     </div>
+
                 </div>
 
             </div>
@@ -1149,7 +1236,7 @@
                         <span class="card-titulo">Total de lavouras</span>
                         <div class="card-icone">🌱</div>
                     </div>
-                    <div class="card-valor" id="lavourasTotal">0</div>
+                    <div class="card-valor" id="lavourasTotalDetalhe">0</div>
                     <div class="card-descricao">Cultivos cadastrados</div>
                 </div>
 
@@ -1198,27 +1285,20 @@
 
                 <div class="financeiro-card">
                     <span>Receitas totais</span>
-                    <strong class="receita" id="receitasTotais">
-                        R$ 0,00
-                    </strong>
+                    <strong class="receita" id="receitasTotais">R$ 0,00</strong>
                 </div>
 
                 <div class="financeiro-card">
                     <span>Despesas totais</span>
-                    <strong class="despesa" id="despesasTotais">
-                        R$ 0,00
-                    </strong>
+                    <strong class="despesa" id="despesasTotais">R$ 0,00</strong>
                 </div>
 
                 <div class="financeiro-card">
                     <span>Saldo geral</span>
-                    <strong class="saldo" id="saldoGeral">
-                        R$ 0,00
-                    </strong>
+                    <strong class="saldo" id="saldoGeral">R$ 0,00</strong>
                 </div>
 
             </div>
-
 
             <div class="grade-dupla" style="margin-top:15px;">
 
@@ -1248,23 +1328,19 @@
 
                 </div>
 
-
                 <div class="painel">
 
                     <h3>Receitas e despesas</h3>
 
                     <div id="graficoFinanceiro">
-
                         <div class="mensagem-vazia">
                             Carregando informações financeiras...
                         </div>
-
                     </div>
 
                 </div>
 
             </div>
-
 
             <div class="grade-dupla" style="margin-top:15px;">
 
@@ -1298,10 +1374,65 @@
 </div>
 
 
+<!-- MENU INFERIOR MOBILE -->
+
+<nav class="menu-mobile">
+
+    <a href="./principal.html" data-pagina="principal.html">
+        <svg viewBox="0 0 24 24">
+            <path d="m3 10 9-7 9 7"></path>
+            <path d="M5 9v12h14V9"></path>
+            <path d="M9 21v-7h6v7"></path>
+        </svg>
+        <span>Início</span>
+    </a>
+
+    <a href="./rebanho.html" data-pagina="rebanho.html">
+        <svg viewBox="0 0 24 24">
+            <path d="M5 8 3 5"></path>
+            <path d="m19 8 2-3"></path>
+            <path d="M5 8c0-2 3-3 7-3s7 1 7 3v7c0 3-3 5-7 5s-7-2-7-5z"></path>
+            <path d="M9 12h.01M15 12h.01"></path>
+            <path d="M10 16h4"></path>
+        </svg>
+        <span>Animais</span>
+    </a>
+
+    <a href="./fazenda.html" data-pagina="fazenda.html">
+        <svg viewBox="0 0 24 24">
+            <path d="M3 21V10l9-7 9 7v11"></path>
+            <path d="M8 21v-7h8v7"></path>
+            <path d="M3 10h18"></path>
+        </svg>
+        <span>Fazenda</span>
+    </a>
+
+    <a href="./lavoura.html" data-pagina="lavoura.html">
+        <svg viewBox="0 0 24 24">
+            <path d="M12 21V9"></path>
+            <path d="M12 14c-5 0-8-3-8-8 5 0 8 3 8 8Z"></path>
+            <path d="M12 17c0-5 3-8 8-8 0 5-3 8-8 8Z"></path>
+        </svg>
+        <span>Lavoura</span>
+    </a>
+
+    <a href="./financas.html" data-pagina="financas.html">
+        <svg viewBox="0 0 24 24">
+            <rect x="3" y="6" width="18" height="14" rx="2"></rect>
+            <path d="M3 10h18"></path>
+            <path d="M7 15h4"></path>
+            <path d="M16 3v6"></path>
+        </svg>
+        <span>Finanças</span>
+    </a>
+
+</nav>
+
+
 <!-- SUPABASE -->
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase.js"></script>
+<script src="./supabase.js"></script>
 
 
 <script>
@@ -1352,35 +1483,28 @@
     }
 
     function mostrarAviso(mensagem, tipo = "erro") {
-
         const aviso = elemento("avisoSistema");
 
         aviso.textContent = mensagem;
         aviso.className = `aviso ${tipo}`;
-
     }
 
     function ocultarAviso() {
-
         const aviso = elemento("avisoSistema");
 
         aviso.textContent = "";
         aviso.className = "aviso";
-
     }
 
     function normalizarTexto(valor) {
-
         return String(valor || "")
             .trim()
             .toLowerCase()
             .normalize("NFD")
             .replace(/[\u0300-\u036f]/g, "");
-
     }
 
     function escaparHTML(valor) {
-
         return String(valor ?? "").replace(/[&<>"']/g, caractere => ({
             "&": "&amp;",
             "<": "&lt;",
@@ -1388,6 +1512,30 @@
             '"': "&quot;",
             "'": "&#039;"
         })[caractere]);
+    }
+
+
+    // =====================================================
+    // MENU ATIVO
+    // =====================================================
+
+    function atualizarMenuAtivo() {
+
+        const paginaAtual = window.location.pathname
+            .split("/")
+            .pop()
+            .toLowerCase();
+
+        document.querySelectorAll("[data-pagina]").forEach(link => {
+
+            const paginaLink = link.dataset.pagina.toLowerCase();
+
+            link.classList.toggle(
+                "ativo",
+                paginaLink === paginaAtual
+            );
+
+        });
 
     }
 
@@ -1399,7 +1547,6 @@
     async function verificarUsuario() {
 
         if (!db) {
-
             mostrarAviso(
                 "Não foi possível conectar ao Supabase. Confira o arquivo supabase.js."
             );
@@ -1410,21 +1557,18 @@
         const { data, error } = await db.auth.getUser();
 
         if (error || !data.user) {
-
-            window.location.href = "login.html";
-
+            window.location.replace("./entrar.html");
             return false;
         }
 
         usuarioAtual = data.user;
 
         return true;
-
     }
 
 
     // =====================================================
-    // CARREGAMENTO INDIVIDUAL DOS MÓDULOS
+    // CONSULTA DAS TABELAS
     // =====================================================
 
     async function consultarTabela(nomeTabela) {
@@ -1453,12 +1597,11 @@
             dados: data || [],
             erro: null
         };
-
     }
 
 
     // =====================================================
-    // CARREGAR CONFIGURAÇÃO DA PROPRIEDADE
+    // CONFIGURAÇÃO DA PROPRIEDADE
     // =====================================================
 
     async function carregarConfiguracoes() {
@@ -1487,12 +1630,11 @@
             areaFazenda || "";
 
         return true;
-
     }
 
 
     // =====================================================
-    // ATUALIZAR TODOS OS DADOS
+    // ATUALIZAR RELATÓRIOS
     // =====================================================
 
     async function atualizarRelatorios() {
@@ -1508,24 +1650,13 @@
 
         try {
 
-            /*
-             * Cada tabela é consultada separadamente.
-             * Se um módulo apresentar erro, os demais
-             * ainda poderão carregar normalmente.
-             */
-
             const resultados = await Promise.all([
 
                 consultarTabela("animais"),
-
                 consultarTabela("lavouras"),
-
                 consultarTabela("maquinas"),
-
                 consultarTabela("estoque"),
-
                 consultarTabela("lancamentos_financeiros"),
-
                 carregarConfiguracoes()
 
             ]);
@@ -1590,28 +1721,21 @@
             botao.textContent = "↻ Atualizar";
 
         }
-
     }
 
 
     // =====================================================
-    // RENDERIZAR TODOS OS RELATÓRIOS
+    // RENDERIZAR RELATÓRIOS
     // =====================================================
 
     function renderizarRelatorios() {
 
         atualizarResumoGeral();
-
         atualizarRelatorioArea();
-
         atualizarRelatorioAnimais();
-
         atualizarRelatorioMaquinas();
-
         atualizarRelatorioEstoque();
-
         atualizarRelatorioLavouras();
-
         atualizarRelatorioFinanceiro();
 
     }
@@ -1624,12 +1748,9 @@
     function atualizarResumoGeral() {
 
         definirTexto("totalAnimais", animais.length);
-
         definirTexto("totalMaquinas", maquinas.length);
-
         definirTexto("totalProdutos", estoque.length);
-
-        definirTexto("lavourasTotal", lavouras.length);
+        definirTexto("totalLavourasGeral", lavouras.length);
 
     }
 
@@ -1691,11 +1812,17 @@
 
     async function salvarAreaFazenda() {
 
+        if (!usuarioAtual) return;
+
         const valor = Number(
             elemento("tamanhoFazenda").value
         );
 
-        if (!Number.isFinite(valor) || valor < 0) {
+        if (
+            !Number.isFinite(valor) ||
+            valor < 0 ||
+            elemento("tamanhoFazenda").value.trim() === ""
+        ) {
 
             alert("Informe uma área válida.");
 
@@ -1707,41 +1834,47 @@
         botao.disabled = true;
         botao.textContent = "Salvando...";
 
-        const { error } = await db
-            .from("configuracoes_relatorios")
-            .upsert(
-                {
-                    user_id: usuarioAtual.id,
-                    area_fazenda: valor,
-                    updated_at: new Date().toISOString()
-                },
-                {
-                    onConflict: "user_id"
-                }
+        try {
+
+            const { error } = await db
+                .from("configuracoes_relatorios")
+                .upsert(
+                    {
+                        user_id: usuarioAtual.id,
+                        area_fazenda: valor
+                    },
+                    {
+                        onConflict: "user_id"
+                    }
+                );
+
+            if (error) {
+                throw error;
+            }
+
+            areaFazenda = valor;
+
+            atualizarRelatorioArea();
+
+            mostrarAviso(
+                "Área da propriedade salva com sucesso!",
+                "sucesso"
             );
 
-        botao.disabled = false;
-        botao.textContent = "Salvar";
+        } catch (erro) {
 
-        if (error) {
-
-            console.error("Erro ao salvar área:", error);
+            console.error("Erro ao salvar área:", erro);
 
             mostrarAviso(
                 "Não foi possível salvar a área da fazenda. Verifique a tabela configuracoes_relatorios e suas permissões."
             );
 
-            return;
+        } finally {
+
+            botao.disabled = false;
+            botao.textContent = "Salvar";
+
         }
-
-        areaFazenda = valor;
-
-        atualizarRelatorioArea();
-
-        mostrarAviso(
-            "Área da propriedade salva com sucesso!",
-            "sucesso"
-        );
 
     }
 
@@ -1787,11 +1920,8 @@
         const outros = animais.length - machos - femeas;
 
         definirTexto("rebanhoTotal", animais.length);
-
         definirTexto("rebanhoMachos", machos);
-
         definirTexto("rebanhoFemeas", femeas);
-
         definirTexto("rebanhoOutros", outros);
 
     }
@@ -1811,7 +1941,6 @@
         maquinas.forEach(maquina => {
 
             const tipo = normalizarTexto(maquina.tipo);
-
             const status = normalizarTexto(maquina.status);
 
             if (tipo.includes("trator")) {
@@ -1843,7 +1972,6 @@
         });
 
         definirTexto("maquinasTotal", maquinas.length);
-
         definirTexto("maquinasTratores", tratores);
 
         definirTexto(
@@ -1851,20 +1979,9 @@
             maquinas.length - tratores
         );
 
-        definirTexto(
-            "maquinasDisponiveis",
-            disponiveis
-        );
-
-        definirTexto(
-            "maquinasManutencao",
-            manutencao
-        );
-
-        definirTexto(
-            "maquinasInativas",
-            inativas
-        );
+        definirTexto("maquinasDisponiveis", disponiveis);
+        definirTexto("maquinasManutencao", manutencao);
+        definirTexto("maquinasInativas", inativas);
 
     }
 
@@ -1880,19 +1997,12 @@
         let zerado = 0;
 
         const porUnidade = {};
-
         const produtosAlerta = [];
 
         estoque.forEach(produto => {
 
-            const quantidade = Number(
-                produto.quantidade || 0
-            );
-
-            const minimo = Number(
-                produto.minimo || 0
-            );
-
+            const quantidade = Number(produto.quantidade || 0);
+            const minimo = Number(produto.minimo || 0);
             const unidade = produto.unidade || "Não informada";
 
             unidades += quantidade;
@@ -1926,10 +2036,7 @@
 
         });
 
-        definirTexto(
-            "estoqueProdutos",
-            estoque.length
-        );
+        definirTexto("estoqueProdutos", estoque.length);
 
         definirTexto(
             "estoqueUnidades",
@@ -1937,11 +2044,9 @@
         );
 
         definirTexto("estoqueBaixo", baixo);
-
         definirTexto("estoqueZerado", zerado);
 
         renderizarUnidadesEstoque(porUnidade);
-
         renderizarAlertasEstoque(produtosAlerta);
 
     }
@@ -2021,7 +2126,6 @@
 
             return `
                 <tr>
-
                     <td>${escaparHTML(produto.nome)}</td>
 
                     <td>
@@ -2034,7 +2138,6 @@
                             ${produto.status}
                         </span>
                     </td>
-
                 </tr>
             `;
 
@@ -2077,20 +2180,9 @@
 
         });
 
-        definirTexto(
-            "lavourasTotal",
-            lavouras.length
-        );
-
-        definirTexto(
-            "lavourasAndamento",
-            andamento
-        );
-
-        definirTexto(
-            "lavourasColhidas",
-            colhidas
-        );
+        definirTexto("lavourasTotalDetalhe", lavouras.length);
+        definirTexto("lavourasAndamento", andamento);
+        definirTexto("lavourasColhidas", colhidas);
 
     }
 
@@ -2100,9 +2192,7 @@
     // =====================================================
 
     function obterTipoFinanceiro(lancamento) {
-
         return normalizarTexto(lancamento.tipo);
-
     }
 
 
@@ -2140,7 +2230,6 @@
         lancamentos.forEach(lancamento => {
 
             const valor = Number(lancamento.valor || 0);
-
             const tipo = obterTipoFinanceiro(lancamento);
 
             const categoria =
@@ -2170,8 +2259,7 @@
 
             } else if (
                 tipo === "despesa" ||
-                tipo === "saida" ||
-                tipo === "saída"
+                tipo === "saida"
             ) {
 
                 despesas += valor;
@@ -2194,53 +2282,24 @@
         });
 
         const saldo = receitas - despesas;
-
         const resultadoMes = receitasMes - despesasMes;
 
-        definirTexto(
-            "receitasTotais",
-            formatarMoeda(receitas)
-        );
+        definirTexto("receitasTotais", formatarMoeda(receitas));
+        definirTexto("despesasTotais", formatarMoeda(despesas));
+        definirTexto("saldoGeral", formatarMoeda(saldo));
 
-        definirTexto(
-            "despesasTotais",
-            formatarMoeda(despesas)
-        );
+        definirTexto("receitasMes", formatarMoeda(receitasMes));
+        definirTexto("despesasMes", formatarMoeda(despesasMes));
+        definirTexto("resultadoMes", formatarMoeda(resultadoMes));
 
-        definirTexto(
-            "saldoGeral",
-            formatarMoeda(saldo)
-        );
-
-        definirTexto(
-            "receitasMes",
-            formatarMoeda(receitasMes)
-        );
-
-        definirTexto(
-            "despesasMes",
-            formatarMoeda(despesasMes)
-        );
-
-        definirTexto(
-            "resultadoMes",
-            formatarMoeda(resultadoMes)
-        );
-
-        definirTexto(
-            "lancamentosTotal",
-            lancamentos.length
-        );
+        definirTexto("lancamentosTotal", lancamentos.length);
 
         elemento("resultadoMes").style.color =
             resultadoMes >= 0
                 ? "var(--verde)"
                 : "var(--vermelho)";
 
-        renderizarGraficoFinanceiro(
-            receitas,
-            despesas
-        );
+        renderizarGraficoFinanceiro(receitas, despesas);
 
         renderizarCategorias(
             "receitasCategorias",
@@ -2294,7 +2353,6 @@
                 </div>
 
             </div>
-
 
             <div class="barra-item">
 
@@ -2382,6 +2440,8 @@
     // =====================================================
 
     async function iniciarRelatorios() {
+
+        atualizarMenuAtivo();
 
         const autenticado = await verificarUsuario();
 

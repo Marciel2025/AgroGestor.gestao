@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#07852f">
+    <meta name="description" content="Agro IA - Inteligência e análise da propriedade rural.">
+
+    <title>Agro IA - AgroGestor+</title>
+
+    <!-- SUPABASE -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./supabase.js"></script>
+
+    <style>
+        :root {
+            --verde: #07852f;
+            --verde-escuro: #176321;
+            --verde-claro: #62ad3d;
+            --verde-fundo: #edf6e9;
+            --fundo: #f5f7f4;
+            --branco: #ffffff;
+            --texto: #26352a;
+            --cinza: #718076;
+            --borda: #e5ebe4;
+            --vermelho: #dc4545;
+            --amarelo: #e5a323;
+            --sombra: 0 4px 18px rgba(25, 65, 30, .06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: var(--fundo);
+            color: var(--texto);
+            min-height: 100vh;
+        }
+
+        button,
+        input {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        /* MENU LATERAL */
+
+        .menu-lateral {
+            width: 260px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: var(--branco);
+            border-right: 1px solid var(--borda);
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+            padding: 24px 17px;
+            transition: transform .3s ease;
+        }
+
+        .logo-menu {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .logo-menu img {
+            width: 155px;
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+        .titulo-menu {
+            font-size: 11px;
+            color: #9aa59b;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin: 0 0 13px 12px;
+        }
+
+        .links-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            overflow-y: auto;
+        }
+
+        .link-lateral {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 12px 13px;
+            border-radius: 10px;
+            color: #617066;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .link-lateral:hover {
+            background: var(--verde-fundo);
+            color: var(--verde);
+        }
+
+        .link-lateral.ativo {
+            background: var(--verde-fundo);
+            color: var(--verde);
+        }
+
+        .icone-lateral {
+            width: 21px;
+            height: 21px;
+            object-fit: contain;
+        }
+
+        .menu-rodape {
+            margin-top: auto;
+            border-top: 1px solid var(--borda);
+            padding-top: 17px;
+        }
+
+        /* CONTEÚDO */
+
+        .conteudo {
+            margin-left: 260px;
+            padding: 30px;
+            min-height: 100vh;
+            max-width: 1700px;
+        }
+
+        .topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 27px;
+            gap: 15px;
+        }
+
+        .topo h1 {
+            color: var(--verde-escuro);
+            font-size: 27px;
+            margin-bottom: 7px;
+        }
+
+        .topo p {
+            color: var(--cinza);
+            font-size: 14px;
+        }
+
+        .status-conexao {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            border: 1px solid var(--borda);
+            border-radius: 30px;
+            padding: 10px 15px;
+            font-size: 12px;
+            color: var(--cinza);
+        }
+
+        .bolinha-status {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--amarelo);
+        }
+
+        .bolinha-status.online {
+            background: var(--verde);
+        }
+
+        .bolinha-status.offline {
+            background: var(--vermelho);
+        }
+
+        .botao-menu {
+            display: none;
+            background: var(--verde);
+            color: white;
+            border: none;
+            padding: 10px 13px;
+            border-radius: 9px;
+        }
+
+        /* BANNER */
+
+        .banner {
+            background: linear-gradient(120deg, #075e26, #07852f, #62ad3d);
+            border-radius: 18px;
+            padding: 28px;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+            overflow: hidden;
+        }
+
+        .banner h2 {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .banner p {
+            font-size: 14px;
+            line-height: 1.6;
+            max-width: 600px;
+            opacity: .95;
+        }
+
+        .banner-icone {
+            font-size: 58px;
+            flex-shrink: 0;
+        }
+
+        /* CARDS */
+
+        .titulo-secao {
+            font-size: 17px;
+            color: var(--verde-escuro);
+            margin-bottom: 15px;
+        }
+
+        .indicadores {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 27px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid var(--borda);
+            border-radius: 15px;
+            padding: 19px;
+            box-shadow: var(--sombra);
+        }
+
+        .card-indicador {
+            min-height: 125px;
+        }
+
+        .card-topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 17px;
+        }
+
+        .card-icone {
+            width: 38px;
+            height: 38px;
+            background: var(--verde-fundo);
+            color: var(--verde);
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+        }
+
+        .card-indicador h3 {
+            font-size: 12px;
+            color: var(--cinza);
+            font-weight: 600;
+        }
+
+        .card-indicador strong {
+            font-size: 25px;
+            color: var(--verde-escuro);
+        }
+
+        .card-indicador small {
+            display: block;
+            margin-top: 5px;
+            color: var(--cinza);
+            font-size: 11px;
+        }
+
+        /* ÁREA PRINCIPAL */
+
+        .grade-principal {
+            display: grid;
+            grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
+            gap: 20px;
+            align-items: start;
+        }
+
+        /* CHAT */
+
+        .chat {
+            min-height: 490px;
+            display: flex;
+            flex-direction: column;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .chat-cabecalho {
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--borda);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .chat-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--verde-fundo);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .chat-cabecalho h3 {
+            color: var(--verde-escuro);
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .chat-cabecalho p {
+            color: var(--cinza);
+            font-size: 11px;
+        }
+
+        .chat-mensagens {
+            padding: 20px;
+            height: 330px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+            background: #fbfcfa;
+        }
+
+        .mensagem {
+            max-width: 85%;
+            padding: 12px 14px;
+            border-radius: 13px;
+            font-size: 13px;
+            line-height: 1.6;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .mensagem.bot {
+            background: white;
+            border: 1px solid var(--borda);
+            align-self: flex-start;
+        }
+
+        .mensagem.usuario {
+            background: var(--verde);
+            color: white;
+            align-self: flex-end;
+        }
+
+        .mensagem.erro {
+            border-color: #f1c4c4;
+            color: #a62e2e;
+        }
+
+        .chat-digitacao {
+            display: flex;
+            gap: 9px;
+            padding: 15px;
+            border-top: 1px solid var(--borda);
+        }
+
+        .chat-digitacao input {
+            flex: 1;
+            min-width: 0;
+            border: 1px solid var(--borda);
+            border-radius: 10px;
+            padding: 13px;
+            outline: none;
+            font-size: 13px;
+        }
+
+        .chat-digitacao input:focus {
+            border-color: var(--verde);
+        }
+
+        .botao-enviar {
+            border: none;
+            background: var(--verde);
+            color: white;
+            border-radius: 10px;
+            padding: 0 19px;
+            font-weight: bold;
+        }
+
+        .botao-enviar:hover {
+            background: var(--verde-escuro);
+        }
+
+        .sugestoes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            padding: 0 15px 15px;
+        }
+
+        .sugestao {
+            border: 1px solid #cfe4cd;
+            background: var(--verde-fundo);
+            color: var(--verde-escuro);
+            border-radius: 20px;
+            padding: 8px 11px;
+            font-size: 11px;
+        }
+
+        /* CLIMA */
+
+        .clima {
+            margin-bottom: 20px;
+        }
+
+        .clima-atual {
+            background: linear-gradient(135deg, #eaf5ff, #f7fbff);
+            border: 1px solid #dcebf8;
+            border-radius: 14px;
+            padding: 20px;
+        }
+
+        .clima-local {
+            color: #52718a;
+            font-size: 12px;
+            margin-bottom: 13px;
+        }
+
+        .temperatura {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .temperatura strong {
+            font-size: 39px;
+            color: #245a83;
+        }
+
+        .temperatura span {
+            font-size: 36px;
+        }
+
+        .clima-descricao {
+            color: #52718a;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .clima-detalhes {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-top: 17px;
+        }
+
+        .clima-detalhes div {
+            background: white;
+            border-radius: 9px;
+            padding: 11px;
+            color: #52718a;
+            font-size: 11px;
+        }
+
+        .clima-detalhes strong {
+            display: block;
+            color: #245a83;
+            font-size: 15px;
+            margin-top: 5px;
+        }
+
+        .previsao {
+            margin-top: 15px;
+        }
+
+        .dia-previsao {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 4px;
+            border-bottom: 1px solid var(--borda);
+            font-size: 12px;
+        }
+
+        .dia-previsao:last-child {
+            border-bottom: none;
+        }
+
+        /* RECOMENDAÇÕES */
+
+        .recomendacoes {
+            margin-top: 20px;
+        }
+
+        .recomendacao {
+            display: flex;
+            gap: 11px;
+            padding: 13px 0;
+            border-bottom: 1px solid var(--borda);
+        }
+
+        .recomendacao:last-child {
+            border-bottom: none;
+        }
+
+        .recomendacao-icone {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            background: var(--verde-fundo);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .recomendacao strong {
+            display: block;
+            font-size: 12px;
+            color: var(--verde-escuro);
+            margin-bottom: 5px;
+        }
+
+        .recomendacao p {
+            color: var(--cinza);
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .aviso-dados {
+            font-size: 11px;
+            color: var(--cinza);
+            line-height: 1.5;
+            margin-top: 13px;
+        }
+
+        .carregando {
+            color: var(--cinza);
+            font-size: 12px;
+        }
+
+        .overlay {
+            display: none;
+        }
+
+        /* RESPONSIVIDADE */
+
+        @media (min-width: 1400px) {
+            .menu-lateral {
+                width: 280px;
+            }
+
+            .conteudo {
+                margin-left: 280px;
+                padding: 38px;
+            }
+        }
+
+        @media (max-width: 1100px) {
+            .indicadores {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .grade-principal {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 999px) {
+            .menu-lateral {
+                transform: translateX(-100%);
+                width: 270px;
+            }
+
+            .menu-lateral.aberto {
+                transform: translateX(0);
+            }
+
+            .conteudo {
+                margin-left: 0;
+                padding: 22px;
+            }
+
+            .botao-menu {
+                display: block;
+            }
+
+            .overlay.ativo {
+                display: block;
+                position: fixed;
+                inset: 0;
+                background: rgba(0, 0, 0, .35);
+                z-index: 999;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .conteudo {
+                padding: 16px;
+            }
+
+            .topo {
+                align-items: flex-start;
+                flex-wrap: wrap;
+            }
+
+            .topo h1 {
+                font-size: 22px;
+            }
+
+            .status-conexao {
+                margin-left: auto;
+            }
+
+            .banner {
+                padding: 21px;
+            }
+
+            .banner h2 {
+                font-size: 20px;
+            }
+
+            .banner p {
+                font-size: 12px;
+            }
+
+            .banner-icone {
+                font-size: 40px;
+            }
+
+            .indicadores {
+                gap: 10px;
+            }
+
+            .card {
+                padding: 14px;
+            }
+
+            .card-indicador strong {
+                font-size: 21px;
+            }
+
+            .card-indicador {
+                min-height: 115px;
+            }
+
+            .chat-mensagens {
+                height: 340px;
+            }
+
+            .mensagem {
+                max-width: 94%;
+            }
+
+            .chat-digitacao {
+                padding: 10px;
+            }
+
+            .botao-enviar {
+                padding: 0 13px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .indicadores {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- MENU LATERAL -->
+
+    <aside class="menu-lateral" id="menuLateral">
+
+        <div class="logo-menu">
+            <img src="./AgroGestor.png" alt="AgroGestor+">
+        </div>
+
+        <p class="titulo-menu">Menu principal</p>
+
+        <nav class="links-menu">
+
+            <a href="./principal.html" class="link-lateral">
+                <img src="./Inicio.png" class="icone-lateral" alt="">
+                Início
+            </a>
+
+            <a href="./fazenda.html" class="link-lateral">
+                <img src="./Fazenda.png" class="icone-lateral" alt="">
+                Minha Fazenda
+            </a>
+
+            <a href="./rebanho.html" class="link-lateral">
+                <img src="./Animais.png" class="icone-lateral" alt="">
+                Rebanho
+            </a>
+
+            <a href="./lavoura.html" class="link-lateral">
+                <img src="./Lavouras.png" class="icone-lateral" alt="">
+                Lavouras
+            </a>
+
+            <a href="./maquinas.html" class="link-lateral">
+                <img src="./Maquinas.png" class="icone-lateral" alt="">
+                Máquinas
+            </a>
+
+            <a href="./estoque.html" class="link-lateral">
+                <img src="./Estoque.png" class="icone-lateral" alt="">
+                Estoque
+            </a>
+
+            <a href="./financas.html" class="link-lateral">
+                <img src="./Financas.png" class="icone-lateral" alt="">
+                Finanças
+            </a>
+
+            <a href="./relatorios.html" class="link-lateral">
+                <img src="./Relatorios.png" class="icone-lateral" alt="">
+                Relatórios
+            </a>
+
+            <a href="./agro-ia.html" class="link-lateral ativo">
+                <img src="./AgroIA.png" class="icone-lateral" alt="">
+                Agro IA
+            </a>
+
+        </nav>
+
+        <div class="menu-rodape">
+
+            <a href="./ajustes.html" class="link-lateral">
+                <img src="./Ajustes.png" class="icone-lateral" alt="">
+                Ajustes
+            </a>
+
+            <a href="./perfil.html" class="link-lateral">
+                <img src="./MeuPerfil.png" class="icone-lateral" alt="">
+                Meu Perfil
+            </a>
+
+        </div>
+
+    </aside>
+
+    <div class="overlay" id="overlay" onclick="fecharMenu()"></div>
+
+    <!-- CONTEÚDO -->
+
+    <main class="conteudo">
+
+        <header class="topo">
+
+            <div>
+                <button class="botao-menu" onclick="abrirMenu()">☰ Menu</button>
+
+                <h1>Agro IA</h1>
+
+                <p>Inteligência para ajudar na gestão da sua propriedade rural.</p>
+            </div>
+
+            <div class="status-conexao">
+                <span class="bolinha-status" id="bolinhaStatus"></span>
+                <span id="textoStatus">Conectando ao Supabase...</span>
+            </div>
+
+        </header>
+
+        <!-- BANNER -->
+
+        <section class="banner">
+
+            <div>
+                <h2>Olá! Eu sou a Agro IA 🌱</h2>
+
+                <p>
+                    Sou sua assistente de gestão rural. Posso consultar os indicadores
+                    disponíveis da sua propriedade, apresentar informações financeiras
+                    e ajudar você a interpretar os dados cadastrados no AgroGestor+.
+                </p>
+            </div>
+
+            <div class="banner-icone">🤖</div>
+
+        </section>
+
+        <!-- INDICADORES -->
+
+        <h2 class="titulo-secao">Resumo da propriedade</h2>
+
+        <section class="indicadores">
+
+            <article class="card card-indicador">
+
+                <div class="card-topo">
+                    <h3>Total de animais</h3>
+                    <div class="card-icone">🐄</div>
+                </div>
+
+                <strong id="totalAnimais">—</strong>
+                <small>Registros cadastrados</small>
+
+            </article>
+
+            <article class="card card-indicador">
+
+                <div class="card-topo">
+                    <h3>Lavouras cadastradas</h3>
+                    <div class="card-icone">🌱</div>
+                </div>
+
+                <strong id="totalLavouras">—</strong>
+                <small>Registros cadastrados</small>
+
+            </article>
+
+            <article class="card card-indicador">
+
+                <div class="card-topo">
+                    <h3>Receitas</h3>
+                    <div class="card-icone">📈</div>
+                </div>
+
+                <strong id="totalReceitas">—</strong>
+                <small>Total de receitas registradas</small>
+
+            </article>
+
+            <article class="card card-indicador">
+
+                <div class="card-topo">
+                    <h3>Saldo financeiro</h3>
+                    <div class="card-icone">💰</div>
+                </div>
+
+                <strong id="saldoFinanceiro">—</strong>
+                <small>Receitas menos despesas</small>
+
+            </article>
+
+        </section>
+
+        <!-- ÁREA PRINCIPAL -->
+
+        <section class="grade-principal">
+
+            <!-- CHAT -->
+
+            <div class="card chat">
+
+                <div class="chat-cabecalho">
+
+                    <div class="chat-avatar">🤖</div>
+
+                    <div>
+                        <h3>Converse com a Agro IA</h3>
+                        <p>Assistente de informações da propriedade</p>
+                    </div>
+
+                </div>
+
+                <div class="chat-mensagens" id="chatMensagens">
+
+                    <div class="mensagem bot">
+                        Olá! Sou a Agro IA. 🌱
+
+                        Já posso consultar os indicadores disponíveis da sua propriedade.
+
+                        Pergunte, por exemplo:
+                        • Quantos animais tenho?
+                        • Quantas lavouras estão cadastradas?
+                        • Qual é o meu saldo financeiro?
+                    </div>
+
+                </div>
+
+                <form class="chat-digitacao" id="formChat">
+
+                    <input
+                        type="text"
+                        id="perguntaChat"
+                        placeholder="Digite sua pergunta..."
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit" class="botao-enviar">
+                        Enviar
+                    </button>
+
+                </form>
+
+                <div class="sugestoes">
+
+                    <button class="sugestao" onclick="perguntarSugestao('Quantos animais tenho?')">
+                        Quantos animais tenho?
+                    </button>
+
+                    <button class="sugestao" onclick="perguntarSugestao('Como está minha situação financeira?')">
+                        Situação financeira
+                    </button>
+
+                    <button class="sugestao" onclick="perguntarSugestao('Quantas lavouras tenho?')">
+                        Minhas lavouras
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- COLUNA DIREITA -->
+
+            <div>
+
+                <!-- CLIMA -->
+
+                <section class="card clima">
+
+                    <h2 class="titulo-secao">🌤️ Clima da região</h2>
+
+                    <div class="clima-atual">
+
+                        <div class="clima-local" id="climaLocal">
+                            Consultando localização...
+                        </div>
+
+                        <div class="temperatura">
+
+                            <strong id="temperaturaAtual">--°</strong>
+
+                            <span id="iconeClima">🌤️</span>
+
+                        </div>
+
+                        <div class="clima-descricao" id="descricaoClima">
+                            Carregando informações meteorológicas...
+                        </div>
+
+                        <div class="clima-detalhes">
+
+                            <div>
+                                💧 Umidade
+                                <strong id="umidade">--%</strong>
+                            </div>
+
+                            <div>
+                                🌧️ Chuva
+                                <strong id="chanceChuva">--%</strong>
+                            </div>
+
+                            <div>
+                                💨 Vento
+                                <strong id="vento">-- km/h</strong>
+                            </div>
+
+                            <div>
+                                🌡️ Sensação
+                                <strong id="sensacao">--°</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="previsao" id="previsaoDias">
+
+                        <p class="carregando">
+                            Carregando previsão para os próximos dias...
+                        </p>
+
+                    </div>
+
+                    <p class="aviso-dados">
+                        Fonte meteorológica: Open-Meteo.
+                        A previsão é uma estimativa e pode sofrer alterações.
+                    </p>
+
+                </section>
+
+                <!-- RECOMENDAÇÕES -->
+
+                <section class="card recomendacoes">
+
+                    <h2 class="titulo-secao">💡 Análises da propriedade</h2>
+
+                    <div id="listaRecomendacoes">
+
+                        <p class="carregando">
+                            Aguardando carregamento dos dados...
+                        </p>
+
+                    </div>
+
+                    <p class="aviso-dados">
+                        As recomendações são baseadas nos dados disponíveis no sistema.
+                        Confirme informações importantes antes de tomar decisões.
+                    </p>
+
+                </section>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+
+        // ==========================================
+        // CONFIGURAÇÕES
+        // ==========================================
+
+        const db = window.agroSupabase;
+
+        let usuarioAtual = null;
+        let canalRealtimeAgroIA = null;
+
+        let carregamentoEmAndamento = false;
+
+        window.dadosAgroIA = {
+            animais: 0,
+            lavouras: 0,
+            receitas: 0,
+            despesas: 0,
+            saldo: 0,
+            erros: []
+        };
+
+
+        // ==========================================
+        // ELEMENTOS
+        // ==========================================
+
+        const elementos = {
+            animais: document.getElementById("totalAnimais"),
+            lavouras: document.getElementById("totalLavouras"),
+            receitas: document.getElementById("totalReceitas"),
+            saldo: document.getElementById("saldoFinanceiro"),
+            status: document.getElementById("textoStatus"),
+            bolinha: document.getElementById("bolinhaStatus"),
+            mensagens: document.getElementById("chatMensagens"),
+            pergunta: document.getElementById("perguntaChat"),
+            recomendacoes: document.getElementById("listaRecomendacoes")
+        };
+
+
+        // ==========================================
+        // FORMATAÇÃO
+        // ==========================================
+
+        function formatarMoeda(valor) {
+
+            return Number(valor || 0).toLocaleString("pt-BR", {
+                style: "currency",
+                currency: "BRL"
+            });
+
+        }
+
+
+        // ==========================================
+        // STATUS DA CONEXÃO
+        // ==========================================
+
+        function atualizarStatus(texto, estado) {
+
+            elementos.status.textContent = texto;
+
+            elementos.bolinha.className = "bolinha-status";
+
+            if (estado === "online") {
+                elementos.bolinha.classList.add("online");
+            }
+
+            if (estado === "offline") {
+                elementos.bolinha.classList.add("offline");
+            }
+
+        }
+
+
+        // ==========================================
+        // AUTENTICAÇÃO
+        // ==========================================
+
+        async function verificarUsuarioAgroIA() {
+
+            if (!db) {
+
+                atualizarStatus("Supabase não inicializado", "offline");
+
+                throw new Error("O arquivo supabase.js não inicializou o Supabase.");
+
+            }
+
+            const { data, error } = await db.auth.getUser();
+
+            if (error || !data.user) {
+
+                window.location.href = "./entrar.html";
+
+                return false;
+
+            }
+
+            usuarioAtual = data.user;
+
+            return true;
+
+        }
+
+
+        // ==========================================
+        // CARREGAR ANIMAIS
+        // ==========================================
+
+        async function carregarTotalAnimais() {
+
+            const { count, error } = await db
+                .from("animais")
+                .select("id", {
+                    count: "exact",
+                    head: true
+                })
+                .eq("user_id", usuarioAtual.id);
+
+            if (error) throw error;
+
+            window.dadosAgroIA.animais = count ?? 0;
+
+        }
+
+
+        // ==========================================
+        // CARREGAR LAVOURAS
+        // ==========================================
+
+        async function carregarTotalLavouras() {
+
+            const { count, error } = await db
+                .from("lavouras")
+                .select("id", {
+                    count: "exact",
+                    head: true
+                })
+                .eq("user_id", usuarioAtual.id);
+
+            if (error) throw error;
+
+            window.dadosAgroIA.lavouras = count ?? 0;
+
+        }
+
+
+        // ==========================================
+        // CARREGAR FINANÇAS
+        // ==========================================
+
+        async function carregarDadosFinanceiros() {
+
+            const { data, error } = await db
+                .from("lancamentos_financeiros")
+                .select("valor, tipo")
+                .eq("user_id", usuarioAtual.id);
+
+            if (error) throw error;
+
+            let receitas = 0;
+            let despesas = 0;
+
+            (data || []).forEach(lancamento => {
+
+                const valor = Number(lancamento.valor) || 0;
+
+                const tipo = String(lancamento.tipo || "")
+                    .trim()
+                    .toLowerCase();
+
+                if (tipo === "receita") {
+                    receitas += valor;
+                }
+
+                if (tipo === "despesa") {
+                    despesas += valor;
+                }
+
+            });
+
+            window.dadosAgroIA.receitas = receitas;
+            window.dadosAgroIA.despesas = despesas;
+            window.dadosAgroIA.saldo = receitas - despesas;
+
+        }
+
+
+        // ==========================================
+        // ATUALIZAR INDICADORES
+        // ==========================================
+
+        function atualizarIndicadores() {
+
+            const dados = window.dadosAgroIA;
+
+            elementos.animais.textContent = dados.animais;
+
+            elementos.lavouras.textContent = dados.lavouras;
+
+            elementos.receitas.textContent =
+                formatarMoeda(dados.receitas);
+
+            elementos.saldo.textContent =
+                formatarMoeda(dados.saldo);
+
+            atualizarRecomendacoes();
+
+        }
+
+
+        // ==========================================
+        // CARREGAR TODOS OS DADOS
+        // ==========================================
+
+        async function carregarDadosPropriedade() {
+
+            if (!usuarioAtual || carregamentoEmAndamento) return;
+
+            carregamentoEmAndamento = true;
+
+            window.dadosAgroIA.erros = [];
+
+            atualizarStatus("Atualizando informações...", "");
+
+            try {
+
+                const consultas = [
+                    {
+                        nome: "animais",
+                        funcao: carregarTotalAnimais
+                    },
+                    {
+                        nome: "lavouras",
+                        funcao: carregarTotalLavouras
+                    },
+                    {
+                        nome: "finanças",
+                        funcao: carregarDadosFinanceiros
+                    }
+                ];
+
+                const resultados = await Promise.allSettled(
+                    consultas.map(item => item.funcao())
+                );
+
+                resultados.forEach((resultado, indice) => {
+
+                    if (resultado.status === "rejected") {
+
+                        window.dadosAgroIA.erros.push(
+                            consultas[indice].nome
+                        );
+
+                        console.error(
+                            "Erro ao carregar " + consultas[indice].nome,
+                            resultado.reason
+                        );
+
+                    }
+
+                });
+
+                atualizarIndicadores();
+
+                if (window.dadosAgroIA.erros.length > 0) {
+
+                    atualizarStatus(
+                        "Alguns dados não foram carregados",
+                        "offline"
+                    );
+
+                } else {
+
+                    atualizarStatus("Dados sincronizados", "online");
+
+                }
+
+            } catch (erro) {
+
+                console.error("Erro geral:", erro);
+
+                atualizarStatus("Falha ao consultar os dados", "offline");
+
+            } finally {
+
+                carregamentoEmAndamento = false;
+
+            }
+
+        }
+
+
+        // ==========================================
+        // SUPABASE REALTIME
+        // ==========================================
+
+        function configurarRealtimeAgroIA() {
+
+            if (!usuarioAtual || !db) return;
+
+            if (canalRealtimeAgroIA) {
+
+                db.removeChannel(canalRealtimeAgroIA);
+
+                canalRealtimeAgroIA = null;
+
+            }
+
+            canalRealtimeAgroIA = db
+                .channel("agro-ia-" + usuarioAtual.id)
+
+                .on(
+                    "postgres_changes",
+                    {
+                        event: "*",
+                        schema: "public",
+                        table: "animais",
+                        filter: "user_id=eq." + usuarioAtual.id
+                    },
+                    () => carregarDadosPropriedade()
+                )
+
+                .on(
+                    "postgres_changes",
+                    {
+                        event: "*",
+                        schema: "public",
+                        table: "lavouras",
+                        filter: "user_id=eq." + usuarioAtual.id
+                    },
+                    () => carregarDadosPropriedade()
+                )
+
+                .on(
+                    "postgres_changes",
+                    {
+                        event: "*",
+                        schema: "public",
+                        table: "lancamentos_financeiros",
+                        filter: "user_id=eq." + usuarioAtual.id
+                    },
+                    () => carregarDadosPropriedade()
+                )
+
+                .subscribe(status => {
+
+                    console.log("Realtime Agro IA:", status);
+
+                    if (status === "SUBSCRIBED") {
+
+                        atualizarStatus("Sincronização em tempo real ativa", "online");
+
+                    }
+
+                    if (
+                        status === "CHANNEL_ERROR" ||
+                        status === "TIMED_OUT"
+                    ) {
+
+                        atualizarStatus("Tempo real indisponível", "offline");
+
+                    }
+
+                });
+
+        }
+
+
+        // ==========================================
+        // RECOMENDAÇÕES
+        // ==========================================
+
+        function atualizarRecomendacoes() {
+
+            const dados = window.dadosAgroIA;
+
+            let html = "";
+
+            if (dados.animais === 0) {
+
+                html += `
+                    <div class="recomendacao">
+                        <div class="recomendacao-icone">🐄</div>
+                        <div>
+                            <strong>Rebanho ainda não cadastrado</strong>
+                            <p>Cadastre os animais da propriedade para acompanhar o rebanho.</p>
+                        </div>
+                    </div>
+                `;
+
+            } else {
+
+                html += `
+                    <div class="recomendacao">
+                        <div class="recomendacao-icone">🐄</div>
+                        <div>
+                            <strong>Rebanho cadastrado</strong>
+                            <p>Sua propriedade possui ${dados.animais} registro(s) de animais.</p>
+                        </div>
+                    </div>
+                `;
+
+            }
+
+            if (dados.lavouras === 0) {
+
+                html += `
+                    <div class="recomendacao">
+                        <div class="recomendacao-icone">🌱</div>
+                        <div>
+                            <strong>Nenhuma lavoura cadastrada</strong>
+                            <p>Adicione suas lavouras para acompanhar a produção agrícola.</p>
+                        </div>
+                    </div>
+                `;
+
+            } else {
+
+                html += `
+                    <div class="recomendacao">
+                        <div class="recomendacao-icone">🌾</div>
+                        <div>
+                            <strong>Produção agrícola registrada</strong>
+                            <p>Foram encontrados ${dados.lavouras} registro(s) de lavouras.</p>
+                        </div>
+                    </div>
+                `;
+
+            }
+
+            if (dados.saldo < 0) {
+
+                html += `
+                    <div class="recomendacao">
+                        <div class="recomendacao-icone">⚠️</div>
+                        <div>
+                            <strong>Saldo financeiro negativo</strong>
+                            <p>As despesas registradas superam as receitas. Confira seus lançamentos.</p>
+                        </div>
+                    </div>
+                `;
+
+            } else {
+
+                html += `
+                    <div class="recomendacao">
+                        <div class="recomendacao-icone">💰</div>
+                        <div>
+                            <strong>Resumo financeiro</strong>
+                            <p>O saldo dos lançamentos registrados é ${formatarMoeda(dados.saldo)}.</p>
+                        </div>
+                    </div>
+                `;
+
+            }
+
+            if (dados.erros.length > 0) {
+
+                html += `
+                    <div class="recomendacao">
+                        <div class="recomendacao-icone">⚠️</div>
+                        <div>
+                            <strong>Dados incompletos</strong>
+                            <p>Não foi possível consultar: ${dados.erros.join(", ")}. Verifique as permissões do Supabase.</p>
+                        </div>
+                    </div>
+                `;
+
+            }
+
+            elementos.recomendacoes.innerHTML = html;
+
+        }
+
+
+        // ==========================================
+        // CHAT - RESPOSTAS COM DADOS REAIS
+        // ==========================================
+
+        function adicionarMensagem(texto, tipo = "bot") {
+
+            const mensagem = document.createElement("div");
+
+            mensagem.className = "mensagem " + tipo;
+
+            mensagem.textContent = texto;
+
+            elementos.mensagens.appendChild(mensagem);
+
+            elementos.mensagens.scrollTop =
+                elementos.mensagens.scrollHeight;
+
+        }
+
+
+        function responderPergunta(pergunta) {
+
+            const texto = pergunta.toLowerCase().normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "");
+
+            const dados = window.dadosAgroIA;
+
+            if (dados.erros.length > 0) {
+
+                return "Algumas informações não puderam ser consultadas: " +
+                    dados.erros.join(", ") +
+                    ". Verifique a conexão e as permissões do Supabase.";
+
+            }
+
+            if (
+                texto.includes("animal") ||
+                texto.includes("rebanho") ||
+                texto.includes("gado")
+            ) {
+
+                return "De acordo com os dados cadastrados no AgroGestor+, sua propriedade possui " +
+                    dados.animais +
+                    " animal(is) registrado(s) na tabela de rebanho.";
+
+            }
+
+            if (
+                texto.includes("lavoura") ||
+                texto.includes("plantacao") ||
+                texto.includes("plantio")
+            ) {
+
+                return "Sua propriedade possui " +
+                    dados.lavouras +
+                    " registro(s) de lavouras cadastradas no sistema.";
+
+            }
+
+            if (
+                texto.includes("saldo") ||
+                texto.includes("financeir") ||
+                texto.includes("dinheiro")
+            ) {
+
+                return "Resumo financeiro da propriedade:\n\n" +
+                    "Receitas: " + formatarMoeda(dados.receitas) + "\n" +
+                    "Despesas: " + formatarMoeda(dados.despesas) + "\n" +
+                    "Saldo: " + formatarMoeda(dados.saldo) +
+                    "\n\nEsses valores consideram os lançamentos retornados pelo banco de dados.";
+
+            }
+
+            if (
+                texto.includes("receita") ||
+                texto.includes("faturamento")
+            ) {
+
+                return "O total de receitas registradas é " +
+                    formatarMoeda(dados.receitas) + ".";
+
+            }
+
+            if (texto.includes("despesa") || texto.includes("gasto")) {
+
+                return "O total de despesas registradas é " +
+                    formatarMoeda(dados.despesas) + ".";
+
+            }
+
+            if (
+                texto.includes("resumo") ||
+                texto.includes("propriedade") ||
+                texto.includes("fazenda")
+            ) {
+
+                return "Aqui está o resumo dos dados disponíveis da sua propriedade:\n\n" +
+                    "Animais: " + dados.animais + "\n" +
+                    "Lavouras: " + dados.lavouras + "\n" +
+                    "Receitas: " + formatarMoeda(dados.receitas) + "\n" +
+                    "Despesas: " + formatarMoeda(dados.despesas) + "\n" +
+                    "Saldo: " + formatarMoeda(dados.saldo);
+
+            }
+
+            return "Posso consultar os dados disponíveis de animais, lavouras e finanças. " +
+                "Experimente perguntar: quantos animais tenho, quantas lavouras existem ou qual é meu saldo financeiro.";
+
+        }
+
+
+        function enviarPergunta(pergunta) {
+
+            const texto = pergunta.trim();
+
+            if (!texto) return;
+
+            adicionarMensagem(texto, "usuario");
+
+            const resposta = responderPergunta(texto);
+
+            setTimeout(() => {
+
+                adicionarMensagem(resposta, "bot");
+
+            }, 350);
+
+        }
+
+
+        document.getElementById("formChat").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            const pergunta = elementos.pergunta.value;
+
+            enviarPergunta(pergunta);
+
+            elementos.pergunta.value = "";
+
+        });
+
+
+        function perguntarSugestao(pergunta) {
+
+            enviarPergunta(pergunta);
+
+        }
+
+
+        // ==========================================
+        // CLIMA - OPEN-METEO
+        // ==========================================
+
+        function interpretarClima(codigo) {
+
+            if (codigo === 0) return ["Céu limpo", "☀️"];
+
+            if ([1, 2].includes(codigo)) return ["Parcialmente nublado", "🌤️"];
+
+            if (codigo === 3) return ["Nublado", "☁️"];
+
+            if ([45, 48].includes(codigo)) return ["Neblina", "🌫️"];
+
+            if ([51, 53, 55, 56, 57].includes(codigo)) return ["Garoa", "🌦️"];
+
+            if ([61, 63, 65, 66, 67].includes(codigo)) return ["Chuva", "🌧️"];
+
+            if ([71, 73, 75, 77].includes(codigo)) return ["Neve", "❄️"];
+
+            if ([80, 81, 82].includes(codigo)) return ["Pancadas de chuva", "🌧️"];
+
+            if ([95, 96, 99].includes(codigo)) return ["Tempestade", "⛈️"];
+
+            return ["Condição variável", "🌤️"];
+
+        }
+
+
+        async function carregarClima(latitude, longitude, local) {
+
+            try {
+
+                const url =
+                    "https://api.open-meteo.com/v1/forecast" +
+                    "?latitude=" + latitude +
+                    "&longitude=" + longitude +
+                    "&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m" +
+                    "&hourly=precipitation_probability" +
+                    "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
+                    "&timezone=auto&forecast_days=5";
+
+                const resposta = await fetch(url);
+
+                if (!resposta.ok) {
+                    throw new Error("Não foi possível consultar o clima.");
+                }
+
+                const dados = await resposta.json();
+
+                const atual = dados.current;
+
+                const clima = interpretarClima(atual.weather_code);
+
+                document.getElementById("climaLocal").textContent =
+                    "📍 " + local;
+
+                document.getElementById("temperaturaAtual").textContent =
+                    Math.round(atual.temperature_2m) + "°C";
+
+                document.getElementById("iconeClima").textContent =
+                    clima[1];
+
+                document.getElementById("descricaoClima").textContent =
+                    clima[0];
+
+                document.getElementById("umidade").textContent =
+                    atual.relative_humidity_2m + "%";
+
+                const chance = dados.hourly.precipitation_probability[0];
+
+                document.getElementById("chanceChuva").textContent =
+                    chance + "%";
+
+                document.getElementById("vento").textContent =
+                    atual.wind_speed_10m + " km/h";
+
+                document.getElementById("sensacao").textContent =
+                    Math.round(atual.apparent_temperature) + "°C";
+
+                const previsao = document.getElementById("previsaoDias");
+
+                previsao.innerHTML = "";
+
+                dados.daily.time.forEach((data, indice) => {
+
+                    const climaDia = interpretarClima(
+                        dados.daily.weather_code[indice]
+                    );
+
+                    const dia = new Date(data + "T12:00:00");
+
+                    const nomeDia = dia.toLocaleDateString("pt-BR", {
+                        weekday: "short",
+                        day: "2-digit",
+                        month: "2-digit"
+                    });
+
+                    const item = document.createElement("div");
+
+                    item.className = "dia-previsao";
+
+                    const esquerda = document.createElement("span");
+                    esquerda.textContent = nomeDia;
+
+                    const centro = document.createElement("span");
+                    centro.textContent = climaDia[1] + " " + climaDia[0];
+
+                    const direita = document.createElement("strong");
+
+                    direita.textContent =
+                        Math.round(dados.daily.temperature_2m_max[indice]) +
+                        "° / " +
+                        Math.round(dados.daily.temperature_2m_min[indice]) +
+                        "°";
+
+                    item.append(esquerda, centro, direita);
+
+                    previsao.appendChild(item);
+
+                });
+
+            } catch (erro) {
+
+                console.error("Erro ao carregar clima:", erro);
+
+                document.getElementById("climaLocal").textContent =
+                    "Clima indisponível";
+
+                document.getElementById("descricaoClima").textContent =
+                    "Não foi possível carregar a previsão meteorológica.";
+
+                document.getElementById("previsaoDias").textContent =
+                    "Tente novamente mais tarde.";
+
+            }
+
+        }
+
+
+        async function iniciarClima() {
+
+            const latitudePadrao = -8.2167;
+            const longitudePadrao = -41.0833;
+
+            const localPadrao = "Acauã - PI";
+
+            if (!navigator.geolocation) {
+
+                carregarClima(
+                    latitudePadrao,
+                    longitudePadrao,
+                    localPadrao
+                );
+
+                return;
+
+            }
+
+            navigator.geolocation.getCurrentPosition(
+
+                position => {
+
+                    carregarClima(
+                        position.coords.latitude,
+                        position.coords.longitude,
+                        "Localização aproximada da fazenda"
+                    );
+
+                },
+
+                () => {
+
+                    carregarClima(
+                        latitudePadrao,
+                        longitudePadrao,
+                        localPadrao
+                    );
+
+                },
+
+                {
+                    enableHighAccuracy: false,
+                    timeout: 8000,
+                    maximumAge: 600000
+                }
+
+            );
+
+        }
+
+
+        // ==========================================
+        // MENU MOBILE
+        // ==========================================
+
+        function abrirMenu() {
+
+            document.getElementById("menuLateral")
+                .classList.add("aberto");
+
+            document.getElementById("overlay")
+                .classList.add("ativo");
+
+        }
+
+
+        function fecharMenu() {
+
+            document.getElementById("menuLateral")
+                .classList.remove("aberto");
+
+            document.getElementById("overlay")
+                .classList.remove("ativo");
+
+        }
+
+
+        // ==========================================
+        // INICIALIZAÇÃO
+        // ==========================================
+
+        async function iniciarAgroIA() {
+
+            try {
+
+                const autenticado = await verificarUsuarioAgroIA();
+
+                if (!autenticado) return;
+
+                await carregarDadosPropriedade();
+
+                configurarRealtimeAgroIA();
+
+                iniciarClima();
+
+            } catch (erro) {
+
+                console.error("Erro ao iniciar Agro IA:", erro);
+
+                atualizarStatus("Erro na inicialização", "offline");
+
+            }
+
+        }
+
+
+        iniciarAgroIA();
+
+    </script>
+
+</body>
+
+</html>

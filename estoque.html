@@ -2,1240 +2,1748 @@
 <html lang="pt-BR">
 
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Estoque - AgroGestor+</title>
+    <title>Estoque - AgroGestor+</title>
 
-<style>
+    <style>
+        :root {
+            --verde-principal: #07852f;
+            --verde-escuro: #176321;
+            --verde-claro: #62ad3d;
+            --verde-fundo: #eaf5e9;
+            --fundo: #f5f7f5;
+            --branco: #ffffff;
+            --cinza: #666;
+            --cinza-claro: #888;
+            --borda: #e5eae5;
+            --vermelho: #c62828;
+            --laranja: #946000;
+            --largura-menu: 245px;
+        }
 
-:root {
-    --verde-principal: #07852f;
-    --verde-escuro: #176321;
-    --verde-claro: #62ad3d;
-    --fundo: #f8f9fb;
-    --branco: #ffffff;
-    --cinza: #666;
-    --borda: #e5e5e5;
-}
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
-}
+        body {
+            background: var(--fundo);
+            color: #222;
+            min-height: 100vh;
+        }
 
-body {
-    background: var(--fundo);
-    color: #222;
-}
+        button,
+        input,
+        select,
+        textarea {
+            font: inherit;
+        }
 
-.container {
-    max-width: 430px;
-    min-height: 100vh;
-    margin: auto;
-    padding-bottom: 95px;
-}
+        button {
+            cursor: pointer;
+        }
 
-header {
-    background: var(--verde-principal);
-    color: white;
-    padding: 25px 20px;
-    border-radius: 0 0 22px 22px;
-}
+        /* ==============================
+           MENU LATERAL - COMPUTADOR
+        ============================== */
 
-header h1 {
-    font-size: 23px;
-    margin-bottom: 6px;
-}
+        .navegacao {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--largura-menu);
+            height: 100vh;
+            background: var(--branco);
+            border-right: 1px solid var(--borda);
+            display: flex;
+            flex-direction: column;
+            padding: 22px 15px 18px;
+            z-index: 200;
+            overflow-y: auto;
+        }
 
-header p {
-    font-size: 13px;
-    opacity: .9;
-}
+        .marca {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 8px 24px;
+            border-bottom: 1px solid var(--borda);
+        }
 
-.conteudo {
-    padding: 18px;
-}
+        .marca img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+        }
 
-.resumo {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 22px;
-}
+        .marca-texto {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
 
-.card-resumo {
-    background: white;
-    border-radius: 14px;
-    padding: 16px;
-    box-shadow: 0 2px 8px #0000000a;
-}
+        .marca-texto strong {
+            color: var(--verde-escuro);
+            font-size: 19px;
+        }
 
-.card-resumo span {
-    display: block;
-    color: var(--cinza);
-    font-size: 12px;
-    margin-bottom: 9px;
-}
+        .marca-texto span {
+            color: var(--cinza);
+            font-size: 11px;
+        }
 
-.card-resumo strong {
-    color: var(--verde-principal);
-    font-size: 22px;
-}
+        .titulo-menu {
+            color: #999;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 24px 12px 12px;
+        }
 
-.secao-titulo {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin: 20px 0 14px;
-}
+        .links-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
 
-.secao-titulo h2 {
-    font-size: 18px;
-}
+        .link-lateral {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 12px;
+            min-height: 46px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #626b62;
+            font-size: 13px;
+            font-weight: 600;
+            transition: .2s;
+        }
 
-.formulario,
-.produto-card {
-    background: white;
-    padding: 17px;
-    border-radius: 15px;
-    box-shadow: 0 2px 8px #0000000a;
-    margin-bottom: 16px;
-}
+        .link-lateral:hover {
+            background: #f1f7f0;
+            color: var(--verde-escuro);
+        }
 
-.campo {
-    margin-bottom: 14px;
-}
+        .link-lateral.ativo {
+            background: var(--verde-fundo);
+            color: var(--verde-escuro);
+            font-weight: bold;
+        }
 
-.campo label {
-    display: block;
-    font-size: 13px;
-    font-weight: bold;
-    margin-bottom: 7px;
-}
+        .icone-lateral {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
 
-.campo input,
-.campo select,
-.campo textarea {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid var(--borda);
-    border-radius: 9px;
-    font-size: 14px;
-    outline: none;
-    background: white;
-}
+        .menu-rodape {
+            margin-top: auto;
+            padding: 18px 10px 0;
+            border-top: 1px solid var(--borda);
+            color: #999;
+            font-size: 11px;
+            text-align: center;
+        }
 
-.campo input:focus,
-.campo select:focus,
-.campo textarea:focus {
-    border-color: var(--verde-principal);
-}
+        /* ==============================
+           ÁREA PRINCIPAL
+        ============================== */
 
-.campo textarea {
-    resize: vertical;
-    min-height: 70px;
-}
+        .layout-principal {
+            margin-left: var(--largura-menu);
+            min-height: 100vh;
+            padding: 28px;
+        }
 
-.btn-principal {
-    width: 100%;
-    padding: 14px;
-    border: none;
-    border-radius: 10px;
-    background: var(--verde-principal);
-    color: white;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-}
+        .container {
+            width: 100%;
+            max-width: 1250px;
+            margin: 0 auto;
+            padding-bottom: 30px;
+        }
 
-.btn-principal:disabled {
-    opacity: .6;
-    cursor: not-allowed;
-}
+        header {
+            background: linear-gradient(
+                120deg,
+                var(--verde-principal),
+                var(--verde-escuro)
+            );
+            color: white;
+            padding: 27px 30px;
+            border-radius: 18px;
+            margin-bottom: 24px;
+            box-shadow: 0 5px 16px #1763211a;
+        }
 
-.produto-card h3 {
-    color: var(--verde-escuro);
-    font-size: 17px;
-    margin-bottom: 10px;
-}
+        header h1 {
+            font-size: 26px;
+            margin-bottom: 7px;
+        }
 
-.produto-info {
-    font-size: 13px;
-    color: #555;
-    line-height: 1.8;
-    overflow-wrap: anywhere;
-}
+        header p {
+            font-size: 14px;
+            opacity: .92;
+        }
 
-.status {
-    display: inline-block;
-    padding: 5px 9px;
-    border-radius: 20px;
-    font-size: 11px;
-    font-weight: bold;
-    margin-top: 9px;
-}
+        .conteudo {
+            width: 100%;
+        }
 
-.status-ok {
-    background: #e2f5e6;
-    color: #176321;
-}
+        /* ==============================
+           MENSAGENS
+        ============================== */
 
-.status-baixo {
-    background: #fff1d6;
-    color: #946000;
-}
+        .mensagem {
+            display: none;
+            padding: 13px 16px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
 
-.status-zerado {
-    background: #ffe9e9;
-    color: #c62828;
-}
+        .mensagem.sucesso {
+            display: block;
+            background: #e2f5e6;
+            color: var(--verde-escuro);
+            border: 1px solid #c8e9ce;
+        }
 
-.acoes {
-    display: flex;
-    gap: 8px;
-    margin-top: 14px;
-}
+        .mensagem.erro {
+            display: block;
+            background: #ffe9e9;
+            color: var(--vermelho);
+            border: 1px solid #ffd0d0;
+        }
 
-.btn-editar,
-.btn-excluir,
-.btn-entrada,
-.btn-saida {
-    flex: 1;
-    border: none;
-    padding: 10px 5px;
-    border-radius: 8px;
-    font-weight: bold;
-    cursor: pointer;
-    font-size: 12px;
-}
+        /* ==============================
+           RESUMO
+        ============================== */
 
-.btn-editar {
-    background: #e8f3e9;
-    color: var(--verde-escuro);
-}
+        .resumo {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 15px;
+            margin-bottom: 28px;
+        }
 
-.btn-excluir {
-    background: #ffe9e9;
-    color: #c62828;
-}
+        .card-resumo {
+            background: white;
+            border: 1px solid var(--borda);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 3px 12px #00000006;
+            transition: .2s;
+        }
 
-.btn-entrada {
-    background: #e2f5e6;
-    color: #176321;
-}
+        .card-resumo:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px #0000000b;
+        }
 
-.btn-saida {
-    background: #fff1d6;
-    color: #946000;
-}
+        .card-resumo span {
+            display: block;
+            color: var(--cinza);
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
 
-.vazio {
-    text-align: center;
-    padding: 25px 10px;
-    color: #888;
-    font-size: 14px;
-    background: white;
-    border-radius: 14px;
-}
+        .card-resumo strong {
+            color: var(--verde-principal);
+            font-size: 26px;
+        }
 
-.filtro {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid var(--borda);
-    border-radius: 9px;
-    background: white;
-    margin-bottom: 14px;
-    font-size: 14px;
-}
+        /* ==============================
+           TÍTULOS DE SEÇÃO
+        ============================== */
 
-.mensagem {
-    display: none;
-    padding: 12px;
-    border-radius: 9px;
-    margin-bottom: 15px;
-    font-size: 13px;
-}
+        .secao-titulo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 25px 0 15px;
+        }
 
-.mensagem.sucesso {
-    display: block;
-    background: #e2f5e6;
-    color: #176321;
-}
+        .secao-titulo h2 {
+            font-size: 19px;
+            color: #263326;
+        }
 
-.mensagem.erro {
-    display: block;
-    background: #ffe9e9;
-    color: #c62828;
-}
+        /* ==============================
+           FORMULÁRIO
+        ============================== */
 
-.carregando {
-    text-align: center;
-    padding: 20px;
-    color: #777;
-    font-size: 14px;
-}
+        .formulario,
+        .produto-card {
+            background: white;
+            padding: 22px;
+            border-radius: 15px;
+            border: 1px solid var(--borda);
+            box-shadow: 0 3px 12px #00000006;
+            margin-bottom: 18px;
+        }
 
-/* MENU INFERIOR */
+        .formulario {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
 
-.menu-inferior {
-    position: fixed;
-    bottom: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100%;
-    max-width: 430px;
-    height: 68px;
-    background: white;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    box-shadow: 0 -2px 12px #00000012;
-    border-radius: 16px 16px 0 0;
-    z-index: 100;
-}
+        .campo {
+            margin-bottom: 0;
+            min-width: 0;
+        }
 
-.menu-item {
-    text-decoration: none;
-    color: #777;
-    font-size: 10px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
-    flex: 1;
-}
+        .campo label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #414b41;
+        }
 
-.menu-item span {
-    font-size: 21px;
-}
+        .campo input,
+        .campo select,
+        .campo textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid var(--borda);
+            border-radius: 9px;
+            font-size: 14px;
+            outline: none;
+            background: white;
+            color: #333;
+            transition: .2s;
+        }
 
-.menu-item.ativo {
-    color: var(--verde-principal);
-    font-weight: bold;
-}
+        .campo input:focus,
+        .campo select:focus,
+        .campo textarea:focus {
+            border-color: var(--verde-principal);
+            box-shadow: 0 0 0 3px #07852f13;
+        }
 
-.menu-adicionar {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: var(--verde-principal);
-    color: white;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 28px;
-    margin-top: -25px;
-    box-shadow: 0 3px 8px #00000025;
-}
+        .campo textarea {
+            resize: vertical;
+            min-height: 85px;
+        }
 
-@media (min-width: 600px) {
+        .campo-completo {
+            grid-column: 1 / -1;
+        }
 
-    .container {
-        max-width: 700px;
-    }
+        .btn-principal {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            background: var(--verde-principal);
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            transition: .2s;
+        }
 
-    .menu-inferior {
-        max-width: 700px;
-    }
+        .btn-principal:hover {
+            background: var(--verde-escuro);
+        }
 
-    .conteudo {
-        padding: 25px;
-    }
+        .btn-principal:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
 
-}
+        /* ==============================
+           PESQUISA E FILTROS
+        ============================== */
 
-</style>
+        .filtros {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .filtro {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid var(--borda);
+            border-radius: 9px;
+            background: white;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .filtro:focus {
+            border-color: var(--verde-principal);
+        }
+
+        /* ==============================
+           CARDS DE PRODUTOS
+        ============================== */
+
+        #listaProdutos {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .produto-card {
+            margin-bottom: 0;
+            min-width: 0;
+        }
+
+        .produto-card h3 {
+            color: var(--verde-escuro);
+            font-size: 17px;
+            margin-bottom: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .produto-info {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.9;
+            overflow-wrap: anywhere;
+        }
+
+        .produto-info strong {
+            color: #343d34;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        .status-ok {
+            background: #e2f5e6;
+            color: #176321;
+        }
+
+        .status-baixo {
+            background: #fff1d6;
+            color: #946000;
+        }
+
+        .status-zerado {
+            background: #ffe9e9;
+            color: #c62828;
+        }
+
+        .acoes {
+            display: flex;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .btn-editar,
+        .btn-excluir,
+        .btn-entrada,
+        .btn-saida {
+            flex: 1;
+            border: none;
+            padding: 11px 7px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 12px;
+            transition: .2s;
+        }
+
+        .btn-editar {
+            background: #e8f3e9;
+            color: var(--verde-escuro);
+        }
+
+        .btn-editar:hover {
+            background: #d8ebda;
+        }
+
+        .btn-excluir {
+            background: #ffe9e9;
+            color: #c62828;
+        }
+
+        .btn-excluir:hover {
+            background: #ffdada;
+        }
+
+        .btn-entrada {
+            background: #e2f5e6;
+            color: #176321;
+        }
+
+        .btn-entrada:hover {
+            background: #d1ebd7;
+        }
+
+        .btn-saida {
+            background: #fff1d6;
+            color: #946000;
+        }
+
+        .btn-saida:hover {
+            background: #ffe8bd;
+        }
+
+        .vazio {
+            text-align: center;
+            padding: 30px 15px;
+            color: #888;
+            font-size: 14px;
+            background: white;
+            border: 1px solid var(--borda);
+            border-radius: 14px;
+            grid-column: 1 / -1;
+        }
+
+        .carregando {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+            font-size: 14px;
+            grid-column: 1 / -1;
+        }
+
+        /* ==============================
+           MENU INFERIOR - CELULAR
+        ============================== */
+
+        .menu-inferior {
+            display: none;
+        }
+
+        /* ==============================
+           RESPONSIVIDADE
+        ============================== */
+
+        @media (max-width: 1050px) {
+            .resumo {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            #listaProdutos {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 700px) {
+            .navegacao {
+                display: none;
+            }
+
+            .layout-principal {
+                margin-left: 0;
+                padding: 0;
+            }
+
+            .container {
+                max-width: 600px;
+                padding: 0 0 100px;
+            }
+
+            header {
+                border-radius: 0 0 22px 22px;
+                padding: 25px 20px;
+                margin-bottom: 18px;
+            }
+
+            header h1 {
+                font-size: 23px;
+            }
+
+            header p {
+                font-size: 13px;
+            }
+
+            .conteudo {
+                padding: 0 16px;
+            }
+
+            .resumo {
+                gap: 11px;
+                margin-bottom: 23px;
+            }
+
+            .card-resumo {
+                padding: 15px;
+                border-radius: 13px;
+            }
+
+            .card-resumo span {
+                font-size: 11px;
+            }
+
+            .card-resumo strong {
+                font-size: 23px;
+            }
+
+            .secao-titulo h2 {
+                font-size: 18px;
+            }
+
+            .formulario,
+            .produto-card {
+                padding: 17px;
+            }
+
+            .formulario {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .campo-completo {
+                grid-column: auto;
+            }
+
+            .filtros {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            #listaProdutos {
+                grid-template-columns: 1fr;
+                gap: 13px;
+            }
+
+            .menu-inferior {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                height: 70px;
+                background: white;
+                display: flex;
+                justify-content: space-around;
+                align-items: center;
+                box-shadow: 0 -3px 15px #00000012;
+                border-top: 1px solid #edf0ed;
+                z-index: 300;
+                padding-bottom: env(safe-area-inset-bottom);
+            }
+
+            .menu-item {
+                text-decoration: none;
+                color: #858585;
+                font-size: 10px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 5px;
+                flex: 1;
+                height: 100%;
+                font-weight: 500;
+            }
+
+            .menu-item svg {
+                width: 22px;
+                height: 22px;
+                stroke: currentColor;
+                fill: none;
+                stroke-width: 1.8;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+
+            .menu-item.ativo {
+                color: var(--verde-principal);
+                font-weight: bold;
+            }
+        }
+
+        @media (max-width: 370px) {
+            .conteudo {
+                padding: 0 12px;
+            }
+
+            .card-resumo {
+                padding: 12px;
+            }
+
+            .card-resumo strong {
+                font-size: 21px;
+            }
+
+            .acoes {
+                gap: 6px;
+            }
+
+            .btn-editar,
+            .btn-excluir,
+            .btn-entrada,
+            .btn-saida {
+                font-size: 11px;
+                padding: 10px 4px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<div class="container">
+    <!-- =================================
+         MENU LATERAL - COMPUTADOR
+    ================================== -->
 
-<header>
-    <h1>Controle de Estoque</h1>
-    <p>Gerencie os produtos da sua propriedade</p>
-</header>
+    <aside class="navegacao">
 
-<main class="conteudo">
+        <div class="marca">
+            <img src="./AgroGestor.png" alt="Logo AgroGestor+">
 
-    <div id="mensagem" class="mensagem"></div>
-
-    <!-- RESUMO -->
-
-    <section class="resumo">
-
-        <div class="card-resumo">
-            <span>Produtos cadastrados</span>
-            <strong id="totalProdutos">0</strong>
-        </div>
-
-        <div class="card-resumo">
-            <span>Unidades em estoque</span>
-            <strong id="totalUnidades">0</strong>
-        </div>
-
-        <div class="card-resumo">
-            <span>Estoque baixo</span>
-            <strong id="estoqueBaixo">0</strong>
-        </div>
-
-        <div class="card-resumo">
-            <span>Produtos zerados</span>
-            <strong id="estoqueZerado">0</strong>
-        </div>
-
-    </section>
-
-    <!-- FORMULÁRIO -->
-
-    <div class="secao-titulo">
-        <h2 id="tituloFormulario">Cadastrar produto</h2>
-    </div>
-
-    <form class="formulario" id="formEstoque">
-
-        <div class="campo">
-            <label for="nome">Nome do produto</label>
-            <input type="text" id="nome"
-                placeholder="Ex: Ração bovina" required>
-        </div>
-
-        <div class="campo">
-            <label for="categoria">Categoria</label>
-
-            <select id="categoria" required>
-                <option value="">Selecione uma categoria</option>
-                <option>Ração e alimentação</option>
-                <option>Sementes</option>
-                <option>Fertilizantes</option>
-                <option>Defensivos agrícolas</option>
-                <option>Medicamentos veterinários</option>
-                <option>Ferramentas</option>
-                <option>Peças e manutenção</option>
-                <option>Combustíveis</option>
-                <option>Outros</option>
-            </select>
-        </div>
-
-        <div class="campo">
-            <label for="quantidade">Quantidade atual</label>
-            <input type="number" id="quantidade"
-                placeholder="Ex: 50" min="0" step="0.01" required>
-        </div>
-
-        <div class="campo">
-            <label for="unidade">Unidade de medida</label>
-
-            <select id="unidade" required>
-                <option value="">Selecione</option>
-                <option value="Unidades">Unidades</option>
-                <option value="Kg">Kg</option>
-                <option value="Gramas">Gramas</option>
-                <option value="Litros">Litros</option>
-                <option value="Sacas">Sacas</option>
-                <option value="Toneladas">Toneladas</option>
-                <option value="Pacotes">Pacotes</option>
-                <option value="Caixas">Caixas</option>
-            </select>
-        </div>
-
-        <div class="campo">
-            <label for="minimo">Quantidade mínima de estoque</label>
-            <input type="number" id="minimo"
-                placeholder="Ex: 10" min="0" step="0.01" required>
-        </div>
-
-        <div class="campo">
-            <label for="validade">Data de validade (opcional)</label>
-            <input type="date" id="validade">
-        </div>
-
-        <div class="campo">
-            <label for="local">Local de armazenamento</label>
-            <input type="text" id="local"
-                placeholder="Ex: Galpão principal">
-        </div>
-
-        <div class="campo">
-            <label for="observacoes">Observações</label>
-            <textarea id="observacoes"
-                placeholder="Informações adicionais..."></textarea>
-        </div>
-
-        <button type="submit" class="btn-principal" id="btnCadastrar">
-            Cadastrar produto
-        </button>
-
-    </form>
-
-    <!-- PESQUISA E FILTROS -->
-
-    <div class="secao-titulo">
-        <h2>Produtos cadastrados</h2>
-    </div>
-
-    <input
-        type="text"
-        id="pesquisa"
-        class="filtro"
-        placeholder="Pesquisar produto..."
-    >
-
-    <select id="filtroCategoria" class="filtro">
-        <option value="">Todas as categorias</option>
-        <option>Ração e alimentação</option>
-        <option>Sementes</option>
-        <option>Fertilizantes</option>
-        <option>Defensivos agrícolas</option>
-        <option>Medicamentos veterinários</option>
-        <option>Ferramentas</option>
-        <option>Peças e manutenção</option>
-        <option>Combustíveis</option>
-        <option>Outros</option>
-    </select>
-
-    <div id="listaProdutos">
-        <div class="carregando">Carregando produtos...</div>
-    </div>
-
-</main>
-</div>
-
-<!-- MENU INFERIOR -->
-
-<nav class="menu-inferior">
-
-    <a href="principal.html" class="menu-item">
-        <span>⌂</span>
-        Início
-    </a>
-
-    <a href="rebanho.html" class="menu-item">
-        <span>🐄</span>
-        Rebanho
-    </a>
-
-    <a href="lavoura.html" class="menu-item">
-        <span>🌱</span>
-        Lavoura
-    </a>
-
-    <a href="adicionar.html" class="menu-item">
-        <div class="menu-adicionar">+</div>
-    </a>
-
-    <a href="estoque.html" class="menu-item ativo">
-        <span>📦</span>
-        Estoque
-    </a>
-
-</nav>
-
-<!-- SUPABASE -->
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="./supabase.js"></script>
-
-<script>
-
-const db = window.agroSupabase;
-
-let usuarioAtual = null;
-let produtos = [];
-let editandoId = null;
-
-const form = document.getElementById("formEstoque");
-const lista = document.getElementById("listaProdutos");
-const botaoCadastrar = document.getElementById("btnCadastrar");
-
-
-/* MENSAGENS */
-
-function mostrarMensagem(texto, tipo = "sucesso") {
-
-    const elemento = document.getElementById("mensagem");
-
-    elemento.textContent = texto;
-    elemento.className = "mensagem " + tipo;
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-
-    setTimeout(() => {
-        elemento.className = "mensagem";
-    }, 4000);
-}
-
-
-/* VERIFICAR USUÁRIO */
-
-async function verificarUsuario() {
-
-    if (!db) {
-
-        mostrarMensagem(
-            "Não foi possível conectar ao Supabase. Confira o arquivo supabase.js.",
-            "erro"
-        );
-
-        lista.innerHTML = `
-            <div class="vazio">
-                Erro de conexão com o banco de dados.
+            <div class="marca-texto">
+                <strong>AgroGestor+</strong>
+                <span>Gestão inteligente rural</span>
             </div>
-        `;
-
-        return false;
-    }
-
-    const { data, error } = await db.auth.getUser();
-
-    if (error || !data.user) {
-        window.location.href = "login.html";
-        return false;
-    }
-
-    usuarioAtual = data.user;
-
-    return true;
-}
-
-
-/* CARREGAR PRODUTOS */
-
-async function carregarProdutos() {
-
-    lista.innerHTML = `
-        <div class="carregando">
-            Carregando produtos...
         </div>
-    `;
 
-    const { data, error } = await db
-        .from("estoque")
-        .select("*")
-        .eq("user_id", usuarioAtual.id)
-        .order("created_at", { ascending: false });
+        <div class="titulo-menu">Menu principal</div>
 
-    if (error) {
+        <nav class="links-menu">
 
-        console.error("Erro ao carregar estoque:", error);
+            <a href="principal.html" class="link-lateral" data-pagina="principal.html">
+                <img src="./Inicio.png" class="icone-lateral" alt="">
+                Início
+            </a>
 
-        lista.innerHTML = `
-            <div class="vazio">
-                Não foi possível carregar os produtos.
-            </div>
-        `;
+            <a href="fazenda.html" class="link-lateral" data-pagina="fazenda.html">
+                <img src="./Fazenda.png" class="icone-lateral" alt="">
+                Fazenda
+            </a>
 
-        mostrarMensagem(
-            "Erro ao consultar o estoque: " + error.message,
-            "erro"
-        );
+            <a href="rebanho.html" class="link-lateral" data-pagina="rebanho.html">
+                <img src="./Animais.png" class="icone-lateral" alt="">
+                Animais
+            </a>
 
-        return;
-    }
+            <a href="lavoura.html" class="link-lateral" data-pagina="lavoura.html">
+                <img src="./Lavouras.png" class="icone-lateral" alt="">
+                Lavouras
+            </a>
 
-    produtos = data || [];
+            <a href="maquinas.html" class="link-lateral" data-pagina="maquinas.html">
+                <img src="./Maquinas.png" class="icone-lateral" alt="">
+                Máquinas
+            </a>
 
-    exibirProdutos();
-}
+            <a href="estoque.html" class="link-lateral" data-pagina="estoque.html">
+                <img src="./Estoque.png" class="icone-lateral" alt="">
+                Estoque
+            </a>
 
+            <a href="financas.html" class="link-lateral" data-pagina="financas.html">
+                <img src="./Financas.png" class="icone-lateral" alt="">
+                Finanças
+            </a>
 
-/* ATUALIZAR RESUMO */
-
-function atualizarResumo() {
-
-    document.getElementById("totalProdutos").textContent =
-        produtos.length;
-
-    const unidades = produtos.reduce(
-        (total, produto) =>
-            total + Number(produto.quantidade || 0),
-        0
-    );
-
-    document.getElementById("totalUnidades").textContent =
-        unidades.toLocaleString("pt-BR", {
-            maximumFractionDigits: 2
-        });
-
-    document.getElementById("estoqueBaixo").textContent =
-        produtos.filter(p =>
-            Number(p.quantidade) > 0 &&
-            Number(p.quantidade) <= Number(p.minimo)
-        ).length;
-
-    document.getElementById("estoqueZerado").textContent =
-        produtos.filter(p =>
-            Number(p.quantidade) === 0
-        ).length;
-}
+            <a href="relatorios.html" class="link-lateral" data-pagina="relatorios.html">
+                <img src="./Relatorios.png" class="icone-lateral" alt="">
+                Relatórios
+            </a>
 
 
-/* PROTEGER TEXTOS */
+            <a href="agro-ia.html" class="link-lateral" data-pagina="agro-ia.html">
+                <img src="./AgroIA.png" class="icone-lateral" alt="">
+                Agro IA
+            </a>
 
-function escaparHTML(valor) {
+            <a href="ajustes.html" class="link-lateral" data-pagina="ajustes.html">
+                <img src="./Ajustes.png" class="icone-lateral" alt="">
+                Ajustes
+            </a>
 
-    return String(valor ?? "").replace(/[&<>"']/g, caractere => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    })[caractere]);
-}
+            <a href="perfil.html" class="link-lateral" data-pagina="perfil.html">
+                <img src="./MeuPerfil.png" class="icone-lateral" alt="">
+                Meu Perfil
+            </a>
 
+        </nav>
 
-/* STATUS DO ESTOQUE */
+        <div class="menu-rodape">
+            AgroGestor+ · Gestão rural inteligente
+        </div>
 
-function obterStatus(produto) {
+    </aside>
 
-    const quantidade = Number(produto.quantidade);
-    const minimo = Number(produto.minimo);
+    <!-- =================================
+         CONTEÚDO PRINCIPAL
+    ================================== -->
 
-    if (quantidade === 0) {
+    <div class="layout-principal">
 
-        return {
-            texto: "Estoque zerado",
-            classe: "status-zerado"
-        };
+        <div class="container">
 
-    }
+            <header>
+                <h1>Controle de Estoque</h1>
+                <p>Gerencie os produtos e acompanhe os recursos da sua propriedade.</p>
+            </header>
 
-    if (quantidade <= minimo) {
+            <main class="conteudo">
 
-        return {
-            texto: "Estoque baixo",
-            classe: "status-baixo"
-        };
+                <div id="mensagem" class="mensagem"></div>
 
-    }
+                <!-- RESUMO -->
 
-    return {
-        texto: "Estoque adequado",
-        classe: "status-ok"
-    };
-}
+                <section class="resumo">
 
+                    <div class="card-resumo">
+                        <span>Produtos cadastrados</span>
+                        <strong id="totalProdutos">0</strong>
+                    </div>
 
-/* EXIBIR PRODUTOS */
+                    <div class="card-resumo">
+                        <span>Unidades em estoque</span>
+                        <strong id="totalUnidades">0</strong>
+                    </div>
 
-function exibirProdutos() {
+                    <div class="card-resumo">
+                        <span>Estoque baixo</span>
+                        <strong id="estoqueBaixo">0</strong>
+                    </div>
 
-    const pesquisa = document
-        .getElementById("pesquisa")
-        .value.trim()
-        .toLowerCase();
+                    <div class="card-resumo">
+                        <span>Produtos zerados</span>
+                        <strong id="estoqueZerado">0</strong>
+                    </div>
 
-    const categoria = document
-        .getElementById("filtroCategoria")
-        .value;
+                </section>
 
-    atualizarResumo();
+                <!-- FORMULÁRIO -->
 
-    const filtrados = produtos.filter(produto => {
+                <div class="secao-titulo">
+                    <h2 id="tituloFormulario">Cadastrar produto</h2>
+                </div>
 
-        const correspondeNome =
-            produto.nome.toLowerCase().includes(pesquisa);
+                <form class="formulario" id="formEstoque">
 
-        const correspondeCategoria =
-            !categoria || produto.categoria === categoria;
+                    <div class="campo">
+                        <label for="nome">Nome do produto</label>
+                        <input
+                            type="text"
+                            id="nome"
+                            placeholder="Ex: Ração bovina"
+                            required
+                        >
+                    </div>
 
-        return correspondeNome && correspondeCategoria;
-    });
+                    <div class="campo">
+                        <label for="categoria">Categoria</label>
 
-    if (filtrados.length === 0) {
+                        <select id="categoria" required>
+                            <option value="">Selecione uma categoria</option>
+                            <option>Ração e alimentação</option>
+                            <option>Sementes</option>
+                            <option>Fertilizantes</option>
+                            <option>Defensivos agrícolas</option>
+                            <option>Medicamentos veterinários</option>
+                            <option>Ferramentas</option>
+                            <option>Peças e manutenção</option>
+                            <option>Combustíveis</option>
+                            <option>Outros</option>
+                        </select>
+                    </div>
 
-        lista.innerHTML = `
-            <div class="vazio">
-                Nenhum produto encontrado.
-            </div>
-        `;
+                    <div class="campo">
+                        <label for="quantidade">Quantidade atual</label>
+                        <input
+                            type="number"
+                            id="quantidade"
+                            placeholder="Ex: 50"
+                            min="0"
+                            step="0.01"
+                            required
+                        >
+                    </div>
 
-        return;
-    }
+                    <div class="campo">
+                        <label for="unidade">Unidade de medida</label>
 
-    lista.innerHTML = filtrados.map(produto => {
+                        <select id="unidade" required>
+                            <option value="">Selecione</option>
+                            <option value="Unidades">Unidades</option>
+                            <option value="Kg">Kg</option>
+                            <option value="Gramas">Gramas</option>
+                            <option value="Litros">Litros</option>
+                            <option value="Sacas">Sacas</option>
+                            <option value="Toneladas">Toneladas</option>
+                            <option value="Pacotes">Pacotes</option>
+                            <option value="Caixas">Caixas</option>
+                        </select>
+                    </div>
 
-        const status = obterStatus(produto);
+                    <div class="campo">
+                        <label for="minimo">Quantidade mínima de estoque</label>
+                        <input
+                            type="number"
+                            id="minimo"
+                            placeholder="Ex: 10"
+                            min="0"
+                            step="0.01"
+                            required
+                        >
+                    </div>
 
-        return `
-            <div class="produto-card">
+                    <div class="campo">
+                        <label for="validade">Data de validade (opcional)</label>
+                        <input type="date" id="validade">
+                    </div>
 
-                <h3>📦 ${escaparHTML(produto.nome)}</h3>
+                    <div class="campo">
+                        <label for="local">Local de armazenamento</label>
+                        <input
+                            type="text"
+                            id="local"
+                            placeholder="Ex: Galpão principal"
+                        >
+                    </div>
 
-                <div class="produto-info">
+                    <div class="campo campo-completo">
+                        <label for="observacoes">Observações</label>
+                        <textarea
+                            id="observacoes"
+                            placeholder="Informações adicionais..."
+                        ></textarea>
+                    </div>
 
-                    <strong>Categoria:</strong>
-                    ${escaparHTML(produto.categoria)}
-                    <br>
+                    <div class="campo campo-completo">
+                        <button
+                            type="submit"
+                            class="btn-principal"
+                            id="btnCadastrar"
+                        >
+                            Cadastrar produto
+                        </button>
+                    </div>
 
-                    <strong>Quantidade:</strong>
-                    ${Number(produto.quantidade).toLocaleString("pt-BR")}
-                    ${escaparHTML(produto.unidade)}
-                    <br>
+                </form>
 
-                    <strong>Estoque mínimo:</strong>
-                    ${Number(produto.minimo).toLocaleString("pt-BR")}
-                    ${escaparHTML(produto.unidade)}
-                    <br>
+                <!-- PESQUISA E FILTROS -->
 
-                    <strong>Validade:</strong>
-                    ${produto.validade
-                        ? escaparHTML(produto.validade.split("-").reverse().join("/"))
-                        : "Não informada"}
-                    <br>
+                <div class="secao-titulo">
+                    <h2>Produtos cadastrados</h2>
+                </div>
 
-                    <strong>Local:</strong>
-                    ${escaparHTML(produto.local_armazenamento || "Não informado")}
-                    <br>
+                <div class="filtros">
 
-                    <strong>Observações:</strong>
-                    ${escaparHTML(produto.observacoes || "Nenhuma")}
+                    <input
+                        type="text"
+                        id="pesquisa"
+                        class="filtro"
+                        placeholder="Pesquisar produto..."
+                    >
+
+                    <select id="filtroCategoria" class="filtro">
+                        <option value="">Todas as categorias</option>
+                        <option>Ração e alimentação</option>
+                        <option>Sementes</option>
+                        <option>Fertilizantes</option>
+                        <option>Defensivos agrícolas</option>
+                        <option>Medicamentos veterinários</option>
+                        <option>Ferramentas</option>
+                        <option>Peças e manutenção</option>
+                        <option>Combustíveis</option>
+                        <option>Outros</option>
+                    </select>
 
                 </div>
 
-                <span class="status ${status.classe}">
-                    ${status.texto}
-                </span>
-
-                <div class="acoes">
-
-                    <button
-                        class="btn-entrada"
-                        onclick="movimentarEstoque('${produto.id}', 'entrada')"
-                    >
-                        + Entrada
-                    </button>
-
-                    <button
-                        class="btn-saida"
-                        onclick="movimentarEstoque('${produto.id}', 'saida')"
-                    >
-                        - Saída
-                    </button>
-
+                <div id="listaProdutos">
+                    <div class="carregando">Carregando produtos...</div>
                 </div>
 
-                <div class="acoes">
+            </main>
 
-                    <button
-                        class="btn-editar"
-                        onclick="editarProduto('${produto.id}')"
-                    >
-                        Editar
-                    </button>
+        </div>
 
-                    <button
-                        class="btn-excluir"
-                        onclick="excluirProduto('${produto.id}')"
-                    >
-                        Excluir
-                    </button>
+    </div>
 
-                </div>
+    <!-- =================================
+         MENU INFERIOR - CELULAR
+    ================================== -->
 
-            </div>
-        `;
+    <nav class="menu-inferior">
 
-    }).join("");
-}
+        <a href="principal.html" class="menu-item" data-pagina="principal.html">
+            <svg viewBox="0 0 24 24">
+                <path d="M3 10.5 12 3l9 7.5"></path>
+                <path d="M5.5 9.5V21h13V9.5"></path>
+                <path d="M9 21v-7h6v7"></path>
+            </svg>
+            <span>Início</span>
+        </a>
 
+        <a href="rebanho.html" class="menu-item" data-pagina="rebanho.html">
+            <svg viewBox="0 0 24 24">
+                <path d="M7 10 5 7 2.5 8"></path>
+                <path d="m17 10 2-3 2.5 1"></path>
+                <path d="M7 10c0-2 2-3 5-3s5 1 5 3v6c0 2-2 4-5 4s-5-2-5-4z"></path>
+                <path d="M9 13h.01M15 13h.01"></path>
+                <path d="M10 17h4"></path>
+            </svg>
+            <span>Animais</span>
+        </a>
 
-/* OBTER DADOS DO FORMULÁRIO */
+        <a href="fazenda.html" class="menu-item" data-pagina="fazenda.html">
+            <svg viewBox="0 0 24 24">
+                <path d="M3 21V9l9-6 9 6v12"></path>
+                <path d="M8 21v-7h8v7"></path>
+                <path d="M3 11h18"></path>
+            </svg>
+            <span>Fazenda</span>
+        </a>
 
-function obterDadosFormulario() {
+        <a href="lavoura.html" class="menu-item" data-pagina="lavoura.html">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 21V10"></path>
+                <path d="M12 14C5 14 4 9 4 5c5 0 8 3 8 9Z"></path>
+                <path d="M12 17c0-6 3-9 8-9 0 5-2 9-8 9Z"></path>
+            </svg>
+            <span>Lavoura</span>
+        </a>
 
-    const quantidade = Number(
-        document.getElementById("quantidade").value
-    );
+        <a href="financas.html" class="menu-item" data-pagina="financas.html">
+            <svg viewBox="0 0 24 24">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <path d="M3 10h18"></path>
+                <path d="M7 15h4"></path>
+                <path d="M16 14h.01"></path>
+            </svg>
+            <span>Finanças</span>
+        </a>
 
-    const minimo = Number(
-        document.getElementById("minimo").value
-    );
+    </nav>
 
-    return {
+    <!-- SUPABASE -->
 
-        nome: document.getElementById("nome").value.trim(),
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./supabase.js"></script>
 
-        categoria: document.getElementById("categoria").value,
+    <script>
+        const db = window.agroSupabase;
 
-        quantidade: quantidade,
+        let usuarioAtual = null;
+        let produtos = [];
+        let editandoId = null;
 
-        unidade: document.getElementById("unidade").value,
+        const form = document.getElementById("formEstoque");
+        const lista = document.getElementById("listaProdutos");
+        const botaoCadastrar = document.getElementById("btnCadastrar");
 
-        minimo: minimo,
+        /* MENU ATIVO */
 
-        validade: document.getElementById("validade").value || null,
+        function atualizarMenuAtivo() {
 
-        local_armazenamento:
-            document.getElementById("local").value.trim(),
+            const paginaAtual = window.location.pathname
+                .split("/")
+                .pop()
+                .toLowerCase();
 
-        observacoes:
-            document.getElementById("observacoes").value.trim()
+            document.querySelectorAll("[data-pagina]").forEach(link => {
 
-    };
-}
+                const paginaLink = link.dataset.pagina.toLowerCase();
 
+                if (paginaLink === paginaAtual) {
+                    link.classList.add("ativo");
+                } else {
+                    link.classList.remove("ativo");
+                }
 
-/* VALIDAR */
+            });
+        }
 
-function validarProduto(produto) {
+        /* MENSAGENS */
 
-    if (
-        !produto.nome ||
-        !produto.categoria ||
-        !produto.unidade
-    ) {
+        function mostrarMensagem(texto, tipo = "sucesso") {
 
-        mostrarMensagem(
-            "Preencha todos os campos obrigatórios.",
-            "erro"
-        );
+            const elemento = document.getElementById("mensagem");
 
-        return false;
-    }
+            elemento.textContent = texto;
+            elemento.className = "mensagem " + tipo;
 
-    if (
-        !Number.isFinite(produto.quantidade) ||
-        produto.quantidade < 0
-    ) {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
 
-        mostrarMensagem(
-            "Informe uma quantidade válida.",
-            "erro"
-        );
+            setTimeout(() => {
+                elemento.className = "mensagem";
+            }, 4000);
+        }
 
-        return false;
-    }
+        /* VERIFICAR USUÁRIO */
 
-    if (
-        !Number.isFinite(produto.minimo) ||
-        produto.minimo < 0
-    ) {
+        async function verificarUsuario() {
 
-        mostrarMensagem(
-            "Informe uma quantidade mínima válida.",
-            "erro"
-        );
+            if (!db) {
 
-        return false;
-    }
+                mostrarMensagem(
+                    "Não foi possível conectar ao Supabase. Confira o arquivo supabase.js.",
+                    "erro"
+                );
 
-    return true;
-}
+                lista.innerHTML = `
+                    <div class="vazio">
+                        Erro de conexão com o banco de dados.
+                    </div>
+                `;
 
-
-/* CADASTRAR OU EDITAR */
-
-form.addEventListener("submit", async function(event) {
-
-    event.preventDefault();
-
-    const produto = obterDadosFormulario();
-
-    if (!validarProduto(produto)) {
-        return;
-    }
-
-    botaoCadastrar.disabled = true;
-    botaoCadastrar.textContent = "Salvando...";
-
-    try {
-
-        if (editandoId) {
-
-            const { error } = await db
-                .from("estoque")
-                .update(produto)
-                .eq("id", editandoId)
-                .eq("user_id", usuarioAtual.id);
-
-            if (error) {
-                throw error;
+                return false;
             }
 
-            mostrarMensagem(
-                "Produto atualizado com sucesso!"
+            const { data, error } = await db.auth.getUser();
+
+            if (error || !data.user) {
+                window.location.replace("./entrar.html");
+                return false;
+            }
+
+            usuarioAtual = data.user;
+
+            return true;
+        }
+
+        /* CARREGAR PRODUTOS */
+
+        async function carregarProdutos() {
+
+            lista.innerHTML = `
+                <div class="carregando">
+                    Carregando produtos...
+                </div>
+            `;
+
+            const { data, error } = await db
+                .from("estoque")
+                .select("*")
+                .eq("user_id", usuarioAtual.id)
+                .order("created_at", { ascending: false });
+
+            if (error) {
+
+                console.error("Erro ao carregar estoque:", error);
+
+                lista.innerHTML = `
+                    <div class="vazio">
+                        Não foi possível carregar os produtos.
+                    </div>
+                `;
+
+                mostrarMensagem(
+                    "Erro ao consultar o estoque: " + error.message,
+                    "erro"
+                );
+
+                return;
+            }
+
+            produtos = data || [];
+
+            exibirProdutos();
+        }
+
+        /* ATUALIZAR RESUMO */
+
+        function atualizarResumo() {
+
+            document.getElementById("totalProdutos").textContent =
+                produtos.length;
+
+            const unidades = produtos.reduce(
+                (total, produto) =>
+                    total + Number(produto.quantidade || 0),
+                0
             );
 
-        } else {
-
-            const { error } = await db
-                .from("estoque")
-                .insert({
-                    ...produto,
-                    user_id: usuarioAtual.id
+            document.getElementById("totalUnidades").textContent =
+                unidades.toLocaleString("pt-BR", {
+                    maximumFractionDigits: 2
                 });
 
-            if (error) {
-                throw error;
+            document.getElementById("estoqueBaixo").textContent =
+                produtos.filter(p =>
+                    Number(p.quantidade) > 0 &&
+                    Number(p.quantidade) <= Number(p.minimo)
+                ).length;
+
+            document.getElementById("estoqueZerado").textContent =
+                produtos.filter(p =>
+                    Number(p.quantidade) === 0
+                ).length;
+        }
+
+        /* PROTEGER TEXTOS */
+
+        function escaparHTML(valor) {
+
+            return String(valor ?? "").replace(/[&<>"']/g, caractere => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[caractere]);
+        }
+
+        /* STATUS DO ESTOQUE */
+
+        function obterStatus(produto) {
+
+            const quantidade = Number(produto.quantidade);
+            const minimo = Number(produto.minimo);
+
+            if (quantidade === 0) {
+
+                return {
+                    texto: "Estoque zerado",
+                    classe: "status-zerado"
+                };
+
             }
 
-            mostrarMensagem(
-                "Produto cadastrado com sucesso!"
+            if (quantidade <= minimo) {
+
+                return {
+                    texto: "Estoque baixo",
+                    classe: "status-baixo"
+                };
+
+            }
+
+            return {
+                texto: "Estoque adequado",
+                classe: "status-ok"
+            };
+        }
+
+        /* EXIBIR PRODUTOS */
+
+        function exibirProdutos() {
+
+            const pesquisa = document
+                .getElementById("pesquisa")
+                .value.trim()
+                .toLowerCase();
+
+            const categoria = document
+                .getElementById("filtroCategoria")
+                .value;
+
+            atualizarResumo();
+
+            const filtrados = produtos.filter(produto => {
+
+                const correspondeNome =
+                    String(produto.nome || "").toLowerCase().includes(pesquisa);
+
+                const correspondeCategoria =
+                    !categoria || produto.categoria === categoria;
+
+                return correspondeNome && correspondeCategoria;
+            });
+
+            if (filtrados.length === 0) {
+
+                lista.innerHTML = `
+                    <div class="vazio">
+                        Nenhum produto encontrado.
+                    </div>
+                `;
+
+                return;
+            }
+
+            lista.innerHTML = filtrados.map(produto => {
+
+                const status = obterStatus(produto);
+
+                return `
+                    <div class="produto-card">
+
+                        <h3>📦 ${escaparHTML(produto.nome)}</h3>
+
+                        <div class="produto-info">
+
+                            <strong>Categoria:</strong>
+                            ${escaparHTML(produto.categoria)}
+                            <br>
+
+                            <strong>Quantidade:</strong>
+                            ${Number(produto.quantidade).toLocaleString("pt-BR")}
+                            ${escaparHTML(produto.unidade)}
+                            <br>
+
+                            <strong>Estoque mínimo:</strong>
+                            ${Number(produto.minimo).toLocaleString("pt-BR")}
+                            ${escaparHTML(produto.unidade)}
+                            <br>
+
+                            <strong>Validade:</strong>
+                            ${produto.validade
+                                ? escaparHTML(produto.validade.split("-").reverse().join("/"))
+                                : "Não informada"}
+                            <br>
+
+                            <strong>Local:</strong>
+                            ${escaparHTML(produto.local_armazenamento || "Não informado")}
+                            <br>
+
+                            <strong>Observações:</strong>
+                            ${escaparHTML(produto.observacoes || "Nenhuma")}
+
+                        </div>
+
+                        <span class="status ${status.classe}">
+                            ${status.texto}
+                        </span>
+
+                        <div class="acoes">
+
+                            <button
+                                class="btn-entrada"
+                                onclick="movimentarEstoque('${escaparHTML(produto.id)}', 'entrada')"
+                            >
+                                + Entrada
+                            </button>
+
+                            <button
+                                class="btn-saida"
+                                onclick="movimentarEstoque('${escaparHTML(produto.id)}', 'saida')"
+                            >
+                                - Saída
+                            </button>
+
+                        </div>
+
+                        <div class="acoes">
+
+                            <button
+                                class="btn-editar"
+                                onclick="editarProduto('${escaparHTML(produto.id)}')"
+                            >
+                                Editar
+                            </button>
+
+                            <button
+                                class="btn-excluir"
+                                onclick="excluirProduto('${escaparHTML(produto.id)}')"
+                            >
+                                Excluir
+                            </button>
+
+                        </div>
+
+                    </div>
+                `;
+
+            }).join("");
+        }
+
+        /* OBTER DADOS DO FORMULÁRIO */
+
+        function obterDadosFormulario() {
+
+            const quantidade = Number(
+                document.getElementById("quantidade").value
             );
 
-        }
-
-        cancelarEdicao();
-
-        await carregarProdutos();
-
-    } catch (error) {
-
-        console.error("Erro ao salvar produto:", error);
-
-        mostrarMensagem(
-            "Não foi possível salvar: " + error.message,
-            "erro"
-        );
-
-    } finally {
-
-        botaoCadastrar.disabled = false;
-
-        botaoCadastrar.textContent = editandoId
-            ? "Salvar alterações"
-            : "Cadastrar produto";
-    }
-
-});
-
-
-/* EDITAR PRODUTO */
-
-function editarProduto(id) {
-
-    const produto = produtos.find(p => p.id === id);
-
-    if (!produto) {
-        return;
-    }
-
-    editandoId = id;
-
-    document.getElementById("nome").value =
-        produto.nome || "";
-
-    document.getElementById("categoria").value =
-        produto.categoria || "";
-
-    document.getElementById("quantidade").value =
-        produto.quantidade ?? 0;
-
-    document.getElementById("unidade").value =
-        produto.unidade || "";
-
-    document.getElementById("minimo").value =
-        produto.minimo ?? 0;
-
-    document.getElementById("validade").value =
-        produto.validade || "";
-
-    document.getElementById("local").value =
-        produto.local_armazenamento || "";
-
-    document.getElementById("observacoes").value =
-        produto.observacoes || "";
-
-    document.getElementById("tituloFormulario").textContent =
-        "Editar produto";
-
-    botaoCadastrar.textContent =
-        "Salvar alterações";
-
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-}
-
-
-/* CANCELAR EDIÇÃO */
-
-function cancelarEdicao() {
-
-    editandoId = null;
-
-    form.reset();
-
-    document.getElementById("tituloFormulario").textContent =
-        "Cadastrar produto";
-
-    botaoCadastrar.textContent =
-        "Cadastrar produto";
-}
-
-
-/* EXCLUIR PRODUTO */
-
-async function excluirProduto(id) {
-
-    if (!confirm("Deseja realmente excluir este produto?")) {
-        return;
-    }
-
-    try {
-
-        const { error } = await db
-            .from("estoque")
-            .delete()
-            .eq("id", id)
-            .eq("user_id", usuarioAtual.id);
-
-        if (error) {
-            throw error;
-        }
-
-        if (editandoId === id) {
-            cancelarEdicao();
-        }
-
-        mostrarMensagem(
-            "Produto excluído com sucesso!"
-        );
-
-        await carregarProdutos();
-
-    } catch (error) {
-
-        console.error("Erro ao excluir produto:", error);
-
-        mostrarMensagem(
-            "Não foi possível excluir: " + error.message,
-            "erro"
-        );
-    }
-}
-
-
-/* ENTRADA E SAÍDA DE ESTOQUE */
-
-async function movimentarEstoque(id, tipo) {
-
-    const produto = produtos.find(p => p.id === id);
-
-    if (!produto) {
-        return;
-    }
-
-    const mensagem = tipo === "entrada"
-        ? "Digite a quantidade que entrou no estoque:"
-        : "Digite a quantidade que saiu do estoque:";
-
-    const valor = prompt(mensagem);
-
-    if (valor === null) {
-        return;
-    }
-
-    // Aceita vírgula ou ponto como separador decimal.
-    const quantidade = Number(
-        valor.trim().replace(",", ".")
-    );
-
-    if (!Number.isFinite(quantidade) || quantidade <= 0) {
-
-        mostrarMensagem(
-            "Informe uma quantidade válida.",
-            "erro"
-        );
-
-        return;
-    }
-
-    const quantidadeAtual = Number(produto.quantidade);
-
-    let novaQuantidade;
-
-    if (tipo === "entrada") {
-
-        novaQuantidade = quantidadeAtual + quantidade;
-
-    } else {
-
-        if (quantidade > quantidadeAtual) {
-
-            mostrarMensagem(
-                "A quantidade de saída é maior que o estoque disponível.",
-                "erro"
+            const minimo = Number(
+                document.getElementById("minimo").value
             );
 
-            return;
+            return {
+
+                nome: document.getElementById("nome").value.trim(),
+
+                categoria: document.getElementById("categoria").value,
+
+                quantidade: quantidade,
+
+                unidade: document.getElementById("unidade").value,
+
+                minimo: minimo,
+
+                validade: document.getElementById("validade").value || null,
+
+                local_armazenamento:
+                    document.getElementById("local").value.trim(),
+
+                observacoes:
+                    document.getElementById("observacoes").value.trim()
+
+            };
         }
 
-        novaQuantidade = quantidadeAtual - quantidade;
-    }
+        /* VALIDAR */
 
-    try {
+        function validarProduto(produto) {
 
-        const { data, error } = await db
-            .from("estoque")
-            .update({
-                quantidade: novaQuantidade
-            })
-            .eq("id", id)
-            .eq("user_id", usuarioAtual.id)
-            .select("id");
+            if (
+                !produto.nome ||
+                !produto.categoria ||
+                !produto.unidade
+            ) {
 
-        if (error) {
-            throw error;
+                mostrarMensagem(
+                    "Preencha todos os campos obrigatórios.",
+                    "erro"
+                );
+
+                return false;
+            }
+
+            if (
+                !Number.isFinite(produto.quantidade) ||
+                produto.quantidade < 0
+            ) {
+
+                mostrarMensagem(
+                    "Informe uma quantidade válida.",
+                    "erro"
+                );
+
+                return false;
+            }
+
+            if (
+                !Number.isFinite(produto.minimo) ||
+                produto.minimo < 0
+            ) {
+
+                mostrarMensagem(
+                    "Informe uma quantidade mínima válida.",
+                    "erro"
+                );
+
+                return false;
+            }
+
+            return true;
         }
 
-        if (!data || data.length === 0) {
-            throw new Error("Nenhum produto foi atualizado.");
+        /* CADASTRAR OU EDITAR */
+
+        form.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            if (!usuarioAtual) {
+                mostrarMensagem("Sua sessão não está disponível. Entre novamente.", "erro");
+                return;
+            }
+
+            const produto = obterDadosFormulario();
+
+            if (!validarProduto(produto)) {
+                return;
+            }
+
+            const idEmEdicao = editandoId;
+
+            botaoCadastrar.disabled = true;
+            botaoCadastrar.textContent = "Salvando...";
+
+            try {
+
+                if (idEmEdicao) {
+
+                    const { error } = await db
+                        .from("estoque")
+                        .update(produto)
+                        .eq("id", idEmEdicao)
+                        .eq("user_id", usuarioAtual.id);
+
+                    if (error) {
+                        throw error;
+                    }
+
+                    mostrarMensagem("Produto atualizado com sucesso!");
+
+                } else {
+
+                    const { error } = await db
+                        .from("estoque")
+                        .insert({
+                            ...produto,
+                            user_id: usuarioAtual.id
+                        });
+
+                    if (error) {
+                        throw error;
+                    }
+
+                    mostrarMensagem("Produto cadastrado com sucesso!");
+
+                }
+
+                cancelarEdicao();
+
+                await carregarProdutos();
+
+            } catch (error) {
+
+                console.error("Erro ao salvar produto:", error);
+
+                mostrarMensagem(
+                    "Não foi possível salvar: " + error.message,
+                    "erro"
+                );
+
+            } finally {
+
+                botaoCadastrar.disabled = false;
+
+                botaoCadastrar.textContent = editandoId
+                    ? "Salvar alterações"
+                    : "Cadastrar produto";
+            }
+
+        });
+
+        /* EDITAR PRODUTO */
+
+        function editarProduto(id) {
+
+            const produto = produtos.find(p => String(p.id) === String(id));
+
+            if (!produto) {
+                return;
+            }
+
+            editandoId = id;
+
+            document.getElementById("nome").value =
+                produto.nome || "";
+
+            document.getElementById("categoria").value =
+                produto.categoria || "";
+
+            document.getElementById("quantidade").value =
+                produto.quantidade ?? 0;
+
+            document.getElementById("unidade").value =
+                produto.unidade || "";
+
+            document.getElementById("minimo").value =
+                produto.minimo ?? 0;
+
+            document.getElementById("validade").value =
+                produto.validade || "";
+
+            document.getElementById("local").value =
+                produto.local_armazenamento || "";
+
+            document.getElementById("observacoes").value =
+                produto.observacoes || "";
+
+            document.getElementById("tituloFormulario").textContent =
+                "Editar produto";
+
+            botaoCadastrar.textContent =
+                "Salvar alterações";
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
         }
 
-        mostrarMensagem(
-            tipo === "entrada"
-                ? "Entrada registrada com sucesso!"
-                : "Saída registrada com sucesso!"
-        );
+        /* CANCELAR EDIÇÃO */
 
-        await carregarProdutos();
+        function cancelarEdicao() {
 
-    } catch (error) {
+            editandoId = null;
 
-        console.error("Erro ao movimentar estoque:", error);
+            form.reset();
 
-        mostrarMensagem(
-            "Não foi possível atualizar o estoque: " + error.message,
-            "erro"
-        );
-    }
-}
+            document.getElementById("tituloFormulario").textContent =
+                "Cadastrar produto";
 
+            botaoCadastrar.textContent =
+                "Cadastrar produto";
+        }
 
-/* PESQUISA E FILTRO */
+        /* EXCLUIR PRODUTO */
 
-document.getElementById("pesquisa")
-    .addEventListener("input", exibirProdutos);
+        async function excluirProduto(id) {
 
-document.getElementById("filtroCategoria")
-    .addEventListener("change", exibirProdutos);
+            if (!usuarioAtual) {
+                mostrarMensagem("Sua sessão não está disponível. Entre novamente.", "erro");
+                return;
+            }
 
+            if (!confirm("Deseja realmente excluir este produto?")) {
+                return;
+            }
 
-/* INICIALIZAÇÃO */
+            try {
 
-async function iniciarPagina() {
+                const { error } = await db
+                    .from("estoque")
+                    .delete()
+                    .eq("id", id)
+                    .eq("user_id", usuarioAtual.id);
 
-    const autenticado = await verificarUsuario();
+                if (error) {
+                    throw error;
+                }
 
-    if (!autenticado) {
-        return;
-    }
+                if (String(editandoId) === String(id)) {
+                    cancelarEdicao();
+                }
 
-    await carregarProdutos();
-}
+                mostrarMensagem("Produto excluído com sucesso!");
 
-iniciarPagina();
+                await carregarProdutos();
 
-</script>
+            } catch (error) {
+
+                console.error("Erro ao excluir produto:", error);
+
+                mostrarMensagem(
+                    "Não foi possível excluir: " + error.message,
+                    "erro"
+                );
+            }
+        }
+
+        /* ENTRADA E SAÍDA DE ESTOQUE */
+
+        async function movimentarEstoque(id, tipo) {
+
+            if (!usuarioAtual) {
+                mostrarMensagem("Sua sessão não está disponível. Entre novamente.", "erro");
+                return;
+            }
+
+            const produto = produtos.find(p => String(p.id) === String(id));
+
+            if (!produto) {
+                return;
+            }
+
+            const mensagem = tipo === "entrada"
+                ? "Digite a quantidade que entrou no estoque:"
+                : "Digite a quantidade que saiu do estoque:";
+
+            const valor = prompt(mensagem);
+
+            if (valor === null) {
+                return;
+            }
+
+            const quantidade = Number(
+                valor.trim().replace(",", ".")
+            );
+
+            if (!Number.isFinite(quantidade) || quantidade <= 0) {
+
+                mostrarMensagem(
+                    "Informe uma quantidade válida.",
+                    "erro"
+                );
+
+                return;
+            }
+
+            const quantidadeAtual = Number(produto.quantidade);
+
+            let novaQuantidade;
+
+            if (tipo === "entrada") {
+
+                novaQuantidade = quantidadeAtual + quantidade;
+
+            } else {
+
+                if (quantidade > quantidadeAtual) {
+
+                    mostrarMensagem(
+                        "A quantidade de saída é maior que o estoque disponível.",
+                        "erro"
+                    );
+
+                    return;
+                }
+
+                novaQuantidade = quantidadeAtual - quantidade;
+            }
+
+            try {
+
+                const { data, error } = await db
+                    .from("estoque")
+                    .update({
+                        quantidade: novaQuantidade
+                    })
+                    .eq("id", id)
+                    .eq("user_id", usuarioAtual.id)
+                    .select("id");
+
+                if (error) {
+                    throw error;
+                }
+
+                if (!data || data.length === 0) {
+                    throw new Error("Nenhum produto foi atualizado.");
+                }
+
+                mostrarMensagem(
+                    tipo === "entrada"
+                        ? "Entrada registrada com sucesso!"
+                        : "Saída registrada com sucesso!"
+                );
+
+                await carregarProdutos();
+
+            } catch (error) {
+
+                console.error("Erro ao movimentar estoque:", error);
+
+                mostrarMensagem(
+                    "Não foi possível atualizar o estoque: " + error.message,
+                    "erro"
+                );
+            }
+        }
+
+        /* PESQUISA E FILTRO */
+
+        document.getElementById("pesquisa")
+            .addEventListener("input", exibirProdutos);
+
+        document.getElementById("filtroCategoria")
+            .addEventListener("change", exibirProdutos);
+
+        /* INICIALIZAÇÃO */
+
+        async function iniciarPagina() {
+
+            atualizarMenuAtivo();
+
+            const autenticado = await verificarUsuario();
+
+            if (!autenticado) {
+                return;
+            }
+
+            await carregarProdutos();
+        }
+
+        iniciarPagina();
+
+    </script>
 
 </body>
 </html>
