@@ -5,17 +5,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>AgroGestor+ - Início</title>
+    <meta name="theme-color" content="#07852f">
+    <meta name="description" content="AgroGestor+ - Painel de gestão da sua propriedade rural.">
+
+    <title>AgroGestor+ | Painel Principal</title>
 
     <style>
         :root {
             --verde: #07852f;
             --verde-escuro: #056522;
             --verde-claro: #e9f5e5;
-            --fundo: #f8f9fb;
-            --texto: #222;
-            --cinza: #747784;
-            --branco: #fff;
+            --verde-suave: #f1f8ee;
+
+            --fundo: #f5f7f5;
+            --branco: #ffffff;
+
+            --texto: #26332a;
+            --cinza: #747e77;
+            --borda: #e5ebe5;
+
+            --sombra: 0 4px 18px rgba(0, 0, 0, .045);
+
+            --raio: 17px;
         }
 
         * {
@@ -24,12 +35,29 @@
             box-sizing: border-box;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: Arial, Helvetica, sans-serif;
-            background: #eef1f5;
+            background: var(--fundo);
             color: var(--texto);
             overflow-x: hidden;
         }
+
+        a {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        button,
+        a {
+            font-family: inherit;
+        }
+
+        /* =====================================
+           ESTRUTURA PRINCIPAL
+        ===================================== */
 
         .pagina {
             width: 100%;
@@ -37,10 +65,24 @@
             min-height: 100vh;
             margin: auto;
             background: var(--fundo);
-            padding-bottom: 95px;
+            padding-bottom: 105px;
         }
 
-        /* CABEÇALHO */
+        .conteudo {
+            width: 100%;
+        }
+
+        /* =====================================
+           MENU LATERAL - COMPUTADOR
+        ===================================== */
+
+        .menu-lateral {
+            display: none;
+        }
+
+        /* =====================================
+           CABEÇALHO
+        ===================================== */
 
         .cabecalho {
             padding: 25px 20px;
@@ -50,21 +92,25 @@
         }
 
         .foto-perfil {
-            width: 70px;
-            height: 70px;
+            width: 64px;
+            height: 64px;
             border-radius: 50%;
             background: var(--verde-claro);
+
             display: flex;
             justify-content: center;
             align-items: center;
+
             overflow: hidden;
             flex-shrink: 0;
-            border: 2px solid white;
+
+            border: 3px solid white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .07);
         }
 
         .foto-perfil svg {
-            width: 40px;
-            height: 40px;
+            width: 35px;
+            height: 35px;
             stroke: var(--verde);
             fill: none;
             stroke-width: 1.7;
@@ -83,17 +129,19 @@
 
         .saudacao {
             color: var(--verde-escuro);
-            font-size: 24px;
+            font-size: 23px;
             font-weight: 800;
+
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
         }
 
         .fazenda-nome {
-            margin-top: 7px;
-            font-size: 14px;
-            color: #666;
+            margin-top: 6px;
+            font-size: 13px;
+            color: var(--cinza);
+
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
@@ -101,18 +149,28 @@
 
         .notificacoes {
             position: relative;
-            width: 38px;
-            height: 38px;
+            width: 42px;
+            height: 42px;
+
             display: flex;
             align-items: center;
             justify-content: center;
+
             color: var(--texto);
             text-decoration: none;
+
+            border-radius: 12px;
+            transition: .2s;
+        }
+
+        .notificacoes:hover {
+            background: var(--verde-claro);
+            color: var(--verde);
         }
 
         .notificacoes svg {
-            width: 29px;
-            height: 29px;
+            width: 26px;
+            height: 26px;
             stroke: currentColor;
             fill: none;
             stroke-width: 1.8;
@@ -120,33 +178,50 @@
 
         .contador {
             position: absolute;
-            top: -2px;
-            right: -3px;
-            background: var(--verde);
+            top: 0;
+            right: 0;
+
+            background: #e53935;
             color: white;
+
             border-radius: 20px;
-            min-width: 19px;
-            height: 19px;
-            font-size: 11px;
+            min-width: 18px;
+            height: 18px;
+
+            padding: 0 4px;
+
+            font-size: 10px;
+
             display: flex;
             justify-content: center;
             align-items: center;
         }
 
-        /* RESUMO */
+        /* =====================================
+           RESUMO DA FAZENDA
+        ===================================== */
 
         .resumo {
             margin: 0 18px;
             padding: 23px 10px;
-            border-radius: 17px;
-            background: var(--verde);
+
+            border-radius: var(--raio);
+
+            background: linear-gradient(
+                135deg,
+                #07852f,
+                #056522
+            );
+
             color: white;
-            box-shadow: 0 5px 12px rgba(0,100,35,.18);
+
+            box-shadow: 0 6px 18px rgba(0, 100, 35, .15);
         }
 
         .titulo-resumo {
-            font-size: 20px;
-            margin: 0 10px 20px;
+            font-size: 19px;
+            margin: 0 10px 22px;
+            font-weight: 800;
         }
 
         .resumo-dados {
@@ -156,55 +231,63 @@
 
         .resumo-item {
             text-align: center;
-            padding: 0 4px;
+            padding: 0 5px;
             min-width: 0;
         }
 
         .resumo-item:not(:last-child) {
-            border-right: 1px solid rgba(255,255,255,.25);
+            border-right: 1px solid rgba(255, 255, 255, .23);
         }
 
         .icone-resumo {
-            width: 53px;
-            height: 53px;
-            margin: auto auto 9px;
-            border-radius: 50%;
+            width: 48px;
+            height: 48px;
+
+            margin: auto auto 10px;
+
+            border-radius: 14px;
             background: #e5f2df;
+
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
         .icone-resumo svg {
-            width: 29px;
-            height: 29px;
+            width: 26px;
+            height: 26px;
+
             stroke: #168334;
             fill: none;
             stroke-width: 1.8;
         }
 
         .resumo-label {
-            font-size: 12px;
+            font-size: 11px;
             min-height: 30px;
+
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
         .resumo-valor {
-            font-size: 20px;
+            font-size: 19px;
             font-weight: 800;
             margin-top: 5px;
+
             overflow-wrap: anywhere;
         }
 
-        /* BARRA DA ÁREA DA FAZENDA */
+        /* ÁREA PLANTADA */
 
         .barra-area {
             width: 90%;
             height: 7px;
+
             margin: 11px auto 0;
-            background: rgba(255,255,255,.30);
+
+            background: rgba(255, 255, 255, .28);
             border-radius: 20px;
             overflow: hidden;
         }
@@ -212,39 +295,46 @@
         .barra-area-preenchimento {
             width: 0%;
             height: 100%;
+
             background: #b8f59c;
             border-radius: 20px;
+
             transition: width .6s ease;
         }
 
         .porcentagem-area {
-            font-size: 11px;
+            font-size: 10px;
             margin-top: 7px;
             font-weight: 700;
             text-align: center;
         }
 
         .area-restante {
-            font-size: 10px;
+            font-size: 9px;
             margin-top: 4px;
             opacity: .85;
             text-align: center;
         }
 
-        /* SEÇÕES */
+        /* =====================================
+           SEÇÕES
+        ===================================== */
 
         .secao {
-            margin-top: 27px;
+            margin-top: 28px;
             padding: 0 18px;
         }
 
         .titulo-secao {
-            font-size: 21px;
+            font-size: 20px;
             font-weight: 800;
             margin-bottom: 16px;
+            color: var(--texto);
         }
 
-        /* ACESSOS */
+        /* =====================================
+           ACESSO RÁPIDO
+        ===================================== */
 
         .acessos {
             display: grid;
@@ -253,105 +343,167 @@
         }
 
         .acesso {
-            min-height: 125px;
+            min-height: 118px;
+
             background: white;
-            border-radius: 14px;
+            border: 1px solid transparent;
+
+            border-radius: 15px;
+
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            gap: 12px;
+
+            gap: 11px;
+
             text-decoration: none;
-            color: #202020;
-            font-size: 14px;
+            color: var(--texto);
+
+            font-size: 13px;
             font-weight: 700;
-            box-shadow: 0 3px 9px rgba(0,0,0,.07);
+
+            box-shadow: var(--sombra);
+
+            transition:
+                transform .2s ease,
+                box-shadow .2s ease,
+                border-color .2s ease;
+        }
+
+        .acesso:hover {
+            transform: translateY(-4px);
+            border-color: #c8e4c2;
+
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .07);
+        }
+
+        .acesso:focus-visible {
+            outline: 3px solid #70bd79;
+            outline-offset: 3px;
         }
 
         .icone-acesso {
-            width: 53px;
-            height: 53px;
-            border-radius: 50%;
+            width: 51px;
+            height: 51px;
+
+            border-radius: 15px;
+
             background: var(--verde-claro);
+
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
         .icone-acesso svg {
-            width: 29px;
-            height: 29px;
+            width: 27px;
+            height: 27px;
+
             stroke: #168334;
             fill: none;
             stroke-width: 1.8;
         }
 
-        /* ASSISTENTE */
+        /* =====================================
+           ASSISTENTE AGRO IA
+        ===================================== */
 
         .assistente {
-            margin: 24px 18px 0;
-            padding: 17px;
-            min-height: 132px;
-            border-radius: 15px;
-            background: var(--verde-claro);
-            border: 1px solid #b9d9b1;
+            margin: 25px 18px 0;
+
+            padding: 18px;
+            min-height: 135px;
+
+            border-radius: var(--raio);
+
+            background: linear-gradient(
+                120deg,
+                #e9f5e5,
+                #f4faef
+            );
+
+            border: 1px solid #c9e3c1;
+
             display: flex;
             align-items: flex-start;
             gap: 12px;
+
             position: relative;
-            padding-bottom: 58px;
+            padding-bottom: 59px;
         }
 
         .icone-ia {
-            width: 57px;
-            height: 57px;
-            border-radius: 50%;
+            width: 53px;
+            height: 53px;
+
+            border-radius: 15px;
             background: white;
+
             display: flex;
             align-items: center;
             justify-content: center;
+
             flex-shrink: 0;
         }
 
         .icone-ia svg {
-            width: 39px;
-            height: 39px;
+            width: 35px;
+            height: 35px;
+
             stroke: var(--verde);
             fill: none;
             stroke-width: 1.7;
         }
 
+        .texto-ia {
+            min-width: 0;
+        }
+
         .texto-ia h2 {
-            color: #27852f;
-            font-size: 19px;
-            margin-bottom: 8px;
+            color: var(--verde-escuro);
+            font-size: 17px;
+            margin-bottom: 7px;
         }
 
         .texto-ia p {
-            color: #444;
-            font-size: 13px;
-            line-height: 1.4;
+            color: #526052;
+            font-size: 12px;
+            line-height: 1.5;
         }
 
         .botao-detalhes {
             position: absolute;
             right: 15px;
             bottom: 13px;
+
             padding: 10px 17px;
+
             border-radius: 9px;
+
             background: var(--verde);
             color: white;
+
             text-decoration: none;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 700;
+
+            transition: .2s;
         }
 
-        /* INDICADORES */
+        .botao-detalhes:hover {
+            background: var(--verde-escuro);
+        }
+
+        /* =====================================
+           INDICADORES
+        ===================================== */
 
         .indicadores-cabecalho {
             display: flex;
             justify-content: space-between;
             align-items: center;
+
             margin-bottom: 15px;
         }
 
@@ -362,8 +514,13 @@
         .ver-todos {
             color: var(--verde);
             text-decoration: none;
-            font-size: 13px;
+
+            font-size: 12px;
             font-weight: 700;
+        }
+
+        .ver-todos:hover {
+            text-decoration: underline;
         }
 
         .indicadores {
@@ -373,11 +530,18 @@
         }
 
         .indicador {
-            min-height: 139px;
+            min-height: 137px;
+
             padding: 11px 8px;
+
             background: white;
-            border-radius: 13px;
-            box-shadow: 0 3px 9px rgba(0,0,0,.07);
+            border: 1px solid var(--borda);
+
+            border-radius: 14px;
+
+            box-shadow: var(--sombra);
+
+            min-width: 0;
         }
 
         .indicador-topo {
@@ -387,102 +551,148 @@
         }
 
         .icone-indicador {
-            width: 38px;
-            height: 38px;
-            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+
+            border-radius: 11px;
             background: var(--verde-claro);
+
             display: flex;
             align-items: center;
             justify-content: center;
+
             flex-shrink: 0;
         }
 
         .icone-indicador svg {
-            width: 23px;
-            height: 23px;
+            width: 21px;
+            height: 21px;
+
             stroke: var(--verde);
             fill: none;
             stroke-width: 1.8;
         }
 
         .nome-indicador {
-            font-size: 11px;
+            font-size: 10px;
             font-weight: 700;
         }
 
         .valor-indicador {
             color: var(--verde);
-            font-size: 21px;
+
+            font-size: 19px;
             font-weight: 800;
-            margin-top: 10px;
+
+            margin-top: 12px;
+
+            overflow-wrap: anywhere;
         }
 
         .texto-indicador {
-            font-size: 11px;
-            color: #777;
-            margin-top: 3px;
+            font-size: 10px;
+            color: var(--cinza);
+            margin-top: 4px;
         }
 
         .barra {
             height: 6px;
+
             background: #e7e7e7;
             border-radius: 20px;
-            margin-top: 10px;
+
+            margin-top: 11px;
             overflow: hidden;
         }
 
         .barra-preenchimento {
             width: 0%;
             height: 100%;
+
             background: var(--verde);
             border-radius: 20px;
+
+            transition: width .5s ease;
         }
 
-        /* ESTADO DE CARREGAMENTO */
+        /* =====================================
+           ESTADO DO DASHBOARD
+        ===================================== */
 
         .estado {
-            margin: 15px 18px 0;
+            margin: 20px 18px 0;
+
             font-size: 12px;
-            color: #777;
+            color: var(--cinza);
+
             text-align: center;
-            min-height: 18px;
+            min-height: 20px;
         }
 
-        /* MENU INFERIOR */
+        .estado.erro {
+            color: #c62828;
+        }
+
+        .estado.sucesso {
+            color: var(--verde);
+        }
+
+        /* =====================================
+           MENU INFERIOR - CELULAR
+        ===================================== */
 
         .menu-inferior {
             position: fixed;
+
             bottom: 0;
             left: 50%;
+
             transform: translateX(-50%);
+
             width: 100%;
             max-width: 430px;
+
             height: 76px;
+
             background: white;
+
             border-radius: 19px 19px 0 0;
-            box-shadow: 0 -3px 15px rgba(0,0,0,.08);
+
+            box-shadow: 0 -3px 15px rgba(0, 0, 0, .07);
+
             display: grid;
             grid-template-columns: repeat(5, 1fr);
+
             align-items: center;
+
             z-index: 20;
         }
 
         .menu-item {
             height: 100%;
+
             display: flex;
             flex-direction: column;
+
             align-items: center;
             justify-content: center;
+
             gap: 4px;
+
             color: #747784;
+
             font-size: 10px;
             font-weight: 600;
+
             text-decoration: none;
+
+            transition: .2s;
         }
 
         .menu-item svg {
-            width: 26px;
-            height: 26px;
+            width: 25px;
+            height: 25px;
+
             stroke: currentColor;
             fill: none;
             stroke-width: 1.8;
@@ -493,55 +703,507 @@
         }
 
         .botao-central {
-            width: 55px;
-            height: 55px;
-            margin-top: -26px;
+            width: 54px;
+            height: 54px;
+
+            margin-top: -25px;
+
             border-radius: 50%;
+
             background: var(--verde);
             border: 5px solid var(--fundo);
+
             display: flex;
             align-items: center;
             justify-content: center;
+
+            transition: .2s;
+        }
+
+        .botao-central:hover {
+            background: var(--verde-escuro);
+            transform: translateY(-3px);
         }
 
         .botao-central svg {
-            width: 30px;
-            height: 30px;
+            width: 27px;
+            height: 27px;
+
             stroke: white;
             fill: none;
             stroke-width: 2.2;
         }
 
+        /* =====================================
+           CELULARES PEQUENOS
+        ===================================== */
+
         @media (max-width: 360px) {
+
+            .cabecalho {
+                padding: 20px 13px;
+            }
+
             .saudacao {
-                font-size: 21px;
+                font-size: 19px;
+            }
+
+            .resumo {
+                margin: 0 12px;
             }
 
             .resumo-valor {
-                font-size: 16px;
+                font-size: 15px;
             }
 
             .resumo-label {
-                font-size: 11px;
+                font-size: 10px;
+            }
+
+            .secao {
+                padding: 0 12px;
             }
 
             .acesso {
-                font-size: 12px;
-                min-height: 112px;
+                font-size: 11px;
+                min-height: 105px;
             }
 
             .indicador {
-                padding: 8px 6px;
+                padding: 8px 5px;
             }
 
             .nome-indicador {
+                font-size: 9px;
+            }
+
+            .valor-indicador {
+                font-size: 16px;
+            }
+
+            .assistente {
+                margin-left: 12px;
+                margin-right: 12px;
+            }
+        }
+
+        /* =====================================
+           TABLETS
+        ===================================== */
+
+        @media (min-width: 600px) {
+
+            .pagina {
+                max-width: 700px;
+                padding-bottom: 110px;
+            }
+
+            .cabecalho {
+                padding: 30px;
+            }
+
+            .saudacao {
+                font-size: 27px;
+            }
+
+            .resumo {
+                margin: 0 25px;
+                padding: 28px 20px;
+            }
+
+            .resumo-valor {
+                font-size: 23px;
+            }
+
+            .secao {
+                padding: 0 25px;
+            }
+
+            .acessos {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 15px;
+            }
+
+            .acesso {
+                min-height: 135px;
+            }
+
+            .assistente {
+                margin-left: 25px;
+                margin-right: 25px;
+            }
+
+            .indicadores {
+                gap: 15px;
+            }
+
+            .indicador {
+                padding: 15px;
+            }
+
+            .menu-inferior {
+                max-width: 700px;
+            }
+        }
+
+        /* =====================================
+           COMPUTADORES
+        ===================================== */
+
+        @media (min-width: 1000px) {
+
+            body {
+                background: #f2f5f2;
+            }
+
+            .pagina {
+                max-width: none;
+                width: 100%;
+
+                min-height: 100vh;
+
+                margin: 0;
+                padding: 0 0 30px 260px;
+            }
+
+            .menu-lateral {
+                display: flex;
+
+                flex-direction: column;
+
+                position: fixed;
+                left: 0;
+                top: 0;
+                bottom: 0;
+
+                width: 260px;
+
+                background: white;
+
+                padding: 28px 17px;
+
+                border-right: 1px solid var(--borda);
+
+                z-index: 30;
+            }
+
+            .logo-menu {
+                padding: 0 12px 28px;
+
+                border-bottom: 1px solid var(--borda);
+                margin-bottom: 23px;
+
+                flex-shrink: 0;
+            }
+
+            .logo-menu h2 {
+                font-size: 24px;
+                color: var(--verde-escuro);
+                font-weight: 800;
+            }
+
+            .logo-menu span {
+                color: var(--verde);
+            }
+
+            .logo-menu p {
+                margin-top: 6px;
+                color: var(--cinza);
+                font-size: 11px;
+            }
+
+            .titulo-menu {
                 font-size: 10px;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                color: #9aa39c;
+
+                padding: 0 12px;
+                margin-bottom: 12px;
+
+                flex-shrink: 0;
+            }
+
+            /* MENU COM ROLAGEM */
+
+            .links-menu {
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+
+                flex: 1;
+                min-height: 0;
+
+                overflow-y: auto;
+                overflow-x: hidden;
+
+                padding-right: 3px;
+
+                scrollbar-width: thin;
+                scrollbar-color: #cbdcc9 transparent;
+            }
+
+            .links-menu::-webkit-scrollbar {
+                width: 5px;
+            }
+
+            .links-menu::-webkit-scrollbar-thumb {
+                background: #cbdcc9;
+                border-radius: 10px;
+            }
+
+            .links-menu::-webkit-scrollbar-track {
+                background: transparent;
+            }
+
+            .link-lateral {
+                min-height: 43px;
+
+                display: flex;
+                align-items: center;
+                gap: 13px;
+
+                padding: 8px 13px;
+
+                border-radius: 11px;
+
+                text-decoration: none;
+
+                color: #647067;
+
+                font-size: 13px;
+                font-weight: 600;
+
+                transition: .2s;
+
+                flex-shrink: 0;
+            }
+
+            .link-lateral:hover {
+                background: var(--verde-suave);
+                color: var(--verde);
+            }
+
+            .link-lateral.ativo {
+                background: var(--verde-claro);
+                color: var(--verde-escuro);
+            }
+
+            /* ÍCONES PNG DO MENU LATERAL */
+
+            .icone-lateral {
+                width: 23px;
+                height: 23px;
+
+                object-fit: contain;
+
+                flex-shrink: 0;
+            }
+
+            .link-lateral span {
+                min-width: 0;
+            }
+
+            .menu-rodape {
+                margin-top: 15px;
+                padding: 16px 12px 0;
+
+                border-top: 1px solid var(--borda);
+
+                font-size: 11px;
+                color: var(--cinza);
+                line-height: 1.6;
+
+                flex-shrink: 0;
+            }
+
+            .conteudo {
+                max-width: 1500px;
+                margin: auto;
+                padding: 0 35px;
+            }
+
+            .cabecalho {
+                padding: 30px 0;
+            }
+
+            .foto-perfil {
+                width: 60px;
+                height: 60px;
+            }
+
+            .saudacao {
+                font-size: 25px;
+            }
+
+            .fazenda-nome {
+                font-size: 13px;
+            }
+
+            .resumo {
+                margin: 0;
+                padding: 30px;
+            }
+
+            .titulo-resumo {
+                font-size: 21px;
+            }
+
+            .resumo-dados {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .resumo-item {
+                padding: 5px 20px;
+            }
+
+            .icone-resumo {
+                width: 55px;
+                height: 55px;
+            }
+
+            .resumo-label {
+                font-size: 13px;
+            }
+
+            .resumo-valor {
+                font-size: 25px;
+            }
+
+            .barra-area {
+                max-width: 220px;
             }
 
             .porcentagem-area {
-                font-size: 10px;
+                font-size: 12px;
+            }
+
+            .area-restante {
+                font-size: 11px;
+            }
+
+            .secao {
+                padding: 0;
+                margin-top: 35px;
+            }
+
+            .titulo-secao {
+                font-size: 22px;
+            }
+
+            .acessos {
+                grid-template-columns: repeat(6, 1fr);
+                gap: 15px;
+            }
+
+            .acesso {
+                min-height: 145px;
+                font-size: 13px;
+            }
+
+            .icone-acesso {
+                width: 57px;
+                height: 57px;
+            }
+
+            .assistente {
+                margin: 32px 0 0;
+                padding: 22px 25px 22px 22px;
+                min-height: 105px;
+                align-items: center;
+            }
+
+            .icone-ia {
+                width: 60px;
+                height: 60px;
+            }
+
+            .texto-ia h2 {
+                font-size: 19px;
+            }
+
+            .texto-ia p {
+                font-size: 13px;
+            }
+
+            .botao-detalhes {
+                position: static;
+                margin-left: auto;
+                flex-shrink: 0;
+            }
+
+            .indicadores {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 17px;
+            }
+
+            .indicador {
+                min-height: 155px;
+                padding: 18px;
+            }
+
+            .icone-indicador {
+                width: 43px;
+                height: 43px;
+            }
+
+            .nome-indicador {
+                font-size: 13px;
+            }
+
+            .valor-indicador {
+                font-size: 24px;
+            }
+
+            .texto-indicador {
+                font-size: 12px;
+            }
+
+            .estado {
+                margin: 25px 0 0;
+            }
+
+            .menu-inferior {
+                display: none;
             }
         }
+
+        /* =====================================
+           TELAS GRANDES
+        ===================================== */
+
+        @media (min-width: 1400px) {
+
+            .pagina {
+                padding-left: 280px;
+            }
+
+            .menu-lateral {
+                width: 280px;
+            }
+
+            .conteudo {
+                padding: 0 50px;
+            }
+
+            .acesso {
+                min-height: 155px;
+            }
+        }
+
+        /* ACESSIBILIDADE */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+                animation-duration: .01ms !important;
+            }
+        }
+
     </style>
 </head>
 
@@ -549,376 +1211,608 @@
 
 <div class="pagina">
 
-    <!-- CABEÇALHO -->
+    <!-- =====================================
+         MENU LATERAL - COMPUTADOR
+    ====================================== -->
 
-    <header class="cabecalho">
+    <aside class="menu-lateral">
 
-        <div class="foto-perfil" id="fotoPerfil">
-            <svg viewBox="0 0 24 24">
-                <circle cx="12" cy="8" r="4"></circle>
-                <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path>
-            </svg>
-        </div>
+        <div class="logo-menu">
 
-        <div class="dados-usuario">
+            <h2>AgroGestor<span>+</span></h2>
 
-            <div class="saudacao" id="saudacao">
-                Olá, Usuário
-            </div>
-
-            <div class="fazenda-nome" id="nomeFazenda">
-                Minha propriedade
-            </div>
+            <p>Gestão inteligente da sua fazenda</p>
 
         </div>
 
-        <a href="./notificacoes.html"
-           class="notificacoes"
-           aria-label="Notificações">
-
-            <svg viewBox="0 0 24 24">
-                <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
-                <path d="M10 21h4"></path>
-            </svg>
-
-            <span class="contador">0</span>
-
-        </a>
-
-    </header>
-
-
-    <!-- RESUMO DA FAZENDA -->
-
-    <section class="resumo">
-
-        <h2 class="titulo-resumo">Resumo da Fazenda</h2>
-
-        <div class="resumo-dados">
-
-            <!-- ÁREA DA FAZENDA -->
-
-            <div class="resumo-item">
-
-                <div class="icone-resumo">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M3 20h18M5 20V10l7-6 7 6v10"></path>
-                        <path d="M9 20v-6h6v6"></path>
-                    </svg>
-                </div>
-
-                <div class="resumo-label">Área da fazenda</div>
-
-                <div class="resumo-valor" id="areaFazenda">
-                    —
-                </div>
-
-                <div class="barra-area">
-                    <div
-                        class="barra-area-preenchimento"
-                        id="barraAreaPlantada">
-                    </div>
-                </div>
-
-                <div class="porcentagem-area" id="porcentagemPlantada">
-                    Calculando...
-                </div>
-
-                <div class="area-restante" id="areaNaoPlantada">
-                    Área não plantada: —
-                </div>
-
-            </div>
-
-
-            <!-- TOTAL DE ANIMAIS -->
-
-            <div class="resumo-item">
-
-                <div class="icone-resumo">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M7 10c-2 0-3-2-2-3"></path>
-                        <path d="M17 10c2 0 3-2 2-3"></path>
-                        <path d="M8 8c1-2 7-2 8 0v6c0 3-2 5-4 5s-4-2-4-5z"></path>
-                    </svg>
-                </div>
-
-                <div class="resumo-label">Total de animais</div>
-
-                <div class="resumo-valor" id="totalAnimais">
-                    —
-                </div>
-
-            </div>
-
-
-            <!-- RECEITA MENSAL -->
-
-            <div class="resumo-item">
-
-                <div class="icone-resumo">
-                    <svg viewBox="0 0 24 24">
-                        <circle cx="12" cy="12" r="8"></circle>
-                        <path d="M12 7v10"></path>
-                        <path d="M15 9.5c-.5-1-1.5-1.5-3-1.5-1.5 0-2.5.7-2.5 1.7 0 2.8 5.5 1.2 5.5 4 0 1.1-1 1.8-2.5 1.8-1.2 0-2.2-.4-2.8-1.2"></path>
-                    </svg>
-                </div>
-
-                <div class="resumo-label">Receita mensal</div>
-
-                <div class="resumo-valor" id="receitaMensal">
-                    —
-                </div>
-
-            </div>
-
+        <div class="titulo-menu">
+            Menu principal
         </div>
 
-    </section>
+        <nav class="links-menu" aria-label="Menu principal">
 
+            <a href="./principal.html"
+               class="link-lateral"
+               data-pagina="principal.html">
 
-    <!-- ACESSO RÁPIDO -->
+                <img src="./Inicio.png"
+                     alt=""
+                     class="icone-lateral"
+                     onerror="this.style.visibility='hidden'">
 
-    <section class="secao">
+                <span>Início</span>
 
-        <h2 class="titulo-secao">Acesso rápido</h2>
-
-        <div class="acessos">
-
-            <a href="./rebanho.html" class="acesso">
-                <span class="icone-acesso">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M7 10c-2 0-3-2-2-3"></path>
-                        <path d="M17 10c2 0 3-2 2-3"></path>
-                        <path d="M8 8c1-2 7-2 8 0v6c0 3-2 5-4 5s-4-2-4-5z"></path>
-                    </svg>
-                </span>
-                <span>Rebanho</span>
             </a>
 
-            <a href="./lavoura.html" class="acesso">
-                <span class="icone-acesso">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M12 21V10"></path>
-                        <path d="M12 14c-4-1-6-3.5-6-7 4 .3 6 2.3 6 7z"></path>
-                        <path d="M12 11c1-4 3-6 7-6 .1 3.7-2.2 6-7 6z"></path>
-                    </svg>
-                </span>
-                <span>Lavoura</span>
+            <a href="./fazenda.html"
+               class="link-lateral"
+               data-pagina="fazenda.html">
+
+                <img src="./Fazenda.png"
+                     alt=""
+                     class="icone-lateral"
+                     onerror="this.style.visibility='hidden'">
+
+                <span>Fazenda</span>
+
             </a>
 
-            <a href="./maquinas.html" class="acesso">
-                <span class="icone-acesso">
-                    <svg viewBox="0 0 24 24">
-                        <circle cx="7" cy="17" r="3"></circle>
-                        <circle cx="18" cy="17" r="2"></circle>
-                        <path d="M10 17h6M4 17V9h8l3 5h4M8 9V6h5l2 3"></path>
-                    </svg>
-                </span>
+            <a href="./rebanho.html"
+               class="link-lateral"
+               data-pagina="rebanho.html">
+
+                <img src="./Animais.png"
+                     alt=""
+                     class="icone-lateral"
+                     onerror="this.style.visibility='hidden'">
+
+                <span>Animais</span>
+
+            </a>
+
+            <a href="./lavoura.html"
+               class="link-lateral"
+               data-pagina="lavoura.html">
+
+                <img src="./Lavouras.png"
+                     alt=""
+                     class="icone-lateral"
+                     onerror="this.style.visibility='hidden'">
+
+                <span>Lavouras</span>
+
+            </a>
+
+            <a href="./maquinas.html"
+               class="link-lateral"
+               data-pagina="maquinas.html">
+
+                <img src="./Maquinas.png"
+                     alt=""
+                     class="icone-lateral"
+                     onerror="this.style.visibility='hidden'">
+
                 <span>Máquinas</span>
+
             </a>
 
-            <a href="./estoque.html" class="acesso">
-                <span class="icone-acesso">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M4 8l8-4 8 4-8 4-8-4z"></path>
-                        <path d="M4 8v9l8 4 8-4V8M12 12v9"></path>
-                    </svg>
-                </span>
+            <a href="./estoque.html"
+               class="link-lateral"
+               data-pagina="estoque.html">
+
+                <img src="./Estoque.png"
+                     alt=""
+                     class="icone-lateral"
+                     onerror="this.style.visibility='hidden'">
+
                 <span>Estoque</span>
+
             </a>
 
-            <a href="./financas.html" class="acesso">
-                <span class="icone-acesso">
-                    <svg viewBox="0 0 24 24">
-                        <circle cx="12" cy="12" r="8"></circle>
-                        <path d="M12 7v10M15 9.5c-.5-1-1.5-1.5-3-1.5-1.5 0-2.5.7-2.5 1.7 0 2.8 5.5 1.2 5.5 4 0 1.1-1 1.8-2.5 1.8-1.2 0-2.2-.4-2.8-1.2"></path>
-                    </svg>
-                </span>
+            <a href="./financas.html"
+               class="link-lateral"
+               data-pagina="financas.html">
+
+                <img src="./Financas.png"
+                     alt=""
+                     class="icone-lateral"
+                     onerror="this.style.visibility='hidden'">
+
                 <span>Finanças</span>
+
             </a>
 
-            <a href="./relatorios.html" class="acesso">
-                <span class="icone-acesso">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M5 19V12M12 19V8M19 19V4"></path>
-                    </svg>
-                </span>
+            <a href="./relatorios.html"
+               class="link-lateral"
+               data-pagina="relatorios.html">
+
+                <img src="./Relatorios.png"
+                     alt=""
+                     class="icone-lateral"
+                     onerror="this.style.visibility='hidden'">
+
                 <span>Relatórios</span>
+
             </a>
 
-        </div>
 
-    </section>
+            <a href="./agro-ia.html"
+               class="link-lateral"
+               data-pagina="agro-ia.html">
 
+                <img src="./AgroIA.png"
+                     alt=""
+                     class="icone-lateral"
+                     onerror="this.style.visibility='hidden'">
 
-    <!-- ASSISTENTE -->
+                <span>Agro IA</span>
 
-    <section class="assistente">
-
-        <div class="icone-ia">
-            <svg viewBox="0 0 24 24">
-                <rect x="4" y="7" width="16" height="12" rx="4"></rect>
-                <circle cx="9" cy="13" r="1"></circle>
-                <circle cx="15" cy="13" r="1"></circle>
-                <path d="M9 4h6M12 4v3M8 19c2 2 6 2 8 0"></path>
-            </svg>
-        </div>
-
-        <div class="texto-ia">
-            <h2>Assistente Agro IA</h2>
-            <p>Consulte informações e ferramentas para auxiliar sua propriedade.</p>
-        </div>
-
-        <a href="./assistente.html" class="botao-detalhes">
-            Ver detalhes ›
-        </a>
-
-    </section>
-
-
-    <!-- INDICADORES -->
-
-    <section class="secao">
-
-        <div class="indicadores-cabecalho">
-
-            <h2 class="titulo-secao">Indicadores</h2>
-
-            <a href="./relatorios.html" class="ver-todos">
-                Ver todos ›
             </a>
 
-        </div>
+            <a href="./ajustes.html"
+               class="link-lateral"
+               data-pagina="ajustes.html">
 
-        <div class="indicadores">
+                <img src="./Ajustes.png"
+                     alt=""
+                     class="icone-lateral"
+                     onerror="this.style.visibility='hidden'">
 
-            <!-- MILHO -->
+                <span>Ajustes</span>
 
-            <div class="indicador">
+            </a>
 
-                <div class="indicador-topo">
+            <a href="./perfil.html"
+               class="link-lateral"
+               data-pagina="perfil.html">
 
-                    <div class="icone-indicador">
-                        <svg viewBox="0 0 24 24">
-                            <path d="M12 20V5M12 7c-3-2-5-1-6 1 2 2 4 2 6 1M12 10c3-2 5-1 6 1-2 2-4 2-6 1"></path>
-                        </svg>
-                    </div>
+                <img src="./MeuPerfil.png"
+                     alt=""
+                     class="icone-lateral"
+                     onerror="this.style.visibility='hidden'">
 
-                    <span class="nome-indicador">Milho</span>
+                <span>Meu Perfil</span>
 
-                </div>
+            </a>
 
-                <div class="valor-indicador" id="indicadorMilho">—</div>
-                <div class="texto-indicador">Área plantada</div>
+        </nav>
 
-                <div class="barra">
-                    <div class="barra-preenchimento" id="barraMilho"></div>
-                </div>
+        <div class="menu-rodape">
 
-            </div>
-
-
-            <!-- VACINAÇÃO -->
-
-            <div class="indicador">
-
-                <div class="indicador-topo">
-
-                    <div class="icone-indicador">
-                        <svg viewBox="0 0 24 24">
-                            <path d="M6 18l9-9M9 21l-6-6M14 8l2 2M17 5l2 2"></path>
-                        </svg>
-                    </div>
-
-                    <span class="nome-indicador">Vacinação</span>
-
-                </div>
-
-                <div class="valor-indicador" id="indicadorVacinacao">—</div>
-                <div class="texto-indicador">Pendências</div>
-
-                <div class="barra">
-                    <div class="barra-preenchimento" id="barraVacinacao"></div>
-                </div>
-
-            </div>
-
-
-            <!-- ESTOQUE -->
-
-            <div class="indicador">
-
-                <div class="indicador-topo">
-
-                    <div class="icone-indicador">
-                        <svg viewBox="0 0 24 24">
-                            <path d="M4 8l8-4 8 4-8 4-8-4zM4 8v9l8 4 8-4V8M12 12v9"></path>
-                        </svg>
-                    </div>
-
-                    <span class="nome-indicador">Estoque</span>
-
-                </div>
-
-                <div class="valor-indicador" id="indicadorEstoque">—</div>
-                <div class="texto-indicador">Itens cadastrados</div>
-
-                <div class="barra">
-                    <div class="barra-preenchimento" id="barraEstoque"></div>
-                </div>
-
-            </div>
+            AgroGestor+ v2.0<br>
+            Gestão inteligente rural
 
         </div>
 
-    </section>
+    </aside>
 
 
-    <div class="estado" id="estadoDashboard">
-        Carregando informações da propriedade...
-    </div>
+    <!-- =====================================
+         CONTEÚDO
+    ====================================== -->
+
+    <main class="conteudo">
+
+        <!-- CABEÇALHO -->
+
+        <header class="cabecalho">
+
+            <div class="foto-perfil" id="fotoPerfil">
+
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="8" r="4"></circle>
+                    <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path>
+                </svg>
+
+            </div>
+
+            <div class="dados-usuario">
+
+                <div class="saudacao" id="saudacao">
+                    Olá, Usuário
+                </div>
+
+                <div class="fazenda-nome" id="nomeFazenda">
+                    Minha propriedade
+                </div>
+
+            </div>
+
+            <a href="./notificacoes.html"
+               class="notificacoes"
+               aria-label="Notificações">
+
+                <svg viewBox="0 0 24 24">
+                    <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+                    <path d="M10 21h4"></path>
+                </svg>
+
+                <span class="contador" id="contadorNotificacoes">
+                    0
+                </span>
+
+            </a>
+
+        </header>
 
 
-    <!-- MENU INFERIOR -->
+        <!-- RESUMO -->
 
-    <nav class="menu-inferior">
+        <section class="resumo">
+
+            <h2 class="titulo-resumo">
+                Resumo da Fazenda
+            </h2>
+
+            <div class="resumo-dados">
+
+                <div class="resumo-item">
+
+                    <div class="icone-resumo">
+
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 20h18M5 20V10l7-6 7 6v10"></path>
+                            <path d="M9 20v-6h6v6"></path>
+                        </svg>
+
+                    </div>
+
+                    <div class="resumo-label">
+                        Área da fazenda
+                    </div>
+
+                    <div class="resumo-valor" id="areaFazenda">
+                        —
+                    </div>
+
+                    <div class="barra-area">
+                        <div class="barra-area-preenchimento" id="barraAreaPlantada"></div>
+                    </div>
+
+                    <div class="porcentagem-area" id="porcentagemPlantada">
+                        Calculando...
+                    </div>
+
+                    <div class="area-restante" id="areaNaoPlantada">
+                        Área não plantada: —
+                    </div>
+
+                </div>
+
+
+                <div class="resumo-item">
+
+                    <div class="icone-resumo">
+
+                        <svg viewBox="0 0 24 24">
+                            <path d="M7 10c-2 0-3-2-2-3"></path>
+                            <path d="M17 10c2 0 3-2 2-3"></path>
+                            <path d="M8 8c1-2 7-2 8 0v6c0 3-2 5-4 5s-4-2-4-5z"></path>
+                        </svg>
+
+                    </div>
+
+                    <div class="resumo-label">
+                        Total de animais
+                    </div>
+
+                    <div class="resumo-valor" id="totalAnimais">
+                        —
+                    </div>
+
+                </div>
+
+
+                <div class="resumo-item">
+
+                    <div class="icone-resumo">
+
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="8"></circle>
+                            <path d="M12 7v10"></path>
+                            <path d="M15 9.5c-.5-1-1.5-1.5-3-1.5-1.5 0-2.5.7-2.5 1.7 0 2.8 5.5 1.2 5.5 4 0 1.1-1 1.8-2.5 1.8"></path>
+                        </svg>
+
+                    </div>
+
+                    <div class="resumo-label">
+                        Receita mensal
+                    </div>
+
+                    <div class="resumo-valor" id="receitaMensal">
+                        —
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ACESSO RÁPIDO -->
+
+        <section class="secao">
+
+            <h2 class="titulo-secao">
+                Acesso rápido
+            </h2>
+
+            <div class="acessos">
+
+                <a href="./rebanho.html" class="acesso">
+                    <span class="icone-acesso">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M7 10c-2 0-3-2-2-3"></path>
+                            <path d="M17 10c2 0 3-2 2-3"></path>
+                            <path d="M8 8c1-2 7-2 8 0v6c0 3-2 5-4 5s-4-2-4-5z"></path>
+                        </svg>
+                    </span>
+                    <span>Rebanho</span>
+                </a>
+
+                <a href="./lavoura.html" class="acesso">
+                    <span class="icone-acesso">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 21V10"></path>
+                            <path d="M12 14c-4-1-6-3.5-6-7 4 .3 6 2.3 6 7z"></path>
+                            <path d="M12 11c1-4 3-6 7-6 .1 3.7-2.2 6-7 6z"></path>
+                        </svg>
+                    </span>
+                    <span>Lavoura</span>
+                </a>
+
+                <a href="./maquinas.html" class="acesso">
+                    <span class="icone-acesso">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="7" cy="17" r="3"></circle>
+                            <circle cx="18" cy="17" r="2"></circle>
+                            <path d="M10 17h6M4 17V9h8l3 5h4M8 9V6h5l2 3"></path>
+                        </svg>
+                    </span>
+                    <span>Máquinas</span>
+                </a>
+
+                <a href="./estoque.html" class="acesso">
+                    <span class="icone-acesso">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 8l8-4 8 4-8 4-8-4z"></path>
+                            <path d="M4 8v9l8 4 8-4V8M12 12v9"></path>
+                        </svg>
+                    </span>
+                    <span>Estoque</span>
+                </a>
+
+                <a href="./financas.html" class="acesso">
+                    <span class="icone-acesso">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="8"></circle>
+                            <path d="M12 7v10M15 9.5c-.5-1-1.5-1.5-3-1.5-1.5 0-2.5.7-2.8-1.2"></path>
+                        </svg>
+                    </span>
+                    <span>Finanças</span>
+                </a>
+
+                <a href="./relatorios.html" class="acesso">
+                    <span class="icone-acesso">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M5 19V12M12 19V8M19 19V4"></path>
+                        </svg>
+                    </span>
+                    <span>Relatórios</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ASSISTENTE -->
+
+        <section class="assistente">
+
+            <div class="icone-ia">
+
+                <svg viewBox="0 0 24 24">
+                    <rect x="4" y="7" width="16" height="12" rx="4"></rect>
+                    <circle cx="9" cy="13" r="1"></circle>
+                    <circle cx="15" cy="13" r="1"></circle>
+                    <path d="M9 4h6M12 4v3M8 19c2 2 6 2 8 0"></path>
+                </svg>
+
+            </div>
+
+            <div class="texto-ia">
+
+                <h2>Assistente Agro IA</h2>
+
+                <p>
+                    Consulte informações e ferramentas para auxiliar
+                    na administração da sua propriedade rural.
+                </p>
+
+            </div>
+
+            <a href="./assistente.html" class="botao-detalhes">
+                Acessar assistente ›
+            </a>
+
+        </section>
+
+
+        <!-- INDICADORES -->
+
+        <section class="secao">
+
+            <div class="indicadores-cabecalho">
+
+                <h2 class="titulo-secao">
+                    Indicadores
+                </h2>
+
+                <a href="./relatorios.html" class="ver-todos">
+                    Ver todos ›
+                </a>
+
+            </div>
+
+            <div class="indicadores">
+
+                <div class="indicador">
+
+                    <div class="indicador-topo">
+
+                        <div class="icone-indicador">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 20V5M12 7c-3-2-5-1-6 1 2 2 4 2 6 1M12 10c3-2 5-1 6 1-2 2-4 2-6 1"></path>
+                            </svg>
+                        </div>
+
+                        <span class="nome-indicador">Milho</span>
+
+                    </div>
+
+                    <div class="valor-indicador" id="indicadorMilho">—</div>
+
+                    <div class="texto-indicador">Área plantada</div>
+
+                    <div class="barra">
+                        <div class="barra-preenchimento" id="barraMilho"></div>
+                    </div>
+
+                </div>
+
+
+                <div class="indicador">
+
+                    <div class="indicador-topo">
+
+                        <div class="icone-indicador">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M6 18l9-9M9 21l-6-6M14 8l2 2M17 5l2 2"></path>
+                            </svg>
+                        </div>
+
+                        <span class="nome-indicador">Vacinação</span>
+
+                    </div>
+
+                    <div class="valor-indicador" id="indicadorVacinacao">—</div>
+
+                    <div class="texto-indicador">Pendências</div>
+
+                    <div class="barra">
+                        <div class="barra-preenchimento" id="barraVacinacao"></div>
+                    </div>
+
+                </div>
+
+
+                <div class="indicador">
+
+                    <div class="indicador-topo">
+
+                        <div class="icone-indicador">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M4 8l8-4 8 4-8 4-8-4zM4 8v9l8 4 8-4V8M12 12v9"></path>
+                            </svg>
+                        </div>
+
+                        <span class="nome-indicador">Estoque</span>
+
+                    </div>
+
+                    <div class="valor-indicador" id="indicadorEstoque">—</div>
+
+                    <div class="texto-indicador">Itens cadastrados</div>
+
+                    <div class="barra">
+                        <div class="barra-preenchimento" id="barraEstoque"></div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <div class="estado"
+             id="estadoDashboard"
+             role="status"
+             aria-live="polite">
+
+            Carregando informações da propriedade...
+
+        </div>
+
+    </main>
+
+
+    <!-- =====================================
+         MENU INFERIOR - CELULAR
+         PRESERVADO COM SVG
+    ====================================== -->
+
+    <nav class="menu-inferior" aria-label="Navegação principal">
 
         <a href="./principal.html" class="menu-item ativo">
+
             <svg viewBox="0 0 24 24">
                 <path d="M3 11l9-8 9 8M5 10v10h14V10M9 20v-6h6v6"></path>
             </svg>
+
             <span>Início</span>
+
         </a>
+
 
         <a href="./rebanho.html" class="menu-item">
+
             <svg viewBox="0 0 24 24">
-                <path d="M7 10c-2-0-3-2-2-3M17 10c2 0 3-2 2-3M8 8c1-2 7-2 8 0v6c0 3-2 5-4 5s-4-2-4-5z"></path>
+                <path d="M7 10c-2 0-3-2-2-3M17 10c2 0 3-2 2-3M8 8c1-2 7-2 8 0v6c0 3-2 5-4 5s-4-2-4-5z"></path>
             </svg>
+
             <span>Rebanho</span>
+
         </a>
 
-        <a href="./adicionaranimal.html" class="menu-item" aria-label="Adicionar animal">
+
+        <a href="./adicionaranimal.html"
+           class="menu-item"
+           aria-label="Adicionar animal">
+
             <span class="botao-central">
+
                 <svg viewBox="0 0 24 24">
                     <path d="M12 5v14M5 12h14"></path>
                 </svg>
+
             </span>
+
         </a>
 
+
         <a href="./relatorios.html" class="menu-item">
+
             <svg viewBox="0 0 24 24">
                 <path d="M5 19V12M12 19V8M19 19V4"></path>
             </svg>
+
             <span>Relatórios</span>
+
         </a>
 
+
         <a href="./perfil.html" class="menu-item">
+
             <svg viewBox="0 0 24 24">
                 <circle cx="12" cy="8" r="4"></circle>
                 <path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"></path>
             </svg>
+
             <span>Perfil</span>
+
         </a>
 
     </nav>
@@ -926,60 +1820,150 @@
 </div>
 
 
-<!-- SUPABASE -->
+<!-- =====================================
+     SUPABASE
+====================================== -->
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="./supabase.js"></script>
 
+
 <script>
+
 "use strict";
+
+
+/* =====================================
+   CONEXÃO
+===================================== */
 
 const db = window.agroSupabase;
 
+
+if (!db) {
+    console.error("Supabase não foi inicializado.");
+}
+
+
+/* =====================================
+   DESTAQUE AUTOMÁTICO DO MENU LATERAL
+===================================== */
+
+function destacarPaginaAtual() {
+
+    const paginaAtual =
+        window.location.pathname.split("/").pop().toLowerCase() ||
+        "principal.html";
+
+    document.querySelectorAll(".link-lateral").forEach(link => {
+
+        const paginaLink = link.dataset.pagina?.toLowerCase();
+
+        const ativo = paginaLink === paginaAtual;
+
+        link.classList.toggle("ativo", ativo);
+
+        if (ativo) {
+            link.setAttribute("aria-current", "page");
+        } else {
+            link.removeAttribute("aria-current");
+        }
+
+    });
+
+}
+
+
+/* =====================================
+   ELEMENTOS
+===================================== */
+
 const elementos = {
+
     saudacao: document.getElementById("saudacao"),
+
     fazenda: document.getElementById("nomeFazenda"),
+
     animais: document.getElementById("totalAnimais"),
+
     area: document.getElementById("areaFazenda"),
+
     receita: document.getElementById("receitaMensal"),
+
     estado: document.getElementById("estadoDashboard"),
+
     foto: document.getElementById("fotoPerfil"),
+
     barraArea: document.getElementById("barraAreaPlantada"),
+
     porcentagemArea: document.getElementById("porcentagemPlantada"),
-    areaNaoPlantada: document.getElementById("areaNaoPlantada")
+
+    areaNaoPlantada: document.getElementById("areaNaoPlantada"),
+
+    indicadorMilho: document.getElementById("indicadorMilho"),
+
+    barraMilho: document.getElementById("barraMilho")
+
 };
 
+
 let usuarioAtual = null;
+
 let canalAtualizacoes = null;
+
 let atualizando = false;
 
+let atualizacaoPendente = false;
+
+let temporizadorRealtime = null;
+
 let areaTotalPlantada = 0;
+
 let areaTotalFazenda = 0;
 
 
-// FORMATAÇÃO DE NÚMEROS
+/* =====================================
+   FORMATAÇÃO
+===================================== */
 
 function numeroBR(valor) {
+
     return Number(valor || 0).toLocaleString("pt-BR", {
         maximumFractionDigits: 2
     });
+
 }
 
+
 function moedaBR(valor) {
+
     return Number(valor || 0).toLocaleString("pt-BR", {
         style: "currency",
         currency: "BRL"
     });
+
 }
 
-function definirEstado(texto) {
+
+function definirEstado(texto, tipo = "") {
+
     elementos.estado.textContent = texto;
+
+    elementos.estado.className = "estado";
+
+    if (tipo) {
+        elementos.estado.classList.add(tipo);
+    }
+
 }
 
 
-// DADOS DO USUÁRIO
+/* =====================================
+   DADOS DO USUÁRIO
+===================================== */
 
 function mostrarNomeUsuario(usuario) {
+
     const meta = usuario.user_metadata || {};
 
     const nome =
@@ -997,6 +1981,7 @@ function mostrarNomeUsuario(usuario) {
         null;
 
     if (foto) {
+
         elementos.foto.innerHTML = "";
 
         const img = document.createElement("img");
@@ -1005,22 +1990,29 @@ function mostrarNomeUsuario(usuario) {
         img.alt = "Foto do perfil";
 
         img.onerror = () => {
+
             elementos.foto.innerHTML = `
                 <svg viewBox="0 0 24 24">
                     <circle cx="12" cy="8" r="4"></circle>
                     <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path>
                 </svg>
             `;
+
         };
 
         elementos.foto.appendChild(img);
+
     }
+
 }
 
 
-// PROPRIEDADE
+/* =====================================
+   PROPRIEDADE
+===================================== */
 
 async function carregarPropriedade() {
+
     const { data, error } = await db
         .from("propriedades")
         .select("nome")
@@ -1028,21 +2020,37 @@ async function carregarPropriedade() {
         .limit(1);
 
     if (error) {
-        console.error("Erro ao carregar propriedade:", error.message);
-        return;
+
+        console.error(
+            "Erro ao carregar propriedade:",
+            error.message
+        );
+
+        return false;
+
     }
 
     if (data && data.length > 0 && data[0].nome) {
+
         elementos.fazenda.textContent = data[0].nome;
+
     } else {
+
         elementos.fazenda.textContent = "Minha propriedade";
+
     }
+
+    return true;
+
 }
 
 
-// ANIMAIS
+/* =====================================
+   ANIMAIS
+===================================== */
 
 async function carregarAnimais() {
+
     const { count, error } = await db
         .from("animais")
         .select("id", {
@@ -1052,55 +2060,81 @@ async function carregarAnimais() {
         .eq("user_id", usuarioAtual.id);
 
     if (error) {
-        console.error("Erro ao carregar animais:", error.message);
-        return;
+
+        console.error(
+            "Erro ao carregar animais:",
+            error.message
+        );
+
+        return false;
+
     }
 
     elementos.animais.textContent = count ?? 0;
+
+    return true;
+
 }
 
 
-// LAVOURAS
+/* =====================================
+   LAVOURAS
+===================================== */
 
 async function carregarLavouras() {
+
     const { data, error } = await db
         .from("lavouras")
         .select("area,variedade")
         .eq("user_id", usuarioAtual.id);
 
     if (error) {
-        console.error("Erro ao carregar lavouras:", error.message);
-        return;
+
+        console.error(
+            "Erro ao carregar lavouras:",
+            error.message
+        );
+
+        return false;
+
     }
 
     const lavouras = data || [];
 
-    // Soma todas as áreas cadastradas.
     areaTotalPlantada = lavouras.reduce(
         (soma, item) => soma + Number(item.area || 0),
         0
     );
 
-    // Calcula a área plantada de milho.
     const areaMilho = lavouras
+
         .filter(item =>
-            String(item.variedade || "").toLowerCase().includes("milho")
+            String(item.variedade || "")
+                .toLowerCase()
+                .includes("milho")
         )
+
         .reduce(
             (soma, item) => soma + Number(item.area || 0),
             0
         );
 
-    document.getElementById("indicadorMilho").textContent =
+    elementos.indicadorMilho.textContent =
         numeroBR(areaMilho) + " ha";
 
     await carregarAreaFazenda();
+
+    return true;
+
 }
 
 
-// ÁREA TOTAL DA FAZENDA E PORCENTAGEM PLANTADA
+/* =====================================
+   ÁREA DA FAZENDA
+===================================== */
 
 async function carregarAreaFazenda() {
+
     const { data, error } = await db
         .from("configuracoes_relatorios")
         .select("area_fazenda")
@@ -1108,8 +2142,14 @@ async function carregarAreaFazenda() {
         .maybeSingle();
 
     if (error) {
-        console.error("Erro ao carregar área da fazenda:", error.message);
-        return;
+
+        console.error(
+            "Erro ao carregar área da fazenda:",
+            error.message
+        );
+
+        return false;
+
     }
 
     areaTotalFazenda = Number(data?.area_fazenda || 0);
@@ -1120,10 +2160,10 @@ async function carregarAreaFazenda() {
     let porcentagem = 0;
 
     if (areaTotalFazenda > 0) {
-        porcentagem = (areaTotalPlantada / areaTotalFazenda) * 100;
+        porcentagem =
+            (areaTotalPlantada / areaTotalFazenda) * 100;
     }
 
-    // A barra não ultrapassa 100%.
     const porcentagemBarra = Math.max(
         0,
         Math.min(porcentagem, 100)
@@ -1141,13 +2181,28 @@ async function carregarAreaFazenda() {
     );
 
     elementos.areaNaoPlantada.textContent =
-        "Área não plantada: " + numeroBR(restante) + " ha";
+        "Área não plantada: " +
+        numeroBR(restante) +
+        " ha";
+
+    if (porcentagem > 100) {
+
+        elementos.areaNaoPlantada.textContent =
+            "Atenção: área plantada acima da área cadastrada.";
+
+    }
+
+    return true;
+
 }
 
 
-// RECEITAS DO MÊS ATUAL
+/* =====================================
+   RECEITAS DO MÊS
+===================================== */
 
 async function carregarReceitas() {
+
     const agora = new Date();
 
     const ano = agora.getFullYear();
@@ -1158,11 +2213,13 @@ async function carregarReceitas() {
 
     const dataInicial =
         inicio.getFullYear() + "-" +
-        String(inicio.getMonth() + 1).padStart(2, "0") + "-01";
+        String(inicio.getMonth() + 1).padStart(2, "0") +
+        "-01";
 
     const dataFinal =
         proximo.getFullYear() + "-" +
-        String(proximo.getMonth() + 1).padStart(2, "0") + "-01";
+        String(proximo.getMonth() + 1).padStart(2, "0") +
+        "-01";
 
     const { data, error } = await db
         .from("lancamentos_financeiros")
@@ -1173,8 +2230,14 @@ async function carregarReceitas() {
         .lt("data", dataFinal);
 
     if (error) {
-        console.error("Erro ao carregar receitas:", error.message);
-        return;
+
+        console.error(
+            "Erro ao carregar receitas:",
+            error.message
+        );
+
+        return false;
+
     }
 
     const total = (data || []).reduce(
@@ -1183,50 +2246,128 @@ async function carregarReceitas() {
     );
 
     elementos.receita.textContent = moedaBR(total);
+
+    return true;
+
 }
 
 
-// ATUALIZAÇÃO GERAL
+/* =====================================
+   ATUALIZAÇÃO DO DASHBOARD
+===================================== */
 
 async function atualizarDashboard() {
-    if (!usuarioAtual || atualizando) return;
+
+    if (!usuarioAtual) return;
+
+    if (atualizando) {
+
+        atualizacaoPendente = true;
+
+        return;
+
+    }
 
     atualizando = true;
 
     try {
-        await Promise.all([
+
+        definirEstado("Atualizando informações...");
+
+        const resultados = await Promise.all([
+
             carregarPropriedade(),
+
             carregarAnimais(),
+
             carregarLavouras(),
+
             carregarReceitas()
+
         ]);
 
-        definirEstado("Informações atualizadas.");
+        const tudoAtualizado = resultados.every(
+            resultado => resultado === true
+        );
+
+        if (tudoAtualizado) {
+
+            definirEstado(
+                "Informações atualizadas.",
+                "sucesso"
+            );
+
+        } else {
+
+            definirEstado(
+                "Algumas informações não puderam ser carregadas. Verifique sua conexão.",
+                "erro"
+            );
+
+        }
 
     } catch (erro) {
-        console.error("Erro ao atualizar dashboard:", erro);
+
+        console.error(
+            "Erro ao atualizar dashboard:",
+            erro
+        );
 
         definirEstado(
-            "Algumas informações não puderam ser atualizadas."
+            "Não foi possível atualizar todas as informações.",
+            "erro"
         );
 
     } finally {
+
         atualizando = false;
+
+        if (atualizacaoPendente) {
+
+            atualizacaoPendente = false;
+
+            atualizarDashboard();
+
+        }
+
     }
+
 }
 
 
-// REALTIME
+/* =====================================
+   ATUALIZAÇÃO CONTROLADA PELO REALTIME
+===================================== */
+
+function agendarAtualizacao() {
+
+    clearTimeout(temporizadorRealtime);
+
+    temporizadorRealtime = setTimeout(() => {
+        atualizarDashboard();
+    }, 700);
+
+}
+
+
+/* =====================================
+   REALTIME
+===================================== */
 
 function configurarRealtime() {
+
     if (canalAtualizacoes) {
+
         db.removeChannel(canalAtualizacoes);
+
+        canalAtualizacoes = null;
+
     }
 
     canalAtualizacoes = db
+
         .channel("dashboard-" + usuarioAtual.id)
 
-        // ANIMAIS
         .on(
             "postgres_changes",
             {
@@ -1235,10 +2376,9 @@ function configurarRealtime() {
                 table: "animais",
                 filter: "user_id=eq." + usuarioAtual.id
             },
-            () => carregarAnimais()
+            () => agendarAtualizacao()
         )
 
-        // LAVOURAS
         .on(
             "postgres_changes",
             {
@@ -1247,10 +2387,9 @@ function configurarRealtime() {
                 table: "lavouras",
                 filter: "user_id=eq." + usuarioAtual.id
             },
-            () => carregarLavouras()
+            () => agendarAtualizacao()
         )
 
-        // FINANÇAS
         .on(
             "postgres_changes",
             {
@@ -1259,10 +2398,9 @@ function configurarRealtime() {
                 table: "lancamentos_financeiros",
                 filter: "user_id=eq." + usuarioAtual.id
             },
-            () => carregarReceitas()
+            () => agendarAtualizacao()
         )
 
-        // CONFIGURAÇÕES DA FAZENDA
         .on(
             "postgres_changes",
             {
@@ -1271,33 +2409,52 @@ function configurarRealtime() {
                 table: "configuracoes_relatorios",
                 filter: "user_id=eq." + usuarioAtual.id
             },
-            () => carregarAreaFazenda()
+            () => agendarAtualizacao()
         )
 
         .subscribe(status => {
-            console.log("Realtime do dashboard:", status);
+
+            console.log(
+                "Realtime do dashboard:",
+                status
+            );
+
         });
+
 }
 
 
-// INICIALIZAÇÃO
+/* =====================================
+   INICIALIZAÇÃO
+===================================== */
 
 async function iniciarDashboard() {
+
+    destacarPaginaAtual();
+
     if (!db) {
+
         definirEstado(
-            "Erro: conexão com Supabase não carregada."
+            "Erro: conexão com Supabase não carregada.",
+            "erro"
         );
+
         return;
+
     }
 
     try {
+
         definirEstado("Verificando sua conta...");
 
         const { data, error } = await db.auth.getUser();
 
         if (error || !data.user) {
-            window.location.replace("./login.html");
+
+            window.location.replace("./entrar.html");
+
             return;
+
         }
 
         usuarioAtual = data.user;
@@ -1309,40 +2466,68 @@ async function iniciarDashboard() {
         configurarRealtime();
 
     } catch (erro) {
-        console.error("Erro ao iniciar dashboard:", erro);
+
+        console.error(
+            "Erro ao iniciar dashboard:",
+            erro
+        );
 
         definirEstado(
-            "Não foi possível carregar os dados."
+            "Não foi possível carregar os dados.",
+            "erro"
         );
+
     }
+
 }
 
-iniciarDashboard();
 
-
-// ATUALIZA AO VOLTAR PARA A PÁGINA
+/* =====================================
+   EVENTOS DA PÁGINA
+===================================== */
 
 window.addEventListener("pageshow", () => {
+
     if (usuarioAtual) {
         atualizarDashboard();
     }
+
 });
 
+
 document.addEventListener("visibilitychange", () => {
+
     if (!document.hidden && usuarioAtual) {
         atualizarDashboard();
     }
+
 });
 
 
-// LIMPEZA DO REALTIME
+/* =====================================
+   LIMPEZA DO REALTIME
+===================================== */
 
 window.addEventListener("pagehide", () => {
+
+    clearTimeout(temporizadorRealtime);
+
     if (canalAtualizacoes && db) {
+
         db.removeChannel(canalAtualizacoes);
+
         canalAtualizacoes = null;
+
     }
+
 });
+
+
+/* =====================================
+   EXECUTAR
+===================================== */
+
+iniciarDashboard();
 
 </script>
 

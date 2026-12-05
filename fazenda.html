@@ -7,6 +7,7 @@
 
     <title>Minha Fazenda - AgroGestor+</title>
 
+    <!-- SUPABASE -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="./supabase.js"></script>
 
@@ -15,18 +16,24 @@
             --verde: #07852f;
             --verde-escuro: #056522;
             --verde-claro: #eaf5e9;
+            --verde-suave: #f2f8f0;
             --fundo: #f5f7f4;
             --texto: #263328;
             --cinza: #718071;
             --borda: #e0e8df;
             --branco: #ffffff;
             --vermelho: #d83b3b;
+            --sombra: 0 4px 18px rgba(25, 70, 30, .06);
         }
 
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
@@ -36,343 +43,680 @@
             min-height: 100vh;
         }
 
-        button, input, select, textarea {
+        button,
+        input,
+        select,
+        textarea {
             font: inherit;
         }
 
-        .topo {
-            background: linear-gradient(135deg, var(--verde-escuro), var(--verde));
-            color: white;
-            padding: 18px 5%;
+        /* =====================================
+           ESTRUTURA PRINCIPAL
+        ===================================== */
+
+        .app-layout {
+            min-height: 100vh;
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            flex-wrap: wrap;
+        }
+
+        /* =====================================
+           MENU LATERAL DESKTOP
+        ===================================== */
+
+        .navegacao {
+            width: 245px;
+            min-width: 245px;
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            background: var(--branco);
+            border-right: 1px solid var(--borda);
+            padding: 25px 16px;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            overflow-y: auto;
         }
 
         .marca {
             display: flex;
             align-items: center;
-            gap: 12px;
-        }
-
-        .marca img {
-            width: 55px;
-            height: 55px;
-            object-fit: contain;
-            background: white;
-            border-radius: 12px;
-            padding: 4px;
-        }
-
-        .marca h1 {
-            font-size: 21px;
-        }
-
-        .marca p {
-            font-size: 12px;
-            opacity: .85;
-            margin-top: 4px;
-        }
-
-        .voltar {
-            color: white;
-            text-decoration: none;
-            border: 1px solid rgba(255,255,255,.55);
-            border-radius: 9px;
-            padding: 10px 16px;
-            font-size: 14px;
-        }
-
-        .voltar:hover {
-            background: rgba(255,255,255,.15);
-        }
-
-        .container {
-            max-width: 1050px;
-            margin: 28px auto;
-            padding: 0 18px 35px;
-        }
-
-        .introducao {
-            margin-bottom: 22px;
-        }
-
-        .introducao h2 {
-            font-size: 26px;
-            color: var(--verde-escuro);
-            margin-bottom: 7px;
-        }
-
-        .introducao p {
-            color: var(--cinza);
-            line-height: 1.5;
-            font-size: 14px;
-        }
-
-        .status-card {
-            background: var(--branco);
-            border: 1px solid var(--borda);
-            border-radius: 14px;
-            padding: 17px;
-            margin-bottom: 22px;
-        }
-
-        .status-topo {
-            display: flex;
-            justify-content: space-between;
             gap: 10px;
-            margin-bottom: 12px;
-            font-size: 14px;
+            padding: 5px 8px 28px;
+            color: var(--verde-escuro);
+            font-size: 19px;
             font-weight: bold;
         }
 
-        .barra {
+        .marca img {
+            width: 43px;
+            height: 43px;
+            object-fit: contain;
+        }
+
+        .titulo-menu {
+            color: #9aa59a;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin: 8px 10px 13px;
+            text-transform: uppercase;
+        }
+
+        .links-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .link-lateral {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #718071;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            transition: .2s;
+        }
+
+        .link-lateral:hover {
+            background: var(--verde-suave);
+            color: var(--verde);
+        }
+
+        .link-lateral.ativo {
+            background: var(--verde-claro);
+            color: var(--verde-escuro);
+            font-weight: bold;
+        }
+
+        .icone-lateral {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        .menu-rodape {
+            margin-top: auto;
+            padding: 15px 8px 5px;
+            color: #9aa59a;
+            font-size: 10px;
+            line-height: 1.7;
+            border-top: 1px solid var(--borda);
+        }
+
+        /* =====================================
+           CONTEÚDO
+        ===================================== */
+
+        .conteudo-app {
+            width: calc(100% - 245px);
+            margin-left: 245px;
+            min-height: 100vh;
+        }
+
+        .topo {
+            background: var(--branco);
+            border-bottom: 1px solid var(--borda);
+            padding: 25px 35px;
+        }
+
+        .topo h1 {
+            color: var(--verde-escuro);
+            font-size: 25px;
+            margin-bottom: 7px;
+        }
+
+        .topo p {
+            color: var(--cinza);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .conteudo {
+            max-width: 1150px;
+            margin: 0 auto;
+            padding: 28px 35px 45px;
+        }
+
+        /* =====================================
+           INTRODUÇÃO
+        ===================================== */
+
+        .introducao {
+            background: linear-gradient(115deg, #056522, #07852f);
+            color: white;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 5px 15px rgba(5, 101, 34, .13);
+        }
+
+        .introducao h2 {
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .introducao p {
+            font-size: 12px;
+            line-height: 1.6;
+            opacity: .9;
+            max-width: 600px;
+        }
+
+        .icone-introducao {
+            width: 60px;
+            height: 60px;
+            min-width: 60px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, .16);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icone-introducao svg {
+            width: 34px;
+            height: 34px;
+            stroke: white;
+            fill: none;
+            stroke-width: 1.6;
+        }
+
+        /* =====================================
+           PROGRESSO
+        ===================================== */
+
+        .cartao-progresso {
+            background: white;
+            border: 1px solid var(--borda);
+            border-radius: 13px;
+            padding: 19px;
+            margin-bottom: 22px;
+            box-shadow: var(--sombra);
+        }
+
+        .progresso-topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 13px;
+        }
+
+        .progresso-topo h3 {
+            color: var(--texto);
+            font-size: 13px;
+        }
+
+        .porcentagem {
+            color: var(--verde);
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .barra-fundo {
             width: 100%;
             height: 9px;
-            background: #e8eee7;
+            background: #edf1eb;
             border-radius: 20px;
             overflow: hidden;
         }
 
         .barra-progresso {
-            height: 100%;
             width: 0%;
+            height: 100%;
             background: var(--verde);
             border-radius: 20px;
             transition: width .3s;
         }
 
-        .mensagem {
-            display: none;
-            padding: 13px 15px;
-            border-radius: 10px;
-            margin-bottom: 18px;
-            font-size: 14px;
+        .texto-progresso {
+            color: var(--cinza);
+            font-size: 11px;
+            margin-top: 9px;
+        }
+
+        /* =====================================
+           CARTÕES
+        ===================================== */
+
+        .cartao {
+            background: white;
+            border: 1px solid var(--borda);
+            border-radius: 14px;
+            padding: 23px;
+            margin-bottom: 19px;
+            box-shadow: var(--sombra);
+            scroll-margin-top: 20px;
+        }
+
+        .cabecalho-cartao {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #edf1eb;
+        }
+
+        .icone-cartao {
+            width: 42px;
+            height: 42px;
+            border-radius: 11px;
+            background: var(--verde-claro);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--verde);
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .cabecalho-cartao h2 {
+            color: var(--verde-escuro);
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .cabecalho-cartao p {
+            color: var(--cinza);
+            font-size: 11px;
             line-height: 1.4;
         }
 
-        .mensagem.sucesso {
-            display: block;
-            background: #e5f5e8;
-            color: #17632a;
-        }
+        /* =====================================
+           CAMPOS
+        ===================================== */
 
-        .mensagem.erro {
-            display: block;
-            background: #fdeaea;
-            color: #a52222;
-        }
-
-        .secao {
-            background: var(--branco);
-            border: 1px solid var(--borda);
-            border-radius: 15px;
-            padding: 23px;
-            margin-bottom: 19px;
-            box-shadow: 0 3px 12px rgba(0,0,0,.025);
-        }
-
-        .secao-titulo {
-            display: flex;
-            align-items: center;
-            gap: 11px;
-            padding-bottom: 17px;
-            margin-bottom: 19px;
-            border-bottom: 1px solid var(--borda);
-        }
-
-        .icone {
-            width: 39px;
-            height: 39px;
-            display: grid;
-            place-items: center;
-            background: var(--verde-claro);
-            border-radius: 11px;
-            font-size: 20px;
-        }
-
-        .secao-titulo h3 {
-            font-size: 17px;
-            color: var(--verde-escuro);
-        }
-
-        .secao-titulo p {
-            color: var(--cinza);
-            font-size: 12px;
-            margin-top: 4px;
-        }
-
-        .grade {
+        .grade-campos {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 17px;
+            gap: 17px 14px;
         }
 
         .campo {
             display: flex;
             flex-direction: column;
-            gap: 7px;
+            min-width: 0;
         }
 
         .campo.completo {
             grid-column: 1 / -1;
         }
 
-        label {
-            font-size: 13px;
+        .campo label {
+            font-size: 11px;
+            color: #536353;
             font-weight: bold;
-            color: #3c4c3d;
+            margin-bottom: 7px;
+        }
+
+        .campo label .obrigatorio {
+            color: var(--vermelho);
         }
 
         .campo input,
         .campo select,
         .campo textarea {
             width: 100%;
-            min-width: 0;
-            padding: 12px 13px;
             border: 1px solid var(--borda);
+            background: #fcfdfb;
             border-radius: 9px;
+            padding: 12px;
             outline: none;
-            background: white;
             color: var(--texto);
-            font-size: 14px;
+            font-size: 12px;
+            transition: .2s;
+        }
+
+        .campo input,
+        .campo select {
+            height: 43px;
+        }
+
+        .campo textarea {
+            min-height: 95px;
+            resize: vertical;
+            line-height: 1.5;
         }
 
         .campo input:focus,
         .campo select:focus,
         .campo textarea:focus {
             border-color: var(--verde);
-            box-shadow: 0 0 0 3px rgba(7,133,47,.09);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(7, 133, 47, .08);
         }
 
-        .campo textarea {
-            min-height: 95px;
-            resize: vertical;
+        .campo input::placeholder,
+        .campo textarea::placeholder {
+            color: #a0aaa0;
         }
 
-        .ajuda {
-            color: var(--cinza);
-            font-size: 11px;
+        .campo input:disabled,
+        .campo select:disabled {
+            background: #f0f2ef;
+            cursor: not-allowed;
+        }
+
+        .ajuda-campo {
+            color: #899489;
+            font-size: 10px;
+            margin-top: 6px;
             line-height: 1.4;
         }
 
-        .subtitulo {
-            font-size: 13px;
-            font-weight: bold;
-            color: var(--verde-escuro);
-            margin: 20px 0 12px;
+        .linha-botao {
+            display: flex;
+            gap: 8px;
         }
 
-        .opcoes {
+        .linha-botao input {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .botao-cep {
+            border: 0;
+            background: var(--verde-claro);
+            color: var(--verde-escuro);
+            border-radius: 9px;
+            padding: 0 14px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* =====================================
+           CHECKBOXES
+        ===================================== */
+
+        .titulo-opcoes {
+            font-size: 11px;
+            font-weight: bold;
+            color: #536353;
+            margin-bottom: 11px;
+        }
+
+        .grade-opcoes {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 10px;
+            gap: 9px;
         }
 
         .opcao {
             display: flex;
             align-items: center;
-            gap: 9px;
-            padding: 12px;
-            background: #f8faf7;
+            gap: 8px;
+            padding: 11px;
             border: 1px solid var(--borda);
+            background: #fcfdfb;
             border-radius: 9px;
-            font-size: 13px;
-            font-weight: normal;
+            font-size: 11px;
+            color: #536353;
             cursor: pointer;
+            transition: .2s;
+        }
+
+        .opcao:hover {
+            background: var(--verde-suave);
+            border-color: #b8d8b5;
         }
 
         .opcao input {
             accent-color: var(--verde);
-            width: 16px;
-            height: 16px;
-            flex-shrink: 0;
+            width: 15px;
+            height: 15px;
+            cursor: pointer;
         }
+
+        /* =====================================
+           MENSAGENS
+        ===================================== */
+
+        .mensagem {
+            display: none;
+            padding: 13px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .mensagem.sucesso,
+        .mensagem.erro,
+        .mensagem.info {
+            display: block;
+        }
+
+        .mensagem.sucesso {
+            background: #eaf7e9;
+            color: #176321;
+            border: 1px solid #cce5c9;
+        }
+
+        .mensagem.erro {
+            background: #fff0f0;
+            color: #a52c2c;
+            border: 1px solid #f1cccc;
+        }
+
+        .mensagem.info {
+            background: #eef5ff;
+            color: #315b8c;
+            border: 1px solid #d4e3f7;
+        }
+
+        /* =====================================
+           BOTÕES
+        ===================================== */
 
         .acoes {
             display: flex;
             justify-content: flex-end;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-top: 25px;
+            gap: 11px;
+            margin-top: 22px;
         }
 
         .botao {
             border: none;
             border-radius: 10px;
-            padding: 14px 23px;
+            padding: 13px 22px;
+            font-size: 12px;
             font-weight: bold;
             cursor: pointer;
-            font-size: 14px;
+            transition: .2s;
         }
 
-        .botao-salvar {
+        .botao-principal {
             background: var(--verde);
             color: white;
-            min-width: 190px;
+            box-shadow: 0 4px 10px rgba(7, 133, 47, .15);
         }
 
-        .botao-salvar:hover {
+        .botao-principal:hover {
             background: var(--verde-escuro);
         }
 
-        .botao-limpar {
-            background: #edf1ec;
-            color: #536153;
+        .botao-secundario {
+            background: #f0f3ef;
+            color: #657165;
+        }
+
+        .botao-secundario:hover {
+            background: #e4eae2;
         }
 
         .botao:disabled {
-            opacity: .6;
-            cursor: not-allowed;
+            opacity: .65;
+            cursor: wait;
         }
+
+        /* =====================================
+           RODAPÉ
+        ===================================== */
 
         .rodape {
             text-align: center;
-            color: var(--cinza);
-            font-size: 12px;
-            padding: 20px;
+            padding: 15px;
+            color: #9aa399;
+            font-size: 10px;
         }
 
-        @media (max-width: 650px) {
+        /* =====================================
+           MENU MOBILE
+        ===================================== */
+
+        .navegacao-mobile {
+            display: none;
+        }
+
+        .navegacao-mobile .nav-item {
+            text-decoration: none;
+            color: #718071;
+        }
+
+        .navegacao-mobile .nav-item.ativo {
+            color: var(--verde-escuro);
+            background: var(--verde-claro);
+            font-weight: bold;
+        }
+
+        /* =====================================
+           RESPONSIVIDADE
+        ===================================== */
+
+        @media (max-width: 900px) {
+
+            .navegacao {
+                display: none;
+            }
+
+            .conteudo-app {
+                width: 100%;
+                margin-left: 0;
+            }
+
             .topo {
-                padding: 14px 17px;
+                padding: 20px 23px;
             }
 
-            .marca img {
-                width: 47px;
-                height: 47px;
+            .conteudo {
+                padding: 22px 23px 100px;
             }
 
-            .marca h1 {
-                font-size: 17px;
+            .navegacao-mobile {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                height: 67px;
+                background: white;
+                border-top: 1px solid var(--borda);
+                display: flex;
+                align-items: center;
+                justify-content: space-around;
+                z-index: 200;
+                padding: 5px 3px;
             }
 
-            .container {
-                margin-top: 22px;
-                padding: 0 12px 25px;
+            .navegacao-mobile .nav-item {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 4px;
+                padding: 5px 4px;
+                font-size: 9px;
+                border-radius: 8px;
+                flex: 1;
+            }
+
+            .navegacao-mobile .nav-item svg {
+                width: 21px;
+                height: 21px;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 1.8;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+
+            .grade-opcoes {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 550px) {
+
+            .topo {
+                padding: 19px 17px;
+            }
+
+            .topo h1 {
+                font-size: 21px;
+            }
+
+            .conteudo {
+                padding: 17px 13px 95px;
+            }
+
+            .introducao {
+                padding: 18px;
             }
 
             .introducao h2 {
-                font-size: 22px;
+                font-size: 16px;
             }
 
-            .secao {
+            .introducao p {
+                font-size: 11px;
+            }
+
+            .icone-introducao {
+                width: 48px;
+                height: 48px;
+                min-width: 48px;
+            }
+
+            .cartao {
                 padding: 17px 14px;
+                border-radius: 12px;
             }
 
-            .grade {
+            .cabecalho-cartao {
+                margin-bottom: 18px;
+            }
+
+            .grade-campos {
                 grid-template-columns: 1fr;
                 gap: 14px;
             }
 
-            .opcoes {
+            .campo.completo {
+                grid-column: auto;
+            }
+
+            .grade-opcoes {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
 
+            .opcao {
+                padding: 10px 8px;
+                font-size: 10px;
+            }
+
             .acoes {
-                flex-direction: column-reverse;
+                flex-direction: column;
             }
 
             .botao {
@@ -381,12 +725,22 @@
         }
 
         @media (max-width: 360px) {
-            .opcoes {
+
+            .navegacao-mobile .nav-item {
+                font-size: 8px;
+            }
+
+            .navegacao-mobile .nav-item svg {
+                width: 19px;
+                height: 19px;
+            }
+
+            .grade-opcoes {
                 grid-template-columns: 1fr;
             }
 
-            .voltar {
-                padding: 9px 11px;
+            .introducao {
+                gap: 10px;
             }
         }
     </style>
@@ -394,946 +748,1415 @@
 
 <body>
 
-<header class="topo">
+<div class="app-layout">
 
-    <div class="marca">
-        <img src="./AgroGestor.png" alt="Logo AgroGestor+">
+    <!-- =====================================
+         MENU LATERAL DESKTOP
+    ====================================== -->
 
-        <div>
-            <h1>AgroGestor+</h1>
-            <p>Gestão inteligente da propriedade rural</p>
-        </div>
-    </div>
+    <aside class="navegacao">
 
-    <a href="./principal.html" class="voltar">← Voltar ao painel</a>
-
-</header>
-
-<main class="container">
-
-    <div class="introducao">
-        <h2>Minha Fazenda</h2>
-        <p>
-            Cadastre e organize as principais informações da sua propriedade rural.
-            Esses dados ficarão vinculados à sua conta.
-        </p>
-    </div>
-
-    <div class="status-card">
-
-        <div class="status-topo">
-            <span>Preenchimento da propriedade</span>
-            <span id="porcentagem">0%</span>
+        <div class="titulo-menu">
+            Menu principal
         </div>
 
-        <div class="barra">
-            <div class="barra-progresso" id="barraProgresso"></div>
+        <nav class="links-menu" aria-label="Menu principal">
+
+            <a href="./principal.html" class="link-lateral" data-pagina="principal.html">
+                <img src="./Inicio.png" alt="" class="icone-lateral"
+                     onerror="this.style.visibility='hidden'">
+                <span>Início</span>
+            </a>
+
+            <a href="./fazenda.html" class="link-lateral" data-pagina="fazenda.html">
+                <img src="./Fazenda.png" alt="" class="icone-lateral"
+                     onerror="this.style.visibility='hidden'">
+                <span>Fazenda</span>
+            </a>
+
+            <a href="./rebanho.html" class="link-lateral" data-pagina="rebanho.html">
+                <img src="./Animais.png" alt="" class="icone-lateral"
+                     onerror="this.style.visibility='hidden'">
+                <span>Animais</span>
+            </a>
+
+            <a href="./lavoura.html" class="link-lateral" data-pagina="lavoura.html">
+                <img src="./Lavouras.png" alt="" class="icone-lateral"
+                     onerror="this.style.visibility='hidden'">
+                <span>Lavouras</span>
+            </a>
+
+            <a href="./maquinas.html" class="link-lateral" data-pagina="maquinas.html">
+                <img src="./Maquinas.png" alt="" class="icone-lateral"
+                     onerror="this.style.visibility='hidden'">
+                <span>Máquinas</span>
+            </a>
+
+            <a href="./estoque.html" class="link-lateral" data-pagina="estoque.html">
+                <img src="./Estoque.png" alt="" class="icone-lateral"
+                     onerror="this.style.visibility='hidden'">
+                <span>Estoque</span>
+            </a>
+
+            <a href="./financas.html" class="link-lateral" data-pagina="financas.html">
+                <img src="./Financas.png" alt="" class="icone-lateral"
+                     onerror="this.style.visibility='hidden'">
+                <span>Finanças</span>
+            </a>
+
+            <a href="./relatorios.html" class="link-lateral" data-pagina="relatorios.html">
+                <img src="./Relatorios.png" alt="" class="icone-lateral"
+                     onerror="this.style.visibility='hidden'">
+                <span>Relatórios</span>
+            </a>
+
+           
+
+            <a href="./agro-ia.html" class="link-lateral" data-pagina="agro-ia.html">
+                <img src="./AgroIA.png" alt="" class="icone-lateral"
+                     onerror="this.style.visibility='hidden'">
+                <span>Agro IA</span>
+            </a>
+
+            <a href="./ajustes.html" class="link-lateral" data-pagina="ajustes.html">
+                <img src="./Ajustes.png" alt="" class="icone-lateral"
+                     onerror="this.style.visibility='hidden'">
+                <span>Ajustes</span>
+            </a>
+
+            <a href="./perfil.html" class="link-lateral" data-pagina="perfil.html">
+                <img src="./MeuPerfil.png" alt="" class="icone-lateral"
+                     onerror="this.style.visibility='hidden'">
+                <span>Meu Perfil</span>
+            </a>
+
+        </nav>
+
+        <div class="menu-rodape">
+            AgroGestor+ v2.0<br>
+            Gestão inteligente rural
         </div>
 
-    </div>
+    </aside>
 
-    <div id="mensagem" class="mensagem"></div>
 
-    <form id="formFazenda">
+    <!-- =====================================
+         CONTEÚDO PRINCIPAL
+    ====================================== -->
 
-        <!-- IDENTIFICAÇÃO -->
+    <div class="conteudo-app">
 
-        <section class="secao">
+        <header class="topo">
+            <h1>Minha Fazenda</h1>
+            <p>Cadastre e organize as informações da sua propriedade rural.</p>
+        </header>
 
-            <div class="secao-titulo">
-                <div class="icone">🏡</div>
+        <main class="conteudo">
+
+            <section class="introducao">
 
                 <div>
-                    <h3>Identificação da propriedade</h3>
-                    <p>Informações básicas da fazenda</p>
-                </div>
-            </div>
+                    <h2>Informações da propriedade</h2>
 
-            <div class="grade">
-
-                <div class="campo">
-                    <label for="nome">Nome da propriedade *</label>
-                    <input type="text" id="nome" maxlength="120"
-                        placeholder="Ex.: Fazenda Boa Esperança" required>
+                    <p>
+                        Mantenha os dados da sua fazenda atualizados.
+                        Essas informações ajudam a organizar as atividades
+                        e acompanhar a estrutura da propriedade.
+                    </p>
                 </div>
 
-                <div class="campo">
-                    <label for="proprietario">Nome do proprietário</label>
-                    <input type="text" id="proprietario" maxlength="120"
-                        placeholder="Nome completo">
+                <div class="icone-introducao">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3 21h18"></path>
+                        <path d="M5 21V9l7-5 7 5v12"></path>
+                        <path d="M9 21v-6h6v6"></path>
+                        <path d="M9 10h.01M15 10h.01"></path>
+                    </svg>
                 </div>
 
-                <div class="campo">
-                    <label for="telefone">Telefone</label>
-                    <input type="tel" id="telefone" maxlength="25"
-                        placeholder="(00) 00000-0000">
+            </section>
+
+
+            <!-- PROGRESSO -->
+
+            <section class="cartao-progresso">
+
+                <div class="progresso-topo">
+                    <h3>Preenchimento da propriedade</h3>
+                    <span class="porcentagem" id="porcentagem">0%</span>
                 </div>
 
-                <div class="campo">
-                    <label for="email">E-mail de contato</label>
-                    <input type="email" id="email" maxlength="150"
-                        placeholder="exemplo@email.com">
+                <div class="barra-fundo">
+                    <div class="barra-progresso" id="barraProgresso"></div>
                 </div>
 
-                <div class="campo">
-                    <label for="tipoPropriedade">Tipo de propriedade</label>
+                <p class="texto-progresso" id="textoProgresso">
+                    Preencha os campos para completar o cadastro.
+                </p>
 
-                    <select id="tipoPropriedade">
-                        <option value="">Selecione</option>
-                        <option>Fazenda</option>
-                        <option>Sítio</option>
-                        <option>Chácara</option>
-                        <option>Propriedade familiar</option>
-                        <option>Outra</option>
-                    </select>
+            </section>
+
+
+            <div class="mensagem" id="mensagem"
+                 role="status" aria-live="polite"></div>
+
+
+            <form id="formFazenda" autocomplete="on">
+
+                <!-- 1. IDENTIFICAÇÃO -->
+
+                <section class="cartao" id="identificacao">
+
+                    <div class="cabecalho-cartao">
+                        <div class="icone-cartao">🏡</div>
+
+                        <div>
+                            <h2>Identificação da propriedade</h2>
+                            <p>Informações básicas da fazenda.</p>
+                        </div>
+                    </div>
+
+                    <div class="grade-campos">
+
+                        <div class="campo">
+                            <label for="nome">
+                                Nome da propriedade
+                                <span class="obrigatorio">*</span>
+                            </label>
+                            <input type="text" id="nome" maxlength="120"
+                                   placeholder="Ex.: Fazenda Boa Esperança" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="proprietario">Proprietário</label>
+                            <input type="text" id="proprietario" maxlength="120"
+                                   placeholder="Nome do proprietário">
+                        </div>
+
+                        <div class="campo">
+                            <label for="telefone">Telefone</label>
+                            <input type="tel" id="telefone" maxlength="25"
+                                   placeholder="(00) 00000-0000">
+                        </div>
+
+                        <div class="campo">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" maxlength="150"
+                                   placeholder="exemplo@email.com">
+                        </div>
+
+                        <div class="campo">
+                            <label for="tipoPropriedade">Tipo de propriedade</label>
+                            <select id="tipoPropriedade">
+                                <option value="">Selecione</option>
+                                <option value="Fazenda">Fazenda</option>
+                                <option value="Sítio">Sítio</option>
+                                <option value="Chácara">Chácara</option>
+                                <option value="Chácara produtiva">Chácara produtiva</option>
+                                <option value="Assentamento">Assentamento</option>
+                                <option value="Outro">Outro</option>
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <label for="documento">Documento da propriedade</label>
+                            <input type="text" id="documento" maxlength="40"
+                                   placeholder="Matrícula, CAR ou outro">
+                        </div>
+
+                    </div>
+                </section>
+
+
+                <!-- 2. LOCALIZAÇÃO -->
+
+                <section class="cartao" id="localizacao">
+
+                    <div class="cabecalho-cartao">
+                        <div class="icone-cartao">📍</div>
+
+                        <div>
+                            <h2>Localização</h2>
+                            <p>Endereço e localização geográfica.</p>
+                        </div>
+                    </div>
+
+                    <div class="grade-campos">
+
+                        <div class="campo">
+                            <label for="estado">
+                                Estado
+                                <span class="obrigatorio">*</span>
+                            </label>
+
+                            <select id="estado" required>
+                                <option value="">Selecione o estado</option>
+                                <option value="AC">Acre</option>
+                                <option value="AL">Alagoas</option>
+                                <option value="AP">Amapá</option>
+                                <option value="AM">Amazonas</option>
+                                <option value="BA">Bahia</option>
+                                <option value="CE">Ceará</option>
+                                <option value="DF">Distrito Federal</option>
+                                <option value="ES">Espírito Santo</option>
+                                <option value="GO">Goiás</option>
+                                <option value="MA">Maranhão</option>
+                                <option value="MT">Mato Grosso</option>
+                                <option value="MS">Mato Grosso do Sul</option>
+                                <option value="MG">Minas Gerais</option>
+                                <option value="PA">Pará</option>
+                                <option value="PB">Paraíba</option>
+                                <option value="PR">Paraná</option>
+                                <option value="PE">Pernambuco</option>
+                                <option value="PI">Piauí</option>
+                                <option value="RJ">Rio de Janeiro</option>
+                                <option value="RN">Rio Grande do Norte</option>
+                                <option value="RS">Rio Grande do Sul</option>
+                                <option value="RO">Rondônia</option>
+                                <option value="RR">Roraima</option>
+                                <option value="SC">Santa Catarina</option>
+                                <option value="SP">São Paulo</option>
+                                <option value="SE">Sergipe</option>
+                                <option value="TO">Tocantins</option>
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <label for="municipio">
+                                Município
+                                <span class="obrigatorio">*</span>
+                            </label>
+
+                            <select id="municipio" required disabled>
+                                <option value="">Selecione primeiro o estado</option>
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <label for="comunidade">Comunidade / Localidade</label>
+                            <input type="text" id="comunidade" maxlength="120"
+                                   placeholder="Nome da comunidade">
+                        </div>
+
+                        <div class="campo">
+                            <label for="cep">CEP</label>
+
+                            <div class="linha-botao">
+                                <input type="text" id="cep" maxlength="9"
+                                       placeholder="00000-000">
+
+                                <button type="button" class="botao-cep"
+                                        id="botaoConsultarCep">
+                                    Buscar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="campo completo">
+                            <label for="endereco">Endereço / Referência</label>
+                            <input type="text" id="endereco" maxlength="200"
+                                   placeholder="Estrada, referência ou endereço">
+                        </div>
+
+                        <div class="campo">
+                            <label for="latitude">Latitude</label>
+                            <input type="number" id="latitude" step="any"
+                                   min="-90" max="90" placeholder="Ex.: -8.000000">
+                        </div>
+
+                        <div class="campo">
+                            <label for="longitude">Longitude</label>
+                            <input type="number" id="longitude" step="any"
+                                   min="-180" max="180" placeholder="Ex.: -40.000000">
+                        </div>
+
+                    </div>
+                </section>
+
+
+                <!-- 3. ÁREAS -->
+
+                <section class="cartao" id="areas">
+
+                    <div class="cabecalho-cartao">
+                        <div class="icone-cartao">🌱</div>
+
+                        <div>
+                            <h2>Áreas da propriedade</h2>
+                            <p>Distribuição da área rural em hectares.</p>
+                        </div>
+                    </div>
+
+                    <div class="grade-campos">
+
+                        <div class="campo">
+                            <label for="areaTotal">
+                                Área total (hectares)
+                                <span class="obrigatorio">*</span>
+                            </label>
+                            <input type="number" id="areaTotal" min="0"
+                                   step="0.01" placeholder="Ex.: 100" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="areaPastagem">Área de pastagem (ha)</label>
+                            <input type="number" id="areaPastagem" min="0"
+                                   step="0.01" placeholder="Ex.: 40">
+                        </div>
+
+                        <div class="campo">
+                            <label for="areaAgricultura">Área de agricultura (ha)</label>
+                            <input type="number" id="areaAgricultura" min="0"
+                                   step="0.01" placeholder="Ex.: 20">
+                        </div>
+
+                        <div class="campo">
+                            <label for="areaCaatinga">Área de vegetação nativa (ha)</label>
+                            <input type="number" id="areaCaatinga" min="0"
+                                   step="0.01" placeholder="Ex.: 30">
+                        </div>
+
+                        <div class="campo">
+                            <label for="tipoSolo">Tipo de solo</label>
+                            <select id="tipoSolo">
+                                <option value="">Selecione</option>
+                                <option value="Arenoso">Arenoso</option>
+                                <option value="Argiloso">Argiloso</option>
+                                <option value="Humoso">Humoso</option>
+                                <option value="Siltoso">Siltoso</option>
+                                <option value="Pedregoso">Pedregoso</option>
+                                <option value="Misto">Misto</option>
+                                <option value="Outro">Outro</option>
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <label for="vegetacao">Vegetação predominante</label>
+                            <select id="vegetacao">
+                                <option value="">Selecione</option>
+                                <option value="Caatinga">Caatinga</option>
+                                <option value="Cerrado">Cerrado</option>
+                                <option value="Mata Atlântica">Mata Atlântica</option>
+                                <option value="Floresta Amazônica">Floresta Amazônica</option>
+                                <option value="Campos">Campos</option>
+                                <option value="Mista">Mista</option>
+                                <option value="Outra">Outra</option>
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <label for="relevo">Relevo</label>
+                            <select id="relevo">
+                                <option value="">Selecione</option>
+                                <option value="Plano">Plano</option>
+                                <option value="Levemente ondulado">Levemente ondulado</option>
+                                <option value="Ondulado">Ondulado</option>
+                                <option value="Montanhoso">Montanhoso</option>
+                                <option value="Acidentado">Acidentado</option>
+                            </select>
+                        </div>
+
+                        <div class="campo completo">
+                            <p class="ajuda-campo">
+                                A soma das áreas de pastagem, agricultura e vegetação
+                                nativa não pode ultrapassar a área total da propriedade.
+                            </p>
+                        </div>
+
+                    </div>
+                </section>
+
+
+                <!-- 4. RECURSOS HÍDRICOS -->
+
+                <section class="cartao" id="recursos">
+
+                    <div class="cabecalho-cartao">
+                        <div class="icone-cartao">💧</div>
+
+                        <div>
+                            <h2>Recursos hídricos</h2>
+                            <p>Fontes de água disponíveis na propriedade.</p>
+                        </div>
+                    </div>
+
+                    <div class="campo completo">
+
+                        <p class="titulo-opcoes">Fontes de água disponíveis</p>
+
+                        <div class="grade-opcoes">
+
+                            <label class="opcao">
+                                <input type="checkbox" name="recursos" value="Poço">
+                                Poço
+                            </label>
+
+                            <label class="opcao">
+                                <input type="checkbox" name="recursos" value="Cisterna">
+                                Cisterna
+                            </label>
+
+                            <label class="opcao">
+                                <input type="checkbox" name="recursos" value="Açude">
+                                Açude
+                            </label>
+
+                            <label class="opcao">
+                                <input type="checkbox" name="recursos" value="Barragem">
+                                Barragem
+                            </label>
+
+                            <label class="opcao">
+                                <input type="checkbox" name="recursos" value="Rio ou riacho">
+                                Rio ou riacho
+                            </label>
+
+                            <label class="opcao">
+                                <input type="checkbox" name="recursos" value="Nascente">
+                                Nascente
+                            </label>
+
+                            <label class="opcao">
+                                <input type="checkbox" name="recursos" value="Tanque">
+                                Tanque
+                            </label>
+
+                            <label class="opcao">
+                                <input type="checkbox" name="recursos" value="Outra fonte">
+                                Outra fonte
+                            </label>
+
+                        </div>
+                    </div>
+
+                    <div class="grade-campos" style="margin-top:20px;">
+
+                        <div class="campo">
+                            <label for="quantidadeReservatorios">
+                                Quantidade de reservatórios
+                            </label>
+                            <input type="number" id="quantidadeReservatorios"
+                                   min="0" step="1" placeholder="Ex.: 3">
+                        </div>
+
+                        <div class="campo">
+                            <label for="capacidadeAgua">
+                                Capacidade total de água (litros)
+                            </label>
+                            <input type="number" id="capacidadeAgua"
+                                   min="0" step="0.01" placeholder="Ex.: 10000">
+                        </div>
+
+                    </div>
+                </section>
+
+
+                <!-- 5. ESTRUTURA -->
+
+                <section class="cartao" id="estrutura">
+
+                    <div class="cabecalho-cartao">
+                        <div class="icone-cartao">🏗️</div>
+
+                        <div>
+                            <h2>Estrutura da propriedade</h2>
+                            <p>Instalações e equipamentos existentes.</p>
+                        </div>
+                    </div>
+
+                    <div class="grade-campos">
+
+                        <div class="campo">
+                            <label for="currais">Quantidade de currais</label>
+                            <input type="number" id="currais" min="0" step="1" placeholder="0">
+                        </div>
+
+                        <div class="campo">
+                            <label for="apriscos">Quantidade de apriscos</label>
+                            <input type="number" id="apriscos" min="0" step="1" placeholder="0">
+                        </div>
+
+                        <div class="campo">
+                            <label for="galinheiros">Quantidade de galinheiros</label>
+                            <input type="number" id="galinheiros" min="0" step="1" placeholder="0">
+                        </div>
+
+                        <div class="campo">
+                            <label for="estabulos">Quantidade de estábulos</label>
+                            <input type="number" id="estabulos" min="0" step="1" placeholder="0">
+                        </div>
+
+                        <div class="campo">
+                            <label for="galpoes">Quantidade de galpões</label>
+                            <input type="number" id="galpoes" min="0" step="1" placeholder="0">
+                        </div>
+
+                        <div class="campo">
+                            <label for="depositos">Quantidade de depósitos</label>
+                            <input type="number" id="depositos" min="0" step="1" placeholder="0">
+                        </div>
+
+                        <div class="campo">
+                            <label for="cochos">Quantidade de cochos</label>
+                            <input type="number" id="cochos" min="0" step="1" placeholder="0">
+                        </div>
+
+                        <div class="campo">
+                            <label for="bebedouros">Quantidade de bebedouros</label>
+                            <input type="number" id="bebedouros" min="0" step="1" placeholder="0">
+                        </div>
+
+                        <div class="campo completo">
+                            <label for="estadoCercas">Estado das cercas</label>
+                            <select id="estadoCercas">
+                                <option value="">Selecione</option>
+                                <option value="Excelente">Excelente</option>
+                                <option value="Bom">Bom</option>
+                                <option value="Regular">Regular</option>
+                                <option value="Ruim">Ruim</option>
+                                <option value="Necessita manutenção">Necessita manutenção</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </section>
+
+
+                <!-- 6. ATIVIDADES -->
+
+                <section class="cartao" id="atividades">
+
+                    <div class="cabecalho-cartao">
+                        <div class="icone-cartao">🐄</div>
+
+                        <div>
+                            <h2>Atividades da propriedade</h2>
+                            <p>Selecione as atividades desenvolvidas.</p>
+                        </div>
+                    </div>
+
+                    <div class="campo completo">
+
+                        <p class="titulo-opcoes">Criação de animais</p>
+
+                        <div class="grade-opcoes">
+
+                            <label class="opcao">
+                                <input type="checkbox" name="atividades" value="Bovinos">
+                                Bovinos
+                            </label>
+
+                            <label class="opcao">
+                                <input type="checkbox" name="atividades" value="Caprinos">
+                                Caprinos
+                            </label>
+
+                            <label class="opcao">
+                                <input type="checkbox" name="atividades" value="Ovinos">
+                                Ovinos
+                            </label>
+
+                            <label class="opcao">
+                                <input type="checkbox" name="atividades" value="Suínos">
+                                Suínos
+                            </label>
+
+                            <label class="opcao">
+                                <input type="checkbox" name="atividades" value="Equinos">
+                                Equinos
+                            </label>
+
+                            <label class="opcao">
+                                <input type="checkbox" name="atividades" value="Aves">
+                                Aves
+                            </label>
+
+                            <label class="opcao">
+                                <input type="checkbox" name="atividades" value="Asininos e muares">
+                                Asininos e muares
+                            </label>
+
+                            <label class="opcao">
+                                <input type="checkbox" name="atividades" value="Outros animais">
+                                Outros animais
+                            </label>
+
+                        </div>
+                    </div>
+
+                    <div class="campo completo" style="margin-top:22px;">
+
+                        <p class="titulo-opcoes">Produção agrícola</p>
+
+                        <div class="grade-opcoes">
+
+                            <label class="opcao">
+                                <input type="checkbox" name="atividades" value="Milho">
+                                Milho
+                            </label>
+
+                            <label class="opcao">
+                                <input type="checkbox" name="atividades" value="Feijão">
+                                Feijão
+                            </label>
+
+                            <label class="opcao">
+                                <input type="checkbox" name="atividades" value="Mandioca">
+                                Mandioca
+                            </label>
+
+                            <label class="opcao">
+                                <input type="checkbox" name="atividades" value="Sorgo">
+                                Sorgo
+                            </label>
+
+                            <label class="opcao">
+                                <input type="checkbox" name="atividades" value="Palma forrageira">
+                                Palma forrageira
+                            </label>
+
+                            <label class="opcao">
+                                <input type="checkbox" name="atividades" value="Capim">
+                                Capim
+                            </label>
+
+                            <label class="opcao">
+                                <input type="checkbox" name="atividades" value="Fruticultura">
+                                Fruticultura
+                            </label>
+
+                            <label class="opcao">
+                                <input type="checkbox" name="atividades" value="Hortaliças">
+                                Hortaliças
+                            </label>
+
+                            <label class="opcao">
+                                <input type="checkbox" name="atividades" value="Outras culturas">
+                                Outras culturas
+                            </label>
+
+                        </div>
+                    </div>
+
+                </section>
+
+
+                <!-- 7. OBSERVAÇÕES -->
+
+                <section class="cartao" id="observacoes">
+
+                    <div class="cabecalho-cartao">
+                        <div class="icone-cartao">📝</div>
+
+                        <div>
+                            <h2>Observações gerais</h2>
+                            <p>Informações adicionais sobre a propriedade.</p>
+                        </div>
+                    </div>
+
+                    <div class="campo completo">
+
+                        <label for="observacoes">Observações</label>
+
+                        <textarea id="observacoes" maxlength="3000"
+                                  placeholder="Registre informações importantes sobre sua fazenda..."></textarea>
+
+                    </div>
+                </section>
+
+
+                <!-- BOTÕES -->
+
+                <div class="acoes">
+
+                    <button type="reset" class="botao botao-secundario" id="btnLimpar">
+                        Limpar formulário
+                    </button>
+
+                    <button type="submit" class="botao botao-principal" id="btnSalvar">
+                        Salvar propriedade
+                    </button>
+
                 </div>
 
-                <div class="campo">
-                    <label for="documento">CPF ou CNPJ (opcional)</label>
-                    <input type="text" id="documento" maxlength="30"
-                        placeholder="Documento do proprietário">
-                </div>
+            </form>
 
-            </div>
+            <footer class="rodape">
+                AgroGestor+ · Gerencie sua fazenda de forma inteligente.
+            </footer>
 
-        </section>
-
-        <!-- LOCALIZAÇÃO -->
-
-        <section class="secao">
-
-            <div class="secao-titulo">
-                <div class="icone">📍</div>
-
-                <div>
-                    <h3>Localização</h3>
-                    <p>Onde sua propriedade está localizada?</p>
-                </div>
-            </div>
-
-            <div class="grade">
-
-                <div class="campo">
-                    <label for="estado">Estado *</label>
-
-                    <select id="estado" required>
-                        <option value="">Selecione o estado</option>
-                        <option value="AC">Acre</option>
-                        <option value="AL">Alagoas</option>
-                        <option value="AP">Amapá</option>
-                        <option value="AM">Amazonas</option>
-                        <option value="BA">Bahia</option>
-                        <option value="CE">Ceará</option>
-                        <option value="DF">Distrito Federal</option>
-                        <option value="ES">Espírito Santo</option>
-                        <option value="GO">Goiás</option>
-                        <option value="MA">Maranhão</option>
-                        <option value="MT">Mato Grosso</option>
-                        <option value="MS">Mato Grosso do Sul</option>
-                        <option value="MG">Minas Gerais</option>
-                        <option value="PA">Pará</option>
-                        <option value="PB">Paraíba</option>
-                        <option value="PR">Paraná</option>
-                        <option value="PE">Pernambuco</option>
-                        <option value="PI">Piauí</option>
-                        <option value="RJ">Rio de Janeiro</option>
-                        <option value="RN">Rio Grande do Norte</option>
-                        <option value="RS">Rio Grande do Sul</option>
-                        <option value="RO">Rondônia</option>
-                        <option value="RR">Roraima</option>
-                        <option value="SC">Santa Catarina</option>
-                        <option value="SP">São Paulo</option>
-                        <option value="SE">Sergipe</option>
-                        <option value="TO">Tocantins</option>
-                    </select>
-                </div>
-
-                <div class="campo">
-    <label for="municipio">Município *</label>
-
-    <select id="municipio" required disabled>
-        <option value="">Primeiro selecione o estado</option>
-    </select>
-
-    <span class="ajuda">Selecione o município ou informe o CEP para preenchimento automático.</span>
+        </main>
+    </div>
 </div>
 
-                <div class="campo">
-                    <label for="comunidade">Comunidade ou povoado</label>
-                    <input type="text" id="comunidade" maxlength="120"
-                        placeholder="Ex.: Comunidade rural">
-                </div>
 
-                <div class="campo">
-                    <label for="cep">CEP</label>
-                    <input type="text" id="cep" maxlength="15"
-                        placeholder="00000-000">
-                </div>
+<!-- =====================================
+     MENU INFERIOR MOBILE
+====================================== -->
+
+<nav class="navegacao-mobile" aria-label="Navegação mobile">
+
+    <a href="./principal.html" class="nav-item" data-pagina="principal.html">
+        <svg viewBox="0 0 24 24">
+            <path d="m3 10 9-7 9 7"></path>
+            <path d="M5 9v12h14V9"></path>
+            <path d="M9 21v-7h6v7"></path>
+        </svg>
+        Início
+    </a>
+
+    <a href="./rebanho.html" class="nav-item" data-pagina="rebanho.html">
+        <svg viewBox="0 0 24 24">
+            <path d="M4 10 2 7l4 1"></path>
+            <path d="m20 10 2-3-4 1"></path>
+            <path d="M5 10c0-3 3-5 7-5s7 2 7 5v7a5 5 0 0 1-14 0z"></path>
+            <path d="M9 13h.01M15 13h.01M10 18h4"></path>
+        </svg>
+        Animais
+    </a>
+
+    <a href="./fazenda.html" class="nav-item" data-pagina="fazenda.html">
+        <svg viewBox="0 0 24 24">
+            <path d="M3 21h18"></path>
+            <path d="M5 21V9l7-5 7 5v12"></path>
+            <path d="M9 21v-6h6v6"></path>
+        </svg>
+        Fazenda
+    </a>
+
+    <a href="./lavoura.html" class="nav-item" data-pagina="lavoura.html">
+        <svg viewBox="0 0 24 24">
+            <path d="M12 22V9"></path>
+            <path d="M12 14C5 14 4 8 4 5c6 0 8 3 8 9Z"></path>
+            <path d="M12 18c7 0 8-6 8-9-6 0-8 3-8 9Z"></path>
+        </svg>
+        Lavoura
+    </a>
+
+    <a href="./financas.html" class="nav-item" data-pagina="financas.html">
+        <svg viewBox="0 0 24 24">
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <path d="M3 10h18"></path>
+            <path d="M7 15h4"></path>
+        </svg>
+        Financeiro
+    </a>
+
+</nav>
 
-                <div class="campo completo">
-                    <label for="endereco">Endereço ou ponto de referência</label>
-                    <input type="text" id="endereco" maxlength="250"
-                        placeholder="Estrada, região ou referência para chegar à propriedade">
-                </div>
-
-                <div class="campo">
-                    <label for="latitude">Latitude (opcional)</label>
-                    <input type="number" id="latitude" step="any"
-                        min="-90" max="90" placeholder="-7.000000">
-                </div>
-
-                <div class="campo">
-                    <label for="longitude">Longitude (opcional)</label>
-                    <input type="number" id="longitude" step="any"
-                        min="-180" max="180" placeholder="-40.000000">
-                </div>
-
-            </div>
-
-            <p class="ajuda" style="margin-top:12px">
-                As coordenadas podem ser preenchidas posteriormente.
-                Não é necessário informar a localização exata para salvar a propriedade.
-            </p>
-
-        </section>
-
-        <!-- ÁREAS -->
-
-        <section class="secao">
-
-            <div class="secao-titulo">
-                <div class="icone">🌱</div>
-
-                <div>
-                    <h3>Características e áreas</h3>
-                    <p>Dimensões e utilização da propriedade</p>
-                </div>
-            </div>
-
-            <div class="grade">
-
-                <div class="campo">
-                    <label for="areaTotal">Área total (hectares)</label>
-                    <input type="number" id="areaTotal" min="0"
-                        step="0.01" placeholder="Ex.: 50">
-                </div>
-
-                <div class="campo">
-                    <label for="areaPastagem">Área de pastagem (hectares)</label>
-                    <input type="number" id="areaPastagem" min="0"
-                        step="0.01" placeholder="Ex.: 15">
-                </div>
-
-                <div class="campo">
-                    <label for="areaAgricultura">Área de agricultura (hectares)</label>
-                    <input type="number" id="areaAgricultura" min="0"
-                        step="0.01" placeholder="Ex.: 5">
-                </div>
-
-                <div class="campo">
-                    <label for="areaCaatinga">Área de caatinga (hectares)</label>
-                    <input type="number" id="areaCaatinga" min="0"
-                        step="0.01" placeholder="Ex.: 20">
-                </div>
-
-                <div class="campo">
-                    <label for="tipoSolo">Tipo de solo predominante</label>
-
-                    <select id="tipoSolo">
-                        <option value="">Selecione</option>
-                        <option>Arenoso</option>
-                        <option>Argiloso</option>
-                        <option>Pedregoso</option>
-                        <option>Franco</option>
-                        <option>Raso</option>
-                        <option>Misto</option>
-                        <option>Não identificado</option>
-                    </select>
-                </div>
-
-                <div class="campo">
-                    <label for="vegetacao">Vegetação predominante</label>
-
-                    <select id="vegetacao">
-                        <option value="">Selecione</option>
-                        <option>Caatinga</option>
-                        <option>Cerrado</option>
-                        <option>Pastagem cultivada</option>
-                        <option>Vegetação nativa</option>
-                        <option>Mista</option>
-                        <option>Outra</option>
-                    </select>
-                </div>
-
-                <div class="campo">
-                    <label for="relevo">Relevo predominante</label>
-
-                    <select id="relevo">
-                        <option value="">Selecione</option>
-                        <option>Plano</option>
-                        <option>Levemente ondulado</option>
-                        <option>Ondulado</option>
-                        <option>Montanhoso</option>
-                        <option>Misto</option>
-                    </select>
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- ÁGUA -->
-
-        <section class="secao">
-
-            <div class="secao-titulo">
-                <div class="icone">💧</div>
-
-                <div>
-                    <h3>Recursos hídricos</h3>
-                    <p>Fontes de água disponíveis na propriedade</p>
-                </div>
-            </div>
-
-            <p class="subtitulo">Quais recursos sua propriedade possui?</p>
-
-            <div class="opcoes">
-
-                <label class="opcao">
-                    <input type="checkbox" name="recursos" value="Poço">
-                    Poço
-                </label>
-
-                <label class="opcao">
-                    <input type="checkbox" name="recursos" value="Cisterna">
-                    Cisterna
-                </label>
-
-                <label class="opcao">
-                    <input type="checkbox" name="recursos" value="Açude">
-                    Açude
-                </label>
-
-                <label class="opcao">
-                    <input type="checkbox" name="recursos" value="Barragem">
-                    Barragem
-                </label>
-
-                <label class="opcao">
-                    <input type="checkbox" name="recursos" value="Rio ou riacho">
-                    Rio ou riacho
-                </label>
-
-                <label class="opcao">
-                    <input type="checkbox" name="recursos" value="Nascente">
-                    Nascente
-                </label>
-
-                <label class="opcao">
-                    <input type="checkbox" name="recursos" value="Tanque">
-                    Tanque
-                </label>
-
-                <label class="opcao">
-                    <input type="checkbox" name="recursos" value="Outra fonte">
-                    Outra fonte
-                </label>
-
-            </div>
-
-            <div class="grade" style="margin-top:18px">
-
-                <div class="campo">
-                    <label for="quantidadeReservatorios">Quantidade de reservatórios</label>
-                    <input type="number" id="quantidadeReservatorios"
-                        min="0" step="1" placeholder="Ex.: 3">
-                </div>
-
-                <div class="campo">
-                    <label for="capacidadeAgua">Capacidade total (litros)</label>
-                    <input type="number" id="capacidadeAgua"
-                        min="0" step="1" placeholder="Ex.: 20000">
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- ESTRUTURA -->
-
-        <section class="secao">
-
-            <div class="secao-titulo">
-                <div class="icone">🏗️</div>
-
-                <div>
-                    <h3>Estrutura da propriedade</h3>
-                    <p>Instalações e equipamentos rurais</p>
-                </div>
-            </div>
-
-            <div class="grade">
-
-                <div class="campo">
-                    <label for="currais">Quantidade de currais</label>
-                    <input type="number" id="currais" min="0" step="1">
-                </div>
-
-                <div class="campo">
-                    <label for="apriscos">Quantidade de apriscos</label>
-                    <input type="number" id="apriscos" min="0" step="1">
-                </div>
-
-                <div class="campo">
-                    <label for="galinheiros">Quantidade de galinheiros</label>
-                    <input type="number" id="galinheiros" min="0" step="1">
-                </div>
-
-                <div class="campo">
-                    <label for="estabulos">Quantidade de estábulos</label>
-                    <input type="number" id="estabulos" min="0" step="1">
-                </div>
-
-                <div class="campo">
-                    <label for="galpoes">Quantidade de galpões</label>
-                    <input type="number" id="galpoes" min="0" step="1">
-                </div>
-
-                <div class="campo">
-                    <label for="depositos">Quantidade de depósitos</label>
-                    <input type="number" id="depositos" min="0" step="1">
-                </div>
-
-                <div class="campo">
-                    <label for="cochos">Quantidade de cochos</label>
-                    <input type="number" id="cochos" min="0" step="1">
-                </div>
-
-                <div class="campo">
-                    <label for="bebedouros">Quantidade de bebedouros</label>
-                    <input type="number" id="bebedouros" min="0" step="1">
-                </div>
-
-                <div class="campo completo">
-                    <label for="estadoCercas">Estado de conservação das cercas</label>
-
-                    <select id="estadoCercas">
-                        <option value="">Selecione</option>
-                        <option>Ótimo</option>
-                        <option>Bom</option>
-                        <option>Regular</option>
-                        <option>Precisa de manutenção</option>
-                        <option>Não possui cercas</option>
-                    </select>
-                </div>
-
-            </div>
-
-        </section>
-
-        <!-- ATIVIDADES -->
-
-        <section class="secao">
-
-            <div class="secao-titulo">
-                <div class="icone">🐄</div>
-
-                <div>
-                    <h3>Atividades desenvolvidas</h3>
-                    <p>Selecione as atividades realizadas na fazenda</p>
-                </div>
-            </div>
-
-            <p class="subtitulo">Criação de animais</p>
-
-            <div class="opcoes">
-
-                <label class="opcao">
-                    <input type="checkbox" name="atividades" value="Bovinos">
-                    Bovinos
-                </label>
-
-                <label class="opcao">
-                    <input type="checkbox" name="atividades" value="Caprinos">
-                    Caprinos
-                </label>
-
-                <label class="opcao">
-                    <input type="checkbox" name="atividades" value="Ovinos">
-                    Ovinos
-                </label>
-
-                <label class="opcao">
-                    <input type="checkbox" name="atividades" value="Suínos">
-                    Suínos
-                </label>
-
-                <label class="opcao">
-                    <input type="checkbox" name="atividades" value="Equinos">
-                    Equinos
-                </label>
-
-                <label class="opcao">
-                    <input type="checkbox" name="atividades" value="Aves">
-                    Aves
-                </label>
-
-                <label class="opcao">
-                    <input type="checkbox" name="atividades" value="Asininos e muares">
-                    Asininos e muares
-                </label>
-
-                <label class="opcao">
-                    <input type="checkbox" name="atividades" value="Outros animais">
-                    Outros animais
-                </label>
-
-            </div>
-
-            <p class="subtitulo">Agricultura e produção vegetal</p>
-
-            <div class="opcoes">
-
-                <label class="opcao">
-                    <input type="checkbox" name="atividades" value="Milho">
-                    Milho
-                </label>
-
-                <label class="opcao">
-                    <input type="checkbox" name="atividades" value="Feijão">
-                    Feijão
-                </label>
-
-                <label class="opcao">
-                    <input type="checkbox" name="atividades" value="Mandioca">
-                    Mandioca
-                </label>
-
-                <label class="opcao">
-                    <input type="checkbox" name="atividades" value="Sorgo">
-                    Sorgo
-                </label>
-
-                <label class="opcao">
-                    <input type="checkbox" name="atividades" value="Palma forrageira">
-                    Palma forrageira
-                </label>
-
-                <label class="opcao">
-                    <input type="checkbox" name="atividades" value="Capim">
-                    Capim
-                </label>
-
-                <label class="opcao">
-                    <input type="checkbox" name="atividades" value="Fruticultura">
-                    Fruticultura
-                </label>
-
-                <label class="opcao">
-                    <input type="checkbox" name="atividades" value="Hortaliças">
-                    Hortaliças
-                </label>
-
-                <label class="opcao">
-                    <input type="checkbox" name="atividades" value="Outras culturas">
-                    Outras culturas
-                </label>
-
-            </div>
-
-        </section>
-
-        <!-- OBSERVAÇÕES -->
-
-        <section class="secao">
-
-            <div class="secao-titulo">
-                <div class="icone">📝</div>
-
-                <div>
-                    <h3>Observações gerais</h3>
-                    <p>Outras informações importantes sobre a propriedade</p>
-                </div>
-            </div>
-
-            <div class="campo">
-                <label for="observacoes">Descrição da propriedade</label>
-
-                <textarea id="observacoes"
-                    maxlength="3000"
-                    placeholder="Descreva características, particularidades ou outras informações importantes..."></textarea>
-            </div>
-
-        </section>
-
-        <div class="acoes">
-
-            <button type="reset" class="botao botao-limpar">
-                Limpar formulário
-            </button>
-
-            <button type="submit" class="botao botao-salvar" id="btnSalvar">
-                Salvar propriedade
-            </button>
-
-        </div>
-
-    </form>
-
-</main>
-
-<footer class="rodape">
-    AgroGestor+ — Gerencie sua fazenda de forma inteligente.
-</footer>
 
 <script>
+    /* =========================================
+       CONFIGURAÇÕES
+    ========================================= */
+
     const db = window.agroSupabase;
 
     let usuarioAtual = null;
     let propriedadeCarregada = false;
 
     const $ = id => document.getElementById(id);
-    // ======================================
-// MUNICÍPIOS AUTOMÁTICOS PELO ESTADO
-// ======================================
 
-async function carregarMunicipios(uf, municipioSelecionado = "") {
 
-    const campoMunicipio = $("municipio");
+    /* =========================================
+       MENU ATIVO
+    ========================================= */
 
-    campoMunicipio.innerHTML =
-        '<option value="">Carregando municípios...</option>';
+    function atualizarMenuAtivo() {
 
-    campoMunicipio.disabled = true;
+        const paginaAtual = window.location.pathname
+            .split("/")
+            .pop()
+            .toLowerCase();
 
-    if (!uf) {
-        campoMunicipio.innerHTML =
-            '<option value="">Primeiro selecione o estado</option>';
-        return;
-    }
+        document.querySelectorAll(
+            ".link-lateral, .navegacao-mobile .nav-item"
+        ).forEach(link => {
 
-    try {
+            const destino = link.getAttribute("href")
+                ?.split("/")
+                .pop()
+                .toLowerCase();
 
-        const resposta = await fetch(
-            `https://servicodados.ibge.gov.br/api/v1/localidades/estados/${uf}/municipios?orderBy=nome`
-        );
+            const ativo = destino === paginaAtual;
 
-        if (!resposta.ok) {
-            throw new Error("Não foi possível carregar os municípios.");
-        }
+            link.classList.toggle("ativo", ativo);
 
-        const municipios = await resposta.json();
-
-        campoMunicipio.innerHTML =
-            '<option value="">Selecione o município</option>';
-
-        municipios.forEach(municipio => {
-
-            const opcao = document.createElement("option");
-
-            opcao.value = municipio.nome;
-            opcao.textContent = municipio.nome;
-
-            campoMunicipio.appendChild(opcao);
-
-        });
-
-        campoMunicipio.disabled = false;
-
-        if (municipioSelecionado) {
-
-            const encontrado = municipios.find(
-                municipio =>
-                    municipio.nome.toLowerCase() ===
-                    municipioSelecionado.toLowerCase()
-            );
-
-            if (encontrado) {
-                campoMunicipio.value = encontrado.nome;
+            if (ativo) {
+                link.setAttribute("aria-current", "page");
+            } else {
+                link.removeAttribute("aria-current");
             }
 
-        }
-
-    } catch (erro) {
-
-        console.error("Erro ao carregar municípios:", erro);
-
-        campoMunicipio.innerHTML =
-            '<option value="">Erro ao carregar municípios</option>';
-
-        mostrarMensagem(
-            "Não foi possível carregar os municípios. Verifique sua conexão com a internet.",
-            "erro"
-        );
-
-    }
-}
-
-
-// Quando o usuário selecionar um estado
-$("estado").addEventListener("change", async function () {
-
-    await carregarMunicipios(this.value);
-
-});
-
-
-// ======================================
-// PREENCHIMENTO AUTOMÁTICO PELO CEP
-// ======================================
-
-async function consultarCEP() {
-
-    const campoCEP = $("cep");
-
-    const cep = campoCEP.value.replace(/\D/g, "");
-
-    if (cep.length === 0) return;
-
-    if (cep.length !== 8) {
-
-        mostrarMensagem(
-            "Digite um CEP válido com 8 números.",
-            "erro"
-        );
-
-        return;
+        });
     }
 
-    try {
 
-        campoCEP.disabled = true;
+    /* =========================================
+       MENSAGENS
+    ========================================= */
 
-        const resposta = await fetch(
-            `https://viacep.com.br/ws/${cep}/json/`
-        );
+    function mostrarMensagem(texto, tipo = "info") {
 
-        if (!resposta.ok) {
-            throw new Error("Não foi possível consultar o CEP.");
-        }
+        const elemento = $("mensagem");
 
-        const dados = await resposta.json();
+        elemento.textContent = texto;
+        elemento.className = "mensagem " + tipo;
 
-        if (dados.erro) {
-
-            throw new Error("CEP não encontrado.");
-        }
-
-        // Seleciona automaticamente o estado
-        $("estado").value = dados.uf;
-
-        // Carrega os municípios e seleciona o correspondente
-        await carregarMunicipios(
-            dados.uf,
-            dados.localidade
-        );
-
-        // Preenche o CEP formatado
-        campoCEP.value = dados.cep || cep;
-
-        // Preenche o endereço, caso exista
-        if (dados.logradouro) {
-            $("endereco").value = dados.logradouro;
-        }
-
-        // Preenche a comunidade/bairro, quando disponível
-        if (dados.bairro) {
-            $("comunidade").value = dados.bairro;
-        }
-
-        limparMensagem();
-
-    } catch (erro) {
-
-        console.error("Erro ao consultar CEP:", erro);
-
-        mostrarMensagem(
-            erro.message || "Não foi possível consultar esse CEP.",
-            "erro"
-        );
-
-    } finally {
-
-        campoCEP.disabled = false;
-
-    }
-
-}
-
-
-// Consulta quando o usuário termina de digitar o CEP
-$("cep").addEventListener("blur", consultarCEP);
-
-
-// Formatação automática do CEP
-$("cep").addEventListener("input", function () {
-
-    let valor = this.value.replace(/\D/g, "").slice(0, 8);
-
-    if (valor.length > 5) {
-        valor = valor.replace(/^(\d{5})(\d{1,3})$/, "$1-$2");
-    }
-
-    this.value = valor;
-
-});
-
-    function mostrarMensagem(texto, tipo) {
-        const mensagem = $("mensagem");
-
-        mensagem.textContent = texto;
-        mensagem.className = "mensagem " + tipo;
-
-        mensagem.scrollIntoView({
+        elemento.scrollIntoView({
             behavior: "smooth",
             block: "center"
         });
     }
 
+
     function limparMensagem() {
-        $("mensagem").className = "mensagem";
-        $("mensagem").textContent = "";
+
+        const elemento = $("mensagem");
+
+        elemento.textContent = "";
+        elemento.className = "mensagem";
     }
+
+
+    /* =========================================
+       FUNÇÕES DE FORMULÁRIO
+    ========================================= */
 
     function obterValor(id) {
         return $(id).value.trim();
     }
 
+
     function obterNumero(id) {
+
         const valor = obterValor(id);
 
-        if (valor === "") return null;
+        if (valor === "") return 0;
 
-        const numero = Number(valor);
-
-        return Number.isFinite(numero) ? numero : null;
+        return Number(valor);
     }
+
 
     function obterMarcados(nome) {
+
         return Array.from(
-            document.querySelectorAll(`input[name="${nome}"]:checked`)
-        ).map(item => item.value);
+            document.querySelectorAll(
+                `input[name="${nome}"]:checked`
+            )
+        ).map(elemento => elemento.value);
     }
 
-    function marcarOpcoes(nome, valores) {
-        const selecionados = Array.isArray(valores) ? valores : [];
 
-        document.querySelectorAll(`input[name="${nome}"]`).forEach(item => {
-            item.checked = selecionados.includes(item.value);
+    function marcarOpcoes(nome, valores) {
+
+        const selecionados = Array.isArray(valores)
+            ? valores
+            : [];
+
+        document.querySelectorAll(
+            `input[name="${nome}"]`
+        ).forEach(elemento => {
+
+            elemento.checked = selecionados.includes(
+                elemento.value
+            );
+
         });
     }
 
+
     function preencherCampo(id, valor) {
-        $(id).value = valor ?? "";
+
+        const elemento = $(id);
+
+        if (!elemento) return;
+
+        elemento.value = valor ?? "";
     }
 
+
+    /* =========================================
+       MUNICÍPIOS - IBGE
+    ========================================= */
+
+    async function carregarMunicipios(uf, municipioSelecionado = "") {
+
+        const select = $("municipio");
+
+        select.innerHTML = `
+            <option value="">Carregando municípios...</option>
+        `;
+
+        select.disabled = true;
+
+        if (!uf) {
+
+            select.innerHTML = `
+                <option value="">Selecione primeiro o estado</option>
+            `;
+
+            return;
+        }
+
+        try {
+
+            const resposta = await fetch(
+                `https://servicodados.ibge.gov.br/api/v1/localidades/estados/${encodeURIComponent(uf)}/municipios?orderBy=nome`
+            );
+
+            if (!resposta.ok) {
+                throw new Error("Não foi possível carregar os municípios.");
+            }
+
+            const municipios = await resposta.json();
+
+            select.innerHTML = `
+                <option value="">Selecione o município</option>
+            `;
+
+            municipios.forEach(municipio => {
+
+                const opcao = document.createElement("option");
+
+                opcao.value = municipio.nome;
+                opcao.textContent = municipio.nome;
+
+                select.appendChild(opcao);
+
+            });
+
+            select.disabled = false;
+
+            if (municipioSelecionado) {
+                select.value = municipioSelecionado;
+            }
+
+        } catch (erro) {
+
+            console.error(erro);
+
+            select.innerHTML = `
+                <option value="">Erro ao carregar municípios</option>
+            `;
+
+            mostrarMensagem(
+                "Não foi possível carregar os municípios. Verifique sua conexão e tente novamente.",
+                "erro"
+            );
+        }
+    }
+
+
+    $("estado").addEventListener("change", async function () {
+
+        await carregarMunicipios(this.value);
+
+    });
+
+
+    /* =========================================
+       CEP - VIACEP
+    ========================================= */
+
+    async function consultarCEP() {
+
+        const cep = obterValor("cep").replace(/\D/g, "");
+
+        if (cep.length !== 8) {
+
+            mostrarMensagem(
+                "Informe um CEP válido com 8 números.",
+                "erro"
+            );
+
+            return;
+        }
+
+        const botao = $("botaoConsultarCep");
+
+        botao.disabled = true;
+        botao.textContent = "Buscando...";
+
+        try {
+
+            const resposta = await fetch(
+                `https://viacep.com.br/ws/${cep}/json/`
+            );
+
+            if (!resposta.ok) {
+                throw new Error("Não foi possível consultar o CEP.");
+            }
+
+            const dados = await resposta.json();
+
+            if (dados.erro) {
+                throw new Error("CEP não encontrado.");
+            }
+
+            preencherCampo("cep", dados.cep);
+            preencherCampo("estado", dados.uf);
+
+            await carregarMunicipios(
+                dados.uf,
+                dados.localidade
+            );
+
+            preencherCampo("comunidade", dados.bairro);
+            preencherCampo("endereco", dados.logradouro);
+
+            atualizarProgresso();
+
+            mostrarMensagem(
+                "Endereço localizado com sucesso!",
+                "sucesso"
+            );
+
+        } catch (erro) {
+
+            mostrarMensagem(
+                erro.message || "Não foi possível consultar o CEP.",
+                "erro"
+            );
+
+        } finally {
+
+            botao.disabled = false;
+            botao.textContent = "Buscar";
+
+        }
+    }
+
+
+    $("botaoConsultarCep").addEventListener(
+        "click",
+        consultarCEP
+    );
+
+
+    $("cep").addEventListener("input", function () {
+
+        let valor = this.value.replace(/\D/g, "").slice(0, 8);
+
+        if (valor.length > 5) {
+            valor = valor.replace(/^(\d{5})(\d)/, "$1-$2");
+        }
+
+        this.value = valor;
+
+    });
+
+
+    /* =========================================
+       PROGRESSO
+    ========================================= */
+
     function atualizarProgresso() {
+
         const campos = [
             "nome",
             "proprietario",
             "telefone",
+            "email",
+            "tipoPropriedade",
             "estado",
             "municipio",
-            "tipoPropriedade",
+            "comunidade",
+            "endereco",
             "areaTotal",
+            "areaPastagem",
+            "areaAgricultura",
+            "areaCaatinga",
             "tipoSolo",
             "vegetacao",
-            "relevo"
+            "relevo",
+            "observacoes"
         ];
 
-        const preenchidos = campos.filter(id => obterValor(id) !== "").length;
+        let preenchidos = 0;
 
-        const percentual = Math.round(
+        campos.forEach(id => {
+
+            if (obterValor(id) !== "") {
+                preenchidos++;
+            }
+
+        });
+
+        const porcentagem = Math.round(
             (preenchidos / campos.length) * 100
         );
 
-        $("porcentagem").textContent = percentual + "%";
-        $("barraProgresso").style.width = percentual + "%";
+        $("porcentagem").textContent = porcentagem + "%";
+
+        $("barraProgresso").style.width =
+            porcentagem + "%";
+
+        $("textoProgresso").textContent =
+            porcentagem === 100
+                ? "Cadastro principal preenchido!"
+                : "Continue preenchendo os dados da propriedade.";
+
     }
 
+
+    document.querySelectorAll(
+        "#formFazenda input, #formFazenda select, #formFazenda textarea"
+    ).forEach(elemento => {
+
+        elemento.addEventListener("input", atualizarProgresso);
+        elemento.addEventListener("change", atualizarProgresso);
+
+    });
+
+
+    /* =========================================
+       AUTENTICAÇÃO
+    ========================================= */
+
     async function verificarUsuario() {
+
         if (!db) {
-            throw new Error(
-                "Conexão com Supabase não encontrada. Verifique o arquivo supabase.js."
+
+            mostrarMensagem(
+                "Conexão com o Supabase não encontrada. Verifique o arquivo supabase.js.",
+                "erro"
             );
-        }
 
-        const { data, error } = await db.auth.getUser();
+            $("btnSalvar").disabled = true;
 
-        if (error) throw error;
-
-        if (!data.user) {
-            window.location.href = "./login.html";
             return false;
         }
 
-        usuarioAtual = data.user;
+        try {
+
+            const { data, error } = await db.auth.getUser();
+
+            if (error) throw error;
+
+            usuarioAtual = data.user;
+
+            if (!usuarioAtual) {
+
+                window.location.replace("./entrar.html");
+
+                return false;
+            }
+
+            return true;
+
+        } catch (erro) {
+
+            console.error(
+                "Erro ao verificar usuário:",
+                erro
+            );
+
+            mostrarMensagem(
+                "Não foi possível verificar sua sessão. Entre novamente.",
+                "erro"
+            );
+
+            return false;
+        }
+    }
+
+
+    /* =========================================
+       CARREGAR PROPRIEDADE
+    ========================================= */
+
+    async function carregarPropriedade() {
+
+        try {
+
+            const { data, error } = await db
+                .from("propriedades")
+                .select("*")
+                .eq("user_id", usuarioAtual.id)
+                .maybeSingle();
+
+            if (error) throw error;
+
+            if (!data) {
+
+                propriedadeCarregada = false;
+
+                atualizarProgresso();
+
+                return;
+            }
+
+            propriedadeCarregada = true;
+
+
+            /* IDENTIFICAÇÃO */
+
+            preencherCampo("nome", data.nome);
+            preencherCampo("proprietario", data.proprietario);
+            preencherCampo("telefone", data.telefone);
+            preencherCampo("email", data.email);
+            preencherCampo("tipoPropriedade", data.tipo_propriedade);
+            preencherCampo("documento", data.documento);
+
+
+            /* LOCALIZAÇÃO */
+
+            preencherCampo("estado", data.estado);
+
+            await carregarMunicipios(
+                data.estado,
+                data.municipio
+            );
+
+            preencherCampo("comunidade", data.comunidade);
+            preencherCampo("cep", data.cep);
+            preencherCampo("endereco", data.endereco);
+            preencherCampo("latitude", data.latitude);
+            preencherCampo("longitude", data.longitude);
+
+
+            /* ÁREAS */
+
+            preencherCampo("areaTotal", data.area_total);
+            preencherCampo("areaPastagem", data.area_pastagem);
+            preencherCampo("areaAgricultura", data.area_agricultura);
+            preencherCampo("areaCaatinga", data.area_caatinga);
+
+            preencherCampo("tipoSolo", data.tipo_solo);
+            preencherCampo("vegetacao", data.vegetacao);
+            preencherCampo("relevo", data.relevo);
+
+
+            /* RECURSOS HÍDRICOS */
+
+            const recursos = data.recursos_hidricos || {};
+
+            marcarOpcoes(
+                "recursos",
+                recursos.tipos || []
+            );
+
+            preencherCampo(
+                "quantidadeReservatorios",
+                recursos.quantidade_reservatorios
+            );
+
+            preencherCampo(
+                "capacidadeAgua",
+                recursos.capacidade_litros
+            );
+
+
+            /* ESTRUTURA */
+
+            const estrutura = data.estrutura || {};
+
+            preencherCampo("currais", estrutura.currais);
+            preencherCampo("apriscos", estrutura.apriscos);
+            preencherCampo("galinheiros", estrutura.galinheiros);
+            preencherCampo("estabulos", estrutura.estabulos);
+            preencherCampo("galpoes", estrutura.galpoes);
+            preencherCampo("depositos", estrutura.depositos);
+            preencherCampo("cochos", estrutura.cochos);
+            preencherCampo("bebedouros", estrutura.bebedouros);
+            preencherCampo("estadoCercas", estrutura.estado_cercas);
+
+
+            /* ATIVIDADES */
+
+            marcarOpcoes(
+                "atividades",
+                data.atividades || []
+            );
+
+
+            /* OBSERVAÇÕES */
+
+            preencherCampo("observacoes", data.observacoes);
+
+
+            atualizarProgresso();
+
+            $("btnSalvar").textContent =
+                "Atualizar propriedade";
+
+        } catch (erro) {
+
+            console.error(
+                "Erro ao carregar propriedade:",
+                erro
+            );
+
+            mostrarMensagem(
+                "Não foi possível carregar os dados da propriedade: " +
+                (erro.message || "Erro desconhecido."),
+                "erro"
+            );
+        }
+    }
+
+
+    /* =========================================
+       VALIDAR ÁREAS
+    ========================================= */
+
+    function validarAreas() {
+
+        const total = obterNumero("areaTotal");
+        const pastagem = obterNumero("areaPastagem");
+        const agricultura = obterNumero("areaAgricultura");
+        const caatinga = obterNumero("areaCaatinga");
+
+        const valores = [
+            total,
+            pastagem,
+            agricultura,
+            caatinga
+        ];
+
+        if (valores.some(valor =>
+            !Number.isFinite(valor) || valor < 0
+        )) {
+
+            throw new Error(
+                "As áreas devem possuir valores numéricos iguais ou maiores que zero."
+            );
+        }
+
+        if (total <= 0) {
+
+            throw new Error(
+                "Informe uma área total maior que zero."
+            );
+        }
+
+        const soma = pastagem + agricultura + caatinga;
+
+        if (soma > total + 0.000001) {
+
+            throw new Error(
+                "A soma das áreas de pastagem, agricultura e vegetação nativa não pode ultrapassar a área total da propriedade."
+            );
+        }
 
         return true;
     }
 
-    async function carregarPropriedade() {
-        const { data, error } = await db
-            .from("propriedades")
-            .select("*")
-            .eq("user_id", usuarioAtual.id)
-            .maybeSingle();
 
-        if (error) throw error;
+    /* =========================================
+       VALIDAR NÚMEROS E COORDENADAS
+    ========================================= */
 
-        if (!data) {
-            propriedadeCarregada = false;
-            atualizarProgresso();
-            return;
-        }
+    function validarNumeros() {
 
-        propriedadeCarregada = true;
-
-        preencherCampo("nome", data.nome);
-        preencherCampo("proprietario", data.proprietario);
-        preencherCampo("telefone", data.telefone);
-        preencherCampo("email", data.email);
-        preencherCampo("documento", data.documento);
-        preencherCampo("tipoPropriedade", data.tipo_propriedade);
-        preencherCampo("estado", data.estado);
-
-        await carregarMunicipios(
-    data.estado,
-    data.municipio
-);
-
-        preencherCampo("comunidade", data.comunidade);
-        preencherCampo("cep", data.cep);
-        preencherCampo("endereco", data.endereco);
-        preencherCampo("latitude", data.latitude);
-        preencherCampo("longitude", data.longitude);
-
-        preencherCampo("areaTotal", data.area_total);
-        preencherCampo("areaPastagem", data.area_pastagem);
-        preencherCampo("areaAgricultura", data.area_agricultura);
-        preencherCampo("areaCaatinga", data.area_caatinga);
-
-        preencherCampo("tipoSolo", data.tipo_solo);
-        preencherCampo("vegetacao", data.vegetacao);
-        preencherCampo("relevo", data.relevo);
-
-        const recursos = data.recursos_hidricos || {};
-
-        marcarOpcoes("recursos", recursos.tipos);
-
-        preencherCampo(
+        const campos = [
+            "areaTotal",
+            "areaPastagem",
+            "areaAgricultura",
+            "areaCaatinga",
             "quantidadeReservatorios",
-            recursos.quantidade_reservatorios
-        );
-
-        preencherCampo(
             "capacidadeAgua",
-            recursos.capacidade_litros
-        );
-
-        const estrutura = data.estrutura || {};
-
-        const camposEstrutura = [
             "currais",
             "apriscos",
             "galinheiros",
@@ -1341,130 +2164,228 @@ $("cep").addEventListener("input", function () {
             "galpoes",
             "depositos",
             "cochos",
-            "bebedouros",
-            "estadoCercas"
+            "bebedouros"
         ];
 
-        camposEstrutura.forEach(id => {
-            const chave = id === "estadoCercas" ? "estado_cercas" : id;
-            preencherCampo(id, estrutura[chave]);
-        });
+        for (const id of campos) {
 
-        marcarOpcoes("atividades", data.atividades);
+            const elemento = $(id);
 
-        preencherCampo("observacoes", data.observacoes);
+            if (elemento.value.trim() === "") {
+                continue;
+            }
 
-        $("btnSalvar").textContent = "Atualizar propriedade";
+            const valor = Number(elemento.value);
 
-        atualizarProgresso();
-    }
+            if (!Number.isFinite(valor) || valor < 0) {
 
-    function validarAreas() {
-        const total = obterNumero("areaTotal");
-
-        const areas = [
-            obterNumero("areaPastagem"),
-            obterNumero("areaAgricultura"),
-            obterNumero("areaCaatinga")
-        ];
-
-        if (areas.some(area => area !== null && area < 0)) {
-            throw new Error("As áreas não podem ter valores negativos.");
+                throw new Error(
+                    `O campo "${elemento.labels[0]?.textContent || id}" deve possuir um valor válido e não negativo.`
+                );
+            }
         }
 
-        if (total !== null) {
-            const soma = areas.reduce(
-                (soma, area) => soma + (area || 0),
-                0
-            );
+        const inteiros = [
+            "quantidadeReservatorios",
+            "currais",
+            "apriscos",
+            "galinheiros",
+            "estabulos",
+            "galpoes",
+            "depositos",
+            "cochos",
+            "bebedouros"
+        ];
 
-            if (soma > total + 0.000001) {
+        for (const id of inteiros) {
+
+            const valor = obterValor(id);
+
+            if (
+                valor !== "" &&
+                !Number.isInteger(Number(valor))
+            ) {
+
                 throw new Error(
-                    "A soma das áreas de pastagem, agricultura e caatinga não pode ultrapassar a área total."
+                    "As quantidades de estruturas devem ser números inteiros."
                 );
+            }
+        }
+
+        const latitude = obterValor("latitude");
+        const longitude = obterValor("longitude");
+
+        if (latitude !== "") {
+
+            const valor = Number(latitude);
+
+            if (!Number.isFinite(valor) || valor < -90 || valor > 90) {
+                throw new Error("Informe uma latitude entre -90 e 90.");
+            }
+        }
+
+        if (longitude !== "") {
+
+            const valor = Number(longitude);
+
+            if (!Number.isFinite(valor) || valor < -180 || valor > 180) {
+                throw new Error("Informe uma longitude entre -180 e 180.");
             }
         }
     }
 
+
+    /* =========================================
+       MONTAR DADOS PARA O SUPABASE
+    ========================================= */
+
     function montarDados() {
-        validarAreas();
-
-        const estrutura = {
-            currais: obterNumero("currais"),
-            apriscos: obterNumero("apriscos"),
-            galinheiros: obterNumero("galinheiros"),
-            estabulos: obterNumero("estabulos"),
-            galpoes: obterNumero("galpoes"),
-            depositos: obterNumero("depositos"),
-            cochos: obterNumero("cochos"),
-            bebedouros: obterNumero("bebedouros"),
-            estado_cercas: obterValor("estadoCercas") || null
-        };
-
-        const recursosHidricos = {
-            tipos: obterMarcados("recursos"),
-            quantidade_reservatorios: obterNumero("quantidadeReservatorios"),
-            capacidade_litros: obterNumero("capacidadeAgua")
-        };
 
         return {
+
             user_id: usuarioAtual.id,
 
+            /* IDENTIFICAÇÃO */
+
             nome: obterValor("nome"),
-            proprietario: obterValor("proprietario") || null,
-            telefone: obterValor("telefone") || null,
-            email: obterValor("email") || null,
-            documento: obterValor("documento") || null,
-            tipo_propriedade: obterValor("tipoPropriedade") || null,
+            proprietario: obterValor("proprietario"),
+            telefone: obterValor("telefone"),
+            email: obterValor("email"),
+            documento: obterValor("documento"),
+            tipo_propriedade: obterValor("tipoPropriedade"),
+
+
+            /* LOCALIZAÇÃO */
 
             estado: obterValor("estado"),
             municipio: obterValor("municipio"),
-            comunidade: obterValor("comunidade") || null,
-            cep: obterValor("cep") || null,
-            endereco: obterValor("endereco") || null,
+            comunidade: obterValor("comunidade"),
+            cep: obterValor("cep"),
+            endereco: obterValor("endereco"),
 
-            latitude: obterNumero("latitude"),
-            longitude: obterNumero("longitude"),
+            latitude: obterValor("latitude") === ""
+                ? null
+                : Number(obterValor("latitude")),
+
+            longitude: obterValor("longitude") === ""
+                ? null
+                : Number(obterValor("longitude")),
+
+
+            /* ÁREAS */
 
             area_total: obterNumero("areaTotal"),
             area_pastagem: obterNumero("areaPastagem"),
             area_agricultura: obterNumero("areaAgricultura"),
             area_caatinga: obterNumero("areaCaatinga"),
 
-            tipo_solo: obterValor("tipoSolo") || null,
-            vegetacao: obterValor("vegetacao") || null,
-            relevo: obterValor("relevo") || null,
+            tipo_solo: obterValor("tipoSolo"),
+            vegetacao: obterValor("vegetacao"),
+            relevo: obterValor("relevo"),
 
-            recursos_hidricos: recursosHidricos,
-            estrutura: estrutura,
+
+            /* RECURSOS HÍDRICOS */
+
+            recursos_hidricos: {
+
+                tipos: obterMarcados("recursos"),
+
+                quantidade_reservatorios:
+                    obterNumero("quantidadeReservatorios"),
+
+                capacidade_litros:
+                    obterNumero("capacidadeAgua")
+
+            },
+
+
+            /* ESTRUTURA */
+
+            estrutura: {
+
+                currais: obterNumero("currais"),
+                apriscos: obterNumero("apriscos"),
+                galinheiros: obterNumero("galinheiros"),
+                estabulos: obterNumero("estabulos"),
+                galpoes: obterNumero("galpoes"),
+                depositos: obterNumero("depositos"),
+                cochos: obterNumero("cochos"),
+                bebedouros: obterNumero("bebedouros"),
+
+                estado_cercas: obterValor("estadoCercas")
+
+            },
+
+
+            /* ATIVIDADES */
 
             atividades: obterMarcados("atividades"),
 
-            observacoes: obterValor("observacoes") || null
+
+            /* OBSERVAÇÕES */
+
+            observacoes: obterValor("observacoes")
+
         };
     }
 
+
+    /* =========================================
+       SALVAR / ATUALIZAR
+    ========================================= */
+
     async function salvarPropriedade(evento) {
+
         evento.preventDefault();
+
         limparMensagem();
 
         const botao = $("btnSalvar");
 
+        if (!usuarioAtual) {
+
+            mostrarMensagem(
+                "Sua sessão não foi identificada. Entre novamente.",
+                "erro"
+            );
+
+            return;
+        }
+
         try {
-            if (!usuarioAtual) {
-                throw new Error("Sua sessão não foi identificada. Entre novamente.");
-            }
+
+            validarNumeros();
+            validarAreas();
+
+        } catch (erro) {
+
+            mostrarMensagem(
+                erro.message,
+                "erro"
+            );
+
+            return;
+        }
+
+        if (!$("formFazenda").reportValidity()) {
+            return;
+        }
+
+        botao.disabled = true;
+        botao.textContent = "Salvando...";
+
+        try {
 
             const dados = montarDados();
 
-            botao.disabled = true;
-            botao.textContent = "Salvando...";
-
             const { error } = await db
                 .from("propriedades")
-                .upsert(dados, {
-                    onConflict: "user_id"
-                });
+                .upsert(
+                    dados,
+                    {
+                        onConflict: "user_id"
+                    }
+                );
 
             if (error) throw error;
 
@@ -1472,64 +2393,107 @@ $("cep").addEventListener("input", function () {
 
             botao.textContent = "Atualizar propriedade";
 
+            atualizarProgresso();
+
             mostrarMensagem(
-                "Propriedade salva com sucesso! Seus dados estão armazenados no Supabase.",
+                "Propriedade salva com sucesso! Os dados foram atualizados no AgroGestor+.",
                 "sucesso"
             );
 
         } catch (erro) {
-            console.error("Erro ao salvar propriedade:", erro);
+
+            console.error(
+                "Erro ao salvar propriedade:",
+                erro
+            );
 
             mostrarMensagem(
-                erro.message || "Não foi possível salvar os dados da propriedade.",
+                "Não foi possível salvar a propriedade: " +
+                (erro.message || "Erro desconhecido."),
                 "erro"
             );
 
         } finally {
+
             botao.disabled = false;
 
-            if (!propriedadeCarregada) {
-                botao.textContent = "Salvar propriedade";
-            } else {
-                botao.textContent = "Atualizar propriedade";
-            }
+            botao.textContent = propriedadeCarregada
+                ? "Atualizar propriedade"
+                : "Salvar propriedade";
+
         }
     }
 
-    $("formFazenda").addEventListener("submit", salvarPropriedade);
 
-    $("formFazenda").addEventListener("input", atualizarProgresso);
-    $("formFazenda").addEventListener("change", atualizarProgresso);
+    /* =========================================
+       LIMPAR FORMULÁRIO
+    ========================================= */
 
-    $("formFazenda").addEventListener("reset", () => {
-        setTimeout(() => {
-            atualizarProgresso();
-            limparMensagem();
+    $("formFazenda").addEventListener(
+        "reset",
+        function () {
 
-            propriedadeCarregada = false;
-            $("btnSalvar").textContent = "Salvar propriedade";
-        }, 0);
-    });
+            setTimeout(() => {
+
+                limparMensagem();
+
+                $("municipio").innerHTML = `
+                    <option value="">Selecione primeiro o estado</option>
+                `;
+
+                $("municipio").disabled = true;
+
+                atualizarProgresso();
+
+                /*
+                 * Limpar o formulário não apaga os dados
+                 * que já estão salvos no Supabase.
+                 */
+
+                $("btnSalvar").textContent =
+                    propriedadeCarregada
+                        ? "Atualizar propriedade"
+                        : "Salvar propriedade";
+
+            }, 0);
+
+        }
+    );
+
+
+    /* =========================================
+       INICIAR PÁGINA
+    ========================================= */
 
     async function iniciarPagina() {
-        try {
-            const autenticado = await verificarUsuario();
 
-            if (!autenticado) return;
+        atualizarMenuAtivo();
 
-            await carregarPropriedade();
+        const autenticado = await verificarUsuario();
 
-        } catch (erro) {
-            console.error("Erro ao iniciar página:", erro);
-
-            mostrarMensagem(
-                erro.message || "Não foi possível carregar os dados da fazenda.",
-                "erro"
-            );
+        if (!autenticado) {
+            return;
         }
+
+        await carregarPropriedade();
+
+        atualizarProgresso();
+
     }
 
+
+    /* =========================================
+       EVENTOS
+    ========================================= */
+
+    $("formFazenda").addEventListener(
+        "submit",
+        salvarPropriedade
+    );
+
+
     iniciarPagina();
+
 </script>
 
 </body>

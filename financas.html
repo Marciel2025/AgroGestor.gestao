@@ -603,7 +603,7 @@ async function verificarUsuario() {
     const { data, error } = await db.auth.getUser();
 
     if (error || !data.user) {
-        window.location.href = "login.html";
+        window.location.href = "entrar.html";
         return false;
     }
 
