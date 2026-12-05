@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -7,6 +6,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>AgroGestor+</title>
+
+    <!-- CONFIGURAÇÕES PWA -->
+    <link rel="manifest" href="./manifest.json">
+
+    <meta name="theme-color" content="#07852f">
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="AgroGestor+">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+
+    <link rel="apple-touch-icon" href="./icones/icon-192.png">
 
     <style>
         * {
@@ -66,29 +76,21 @@
             width: 310px;
             max-width: 80%;
             height: 54px;
-
             margin: 36px auto 0;
-
             border: none;
             border-radius: 30px;
-
             background: #056522;
             color: white;
-
             font-size: 17px;
             font-weight: bold;
-
             cursor: pointer;
 
-            /* CENTRALIZA O BOTÃO E O TEXTO */
             display: flex;
             align-items: center;
             justify-content: center;
 
-            /* REMOVE O ESTILO DE LINK */
             text-decoration: none;
             text-align: center;
-
             transition: 0.2s;
         }
 
@@ -99,6 +101,45 @@
 
         .botao:active {
             transform: scale(0.98);
+        }
+
+        /* BOTÃO INSTALAR */
+        .botao-instalar {
+            width: 310px;
+            max-width: 80%;
+            min-height: 50px;
+            margin-top: 15px;
+
+            border: 2px solid #056522;
+            border-radius: 30px;
+
+            background: white;
+            color: #056522;
+
+            font-size: 15px;
+            font-weight: bold;
+
+            cursor: pointer;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+
+            transition: 0.2s;
+        }
+
+        .botao-instalar:hover {
+            background: #edf6e9;
+            transform: scale(1.02);
+        }
+
+        .botao-instalar:active {
+            transform: scale(0.98);
+        }
+
+        .botao-instalar[hidden] {
+            display: none;
         }
 
         /* RODAPÉ */
@@ -135,6 +176,11 @@
                 margin: 36px auto 0;
             }
 
+            .botao-instalar {
+                width: 310px;
+                max-width: 90%;
+            }
+
             .rodape {
                 height: 60px;
             }
@@ -165,14 +211,29 @@
                 Gerencie sua fazenda de forma inteligente
             </p>
 
-            <!-- BOTÃO -->
+            <!-- BOTÃO INICIAR JORNADA -->
             <a href="inicio.html" class="botao">
                 INICIAR JORNADA
             </a>
 
+         <!-- BOTÃO INSTALAR APLICATIVO -->
+<button
+    id="instalarAgroGestor"
+    class="botao-instalar"
+    type="button"
+>
+    📲 INSTALAR AGROGESTOR+
+</button>
+
         </main>
 
+        <!-- RODAPÉ -->
+        <footer class="rodape"></footer>
+
     </div>
+
+    <!-- SCRIPT PWA -->
+    <script src="./instalar-pwa.js"></script>
 
 </body>
 
