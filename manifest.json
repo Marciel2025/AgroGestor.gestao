@@ -1,5 +1,5 @@
 {
-    "id": "./",
+    "id": "./index.html",
     "name": "AgroGestor+",
     "short_name": "AgroGestor+",
     "description": "Gerencie sua fazenda de forma inteligente.",
@@ -10,6 +10,7 @@
     "orientation": "any",
     "background_color": "#f5f7f4",
     "theme_color": "#07852f",
+
     "icons": [
         {
             "src": "./icones/icon-192.png",
