@@ -1,4 +1,4 @@
-const CACHE_NAME = "agrogestor-v1";
+const CACHE_NAME = "agrogestor-v2";
 
 const ARQUIVOS = [
     "./",
@@ -8,7 +8,7 @@ const ARQUIVOS = [
     "./icones/icon-512.png"
 ];
 
-// Instalação
+// INSTALAÇÃO
 self.addEventListener("install", event => {
 
     event.waitUntil(
@@ -19,7 +19,7 @@ self.addEventListener("install", event => {
 
 });
 
-// Ativação
+// ATIVAÇÃO
 self.addEventListener("activate", event => {
 
     event.waitUntil(
@@ -43,7 +43,7 @@ self.addEventListener("activate", event => {
 
 });
 
-// Requisições
+// REQUISIÇÕES
 self.addEventListener("fetch", event => {
 
     const requisicao = event.request;
@@ -52,37 +52,18 @@ self.addEventListener("fetch", event => {
 
     const url = new URL(requisicao.url);
 
-    // Não interceptar Supabase ou outros serviços externos.
+    // Não interceptar Supabase ou serviços externos.
     if (url.origin !== self.location.origin) return;
 
+    // Não armazenar páginas HTML com informações dos usuários.
     if (requisicao.mode === "navigate") {
 
         event.respondWith(
 
             fetch(requisicao)
-                .then(resposta => {
-
-                    if (resposta.ok) {
-
-                        const copia = resposta.clone();
-
-                        caches.open(CACHE_NAME)
-                            .then(cache =>
-                                cache.put(requisicao, copia)
-                            );
-
-                    }
-
-                    return resposta;
-
-                })
-
                 .catch(async () => {
 
-                    const pagina = await caches.match(requisicao);
-
-                    if (pagina) return pagina;
-
+                    // Se estiver sem internet, tenta abrir a página inicial.
                     const inicio = await caches.match("./index.html");
 
                     if (inicio) return inicio;

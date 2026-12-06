@@ -2,23 +2,32 @@
 <html lang="pt-BR">
 
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>AgroGestor+</title>
 
-    <!-- CONFIGURAÇÕES PWA -->
-    <link rel="manifest" href="./manifest.json">
+    <meta name="description"
+        content="AgroGestor+ - Gerencie sua fazenda de forma inteligente.">
 
     <meta name="theme-color" content="#07852f">
 
+    <!-- CONFIGURAÇÕES PWA -->
+    <link rel="manifest" href="./manifest.json">
+
+    <!-- CONFIGURAÇÕES APPLE -->
     <meta name="apple-mobile-web-app-capable" content="yes">
+
     <meta name="apple-mobile-web-app-title" content="AgroGestor+">
+
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
     <link rel="apple-touch-icon" href="./icones/icon-192.png">
 
     <style>
+
         * {
             margin: 0;
             padding: 0;
@@ -42,19 +51,21 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: flex-start;
             padding: 105px 20px 40px;
         }
 
         /* TÍTULO */
+
         h1 {
             color: #056522;
             font-size: 30px;
             font-weight: bold;
             text-align: center;
-            margin: 0;
         }
 
         /* LOGO */
+
         .logo {
             width: 310px;
             max-width: 80%;
@@ -63,6 +74,7 @@
         }
 
         /* DESCRIÇÃO */
+
         .descricao {
             color: #111;
             font-size: 14px;
@@ -71,18 +83,23 @@
             margin-top: -5px;
         }
 
-        /* BOTÃO INICIAR JORNADA */
+        /* BOTÃO INICIAR */
+
         .botao {
             width: 310px;
             max-width: 80%;
-            height: 54px;
-            margin: 36px auto 0;
+            min-height: 54px;
+            margin-top: 36px;
+
             border: none;
             border-radius: 30px;
+
             background: #056522;
             color: white;
+
             font-size: 17px;
             font-weight: bold;
+
             cursor: pointer;
 
             display: flex;
@@ -91,6 +108,7 @@
 
             text-decoration: none;
             text-align: center;
+
             transition: 0.2s;
         }
 
@@ -104,11 +122,14 @@
         }
 
         /* BOTÃO INSTALAR */
+
         .botao-instalar {
             width: 310px;
             max-width: 80%;
             min-height: 50px;
+
             margin-top: 15px;
+            padding: 10px;
 
             border: 2px solid #056522;
             border-radius: 30px;
@@ -138,18 +159,22 @@
             transform: scale(0.98);
         }
 
-        .botao-instalar[hidden] {
-            display: none;
+        .botao-instalar:disabled {
+            opacity: 0.7;
+            cursor: default;
+            transform: none;
         }
 
         /* RODAPÉ */
+
         .rodape {
-            height: 70px;
+            min-height: 70px;
             background: #056522;
             width: 100%;
         }
 
         /* CELULAR */
+
         @media (max-width: 600px) {
 
             .conteudo {
@@ -169,22 +194,42 @@
                 font-size: 13px;
             }
 
-            .botao {
-                width: 310px;
-                max-width: 90%;
-                height: 54px;
-                margin: 36px auto 0;
-            }
-
+            .botao,
             .botao-instalar {
                 width: 310px;
                 max-width: 90%;
             }
 
             .rodape {
-                height: 60px;
+                min-height: 60px;
             }
+
         }
+
+        /* TELAS MUITO PEQUENAS */
+
+        @media (max-width: 360px) {
+
+            .conteudo {
+                padding-left: 12px;
+                padding-right: 12px;
+            }
+
+            h1 {
+                font-size: 21px;
+            }
+
+            .logo {
+                width: 260px;
+            }
+
+            .botao,
+            .botao-instalar {
+                font-size: 14px;
+            }
+
+        }
+
     </style>
 
 </head>
@@ -200,39 +245,46 @@
             </h1>
 
             <!-- LOGO -->
+
             <img
-                src="AgroGestor.png"
+                src="./AgroGestor.png"
                 alt="Logo AgroGestor+"
                 class="logo"
             >
 
             <!-- DESCRIÇÃO -->
+
             <p class="descricao">
                 Gerencie sua fazenda de forma inteligente
             </p>
 
             <!-- BOTÃO INICIAR JORNADA -->
-            <a href="inicio.html" class="botao">
+
+            <a href="./inicio.html" class="botao">
                 INICIAR JORNADA
             </a>
 
-         <!-- BOTÃO INSTALAR APLICATIVO -->
-<button
-    id="instalarAgroGestor"
-    class="botao-instalar"
-    type="button"
->
-    📲 INSTALAR AGROGESTOR+
-</button>
+            <!-- BOTÃO INSTALAR APLICATIVO -->
+
+            <button
+                id="instalarAgroGestor"
+                class="botao-instalar"
+                type="button"
+                aria-label="Instalar aplicativo AgroGestor+"
+            >
+                📲 INSTALAR AGROGESTOR+
+            </button>
 
         </main>
 
         <!-- RODAPÉ -->
+
         <footer class="rodape"></footer>
 
     </div>
 
     <!-- SCRIPT PWA -->
+
     <script src="./instalar-pwa.js"></script>
 
 </body>
