@@ -2649,14 +2649,17 @@
 
 
                 if (error) {
+    console.error("ERRO COMPLETO DO SUPABASE:", error);
 
-                    console.error("Erro ao atualizar animal:", error);
-
-                    throw new Error(
-                        "Não foi possível salvar as alterações. Verifique as colunas da tabela animais."
-                    );
-
-                }
+    throw new Error(
+        "Erro ao atualizar: " +
+        error.message +
+        " | Detalhes: " +
+        (error.details || "Nenhum detalhe") +
+        " | Código: " +
+        (error.code || "Não informado")
+    );
+}
 
 
                 fecharEdicao();
