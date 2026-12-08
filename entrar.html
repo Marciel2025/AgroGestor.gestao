@@ -2,23 +2,19 @@
 <html lang="pt-BR">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Entrar - AgroGestor+</title>
 
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#07852f">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="AgroGestor+">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="apple-touch-icon" href="./icones/icon-192.png">
 
     <style>
-
-        /* =====================================================
-           CONFIGURAÇÃO GERAL
-           ===================================================== */
-
         * {
             margin: 0;
             padding: 0;
@@ -38,11 +34,6 @@
             overflow: hidden;
         }
 
-
-        /* =====================================================
-           PÁGINA
-           ===================================================== */
-
         .pagina {
             width: 100%;
             max-width: 430px;
@@ -51,15 +42,11 @@
             margin: 0 auto;
             background: #ffffff;
             position: relative;
-            overflow: hidden;
+            overflow-y: auto;
+            overflow-x: hidden;
             display: flex;
             flex-direction: column;
         }
-
-
-        /* =====================================================
-           ÁREA PRINCIPAL
-           ===================================================== */
 
         .conteudo {
             width: 100%;
@@ -68,11 +55,6 @@
             position: relative;
             z-index: 2;
         }
-
-
-        /* =====================================================
-           BOTÃO VOLTAR
-           ===================================================== */
 
         .voltar {
             display: flex;
@@ -86,7 +68,6 @@
             margin-bottom: 5px;
         }
 
-
         .icone-voltar {
             width: 23px;
             height: 23px;
@@ -96,17 +77,11 @@
             flex-shrink: 0;
         }
 
-
         .icone-voltar img {
             width: 100%;
             height: 100%;
             object-fit: contain;
         }
-
-
-        /* =====================================================
-           LOGO
-           ===================================================== */
 
         .logo-area {
             width: 100%;
@@ -116,18 +91,12 @@
             margin-top: 0;
         }
 
-
         .logo {
             width: 175px;
             max-width: 70%;
             height: auto;
             object-fit: contain;
         }
-
-
-        /* =====================================================
-           TÍTULO
-           ===================================================== */
 
         .titulo {
             margin-top: 5px;
@@ -136,16 +105,9 @@
             font-size: 38px;
             font-weight: 800;
             line-height: 1.1;
-
-            /* LETRAS COM ESPAÇAMENTO NORMAL */
             letter-spacing: normal;
             padding-left: 0;
         }
-
-
-        /* =====================================================
-           SUBTÍTULO
-           ===================================================== */
 
         .subtitulo {
             margin-top: 5px;
@@ -155,11 +117,6 @@
             font-weight: 400;
         }
 
-
-        /* =====================================================
-           FORMULÁRIO
-           ===================================================== */
-
         .formulario {
             width: 100%;
             margin-top: 22px;
@@ -168,46 +125,27 @@
             gap: 12px;
         }
 
-
-        /* =====================================================
-           CAMPO
-           ===================================================== */
-
         .campo {
             width: 100%;
             height: 58px;
-
             border: 2px solid #d7d7d7;
             border-radius: 13px;
-
             background: #ffffff;
-
             display: flex;
             align-items: center;
-
             padding: 0 16px;
-
             position: relative;
         }
-
-
-        /* =====================================================
-           ÍCONE DO CAMPO
-           ===================================================== */
 
         .icone-campo {
             width: 28px;
             height: 28px;
-
             display: flex;
             align-items: center;
             justify-content: center;
-
             flex-shrink: 0;
-
             margin-right: 12px;
         }
-
 
         .icone-campo img {
             width: 100%;
@@ -215,57 +153,37 @@
             object-fit: contain;
         }
 
-
-        /* =====================================================
-           INPUT
-           ===================================================== */
-
         .campo input {
             width: 100%;
             height: 100%;
-
             border: none;
             outline: none;
             background: transparent;
-
             color: #333333;
-
             font-family: Arial, Helvetica, sans-serif;
             font-size: 16px;
         }
-
 
         .campo input::placeholder {
             color: #777777;
             opacity: 1;
         }
 
-
-        /* =====================================================
-           SENHA
-           ===================================================== */
-
         .campo-senha {
             padding-right: 10px;
         }
 
-
         .icone-olho {
             width: 27px;
             height: 27px;
-
             display: flex;
             align-items: center;
             justify-content: center;
-
             flex-shrink: 0;
-
             cursor: pointer;
-
             border: none;
             background: transparent;
         }
-
 
         .icone-olho img {
             width: 100%;
@@ -273,37 +191,24 @@
             object-fit: contain;
         }
 
-
         .mostrar-senha {
             border: none;
             background: transparent;
-
             color: #398b2d;
-
             font-family: Arial, Helvetica, sans-serif;
             font-size: 12px;
             font-weight: 600;
-
             white-space: nowrap;
             cursor: pointer;
-
             margin-left: 4px;
         }
 
-
-        /* =====================================================
-           ESQUECI SENHA
-           ===================================================== */
-
         .esqueci {
             width: 100%;
-
             display: flex;
             justify-content: flex-end;
-
             margin-top: 0;
         }
-
 
         .esqueci a {
             color: #398b2d;
@@ -312,70 +217,45 @@
             text-decoration: underline;
         }
 
-
-        /* =====================================================
-           BOTÃO ENTRAR
-           ===================================================== */
-
         .botao-entrar {
             width: 100%;
             height: 58px;
-
             margin-top: 4px;
-
             border: none;
             border-radius: 13px;
-
             background: #056522;
             color: #ffffff;
-
             display: flex;
             align-items: center;
             justify-content: center;
-
             gap: 12px;
-
             font-family: Arial, Helvetica, sans-serif;
             font-size: 20px;
             font-weight: 700;
-
             cursor: pointer;
-
-            box-shadow:
-                0 5px 12px rgba(5, 101, 34, 0.18);
-
+            box-shadow: 0 5px 12px rgba(5, 101, 34, 0.18);
             transition: 0.2s ease;
         }
-
 
         .botao-entrar:hover {
             background: #087a2a;
             transform: scale(1.01);
         }
 
-
-        \1
-
-        .botao-entrar:disabled {
+        .botao-entrar:disabled,
+        .botao-google:disabled {
             opacity: 0.7;
             cursor: wait;
             transform: none;
         }
 
-
-        /* =====================================================
-           ÍCONE ENTRAR
-           ===================================================== */
-
         .icone-entrar {
             width: 31px;
             height: 31px;
-
             display: flex;
             align-items: center;
             justify-content: center;
         }
-
 
         .icone-entrar img {
             width: 100%;
@@ -383,23 +263,14 @@
             object-fit: contain;
         }
 
-
-        /* =====================================================
-           DIVISOR
-           ===================================================== */
-
         .divisor {
             width: 100%;
-
             display: flex;
             align-items: center;
             justify-content: center;
-
             gap: 12px;
-
-            margin-top: 22px;
+            margin-top: 20px;
         }
-
 
         .linha {
             flex: 1;
@@ -407,20 +278,13 @@
             background: #dddddd;
         }
 
-
-        /* =====================================================
-           FOLHINHA
-           ===================================================== */
-
         .folhinha {
             width: 24px;
             height: 19px;
-
             display: flex;
             align-items: center;
             justify-content: center;
         }
-
 
         .folhinha img {
             width: 100%;
@@ -428,147 +292,121 @@
             object-fit: contain;
         }
 
+        /* BOTÃO GOOGLE */
 
-        /* =====================================================
-           TEXTO CRIAR CONTA
-           ===================================================== */
+        .botao-google {
+            width: 100%;
+            height: 54px;
+            margin-top: 16px;
+            border: 1.5px solid #d7d7d7;
+            border-radius: 13px;
+            background: #ffffff;
+            color: #333333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .botao-google:hover {
+            background: #f7f7f7;
+            border-color: #a9a9a9;
+        }
+
+        .icone-google {
+            width: 21px;
+            height: 21px;
+            flex-shrink: 0;
+        }
 
         .sem-conta {
             text-align: center;
-
             color: #777777;
-
             font-size: 16px;
-
-            margin-top: 10px;
+            margin-top: 17px;
         }
-
 
         .criar-conta {
             display: block;
-
             width: fit-content;
-
             margin: 5px auto 0;
-
             color: #276f22;
-
             font-size: 17px;
-
             font-weight: 700;
-
             text-decoration: underline;
         }
 
-
-        /* =====================================================
-           ÁREA DA FAZENDA
-           ===================================================== */
-
         .fazenda-area {
             width: 100%;
-
             height: 145px;
-
             margin-top: 8px;
-
             position: relative;
-
             overflow: hidden;
-
             z-index: 1;
+            flex-shrink: 0;
         }
-
-
-        /* =====================================================
-           IMAGEM DA FAZENDA
-           ===================================================== */
 
         .fazenda {
             position: absolute;
-
             left: 0;
             bottom: 0;
-
             width: 100%;
             height: 100%;
-
             object-fit: cover;
-
             object-position: center bottom;
         }
 
-
-        /* =====================================================
-           CURVA BRANCA
-           ===================================================== */
-
         .curva {
             position: absolute;
-
             top: -38px;
             left: -5%;
-
             width: 110%;
             height: 75px;
-
             background: #ffffff;
-
             border-radius: 50%;
-
             z-index: 2;
         }
 
-
-        /* =====================================================
-           CELULAR
-           ===================================================== */
-
         @media (max-width: 600px) {
-
             .conteudo {
                 padding: 14px 22px 0;
             }
-
 
             .voltar {
                 font-size: 16px;
                 gap: 8px;
             }
 
-
             .icone-voltar {
                 width: 21px;
                 height: 21px;
             }
 
-
             .logo {
                 width: 165px;
             }
 
-
             .titulo {
                 font-size: 34px;
                 margin-top: 3px;
-
-                /* SEM ESPAÇAMENTO ENTRE AS LETRAS */
                 letter-spacing: normal;
                 padding-left: 0;
             }
-
 
             .subtitulo {
                 font-size: 17px;
                 margin-top: 4px;
             }
 
-
             .formulario {
                 margin-top: 19px;
                 gap: 11px;
             }
-
 
             .campo {
                 height: 55px;
@@ -576,34 +414,28 @@
                 padding: 0 14px;
             }
 
-
             .icone-campo {
                 width: 27px;
                 height: 27px;
                 margin-right: 10px;
             }
 
-
             .campo input {
                 font-size: 15px;
             }
 
-
             .mostrar-senha {
                 font-size: 11px;
             }
-
 
             .icone-olho {
                 width: 25px;
                 height: 25px;
             }
 
-
             .esqueci a {
                 font-size: 14px;
             }
-
 
             .botao-entrar {
                 height: 55px;
@@ -611,220 +443,137 @@
                 gap: 10px;
             }
 
-
             .icone-entrar {
                 width: 29px;
                 height: 29px;
             }
 
-
             .divisor {
-                margin-top: 19px;
+                margin-top: 17px;
                 gap: 12px;
             }
 
+            .botao-google {
+                height: 52px;
+                margin-top: 13px;
+                font-size: 14px;
+            }
 
             .sem-conta {
                 font-size: 15px;
-                margin-top: 8px;
+                margin-top: 14px;
             }
-
 
             .criar-conta {
                 font-size: 16px;
                 margin-top: 4px;
             }
 
-
             .fazenda-area {
                 height: 135px;
                 margin-top: 6px;
             }
-
         }
 
-
-        /* =====================================================
-           CELULARES PEQUENOS
-           ===================================================== */
-
         @media (max-width: 360px) {
-
             .conteudo {
                 padding-left: 18px;
                 padding-right: 18px;
             }
 
-
             .logo {
                 width: 150px;
             }
 
-
             .titulo {
                 font-size: 31px;
-
                 letter-spacing: normal;
                 padding-left: 0;
             }
-
 
             .subtitulo {
                 font-size: 16px;
             }
 
-
             .campo {
                 height: 52px;
             }
-
 
             .icone-campo {
                 width: 25px;
                 height: 25px;
             }
 
-
             .campo input {
                 font-size: 14px;
             }
-
 
             .mostrar-senha {
                 font-size: 10px;
             }
 
-
             .esqueci a {
                 font-size: 13px;
             }
-
 
             .botao-entrar {
                 height: 52px;
                 font-size: 18px;
             }
 
+            .botao-google {
+                height: 49px;
+                font-size: 13px;
+            }
 
             .sem-conta {
                 font-size: 14px;
             }
 
-
             .criar-conta {
                 font-size: 15px;
             }
 
-
             .fazenda-area {
                 height: 125px;
             }
-
         }
-
     </style>
-<link rel="manifest" href="./manifest.json">
-
-<meta name="theme-color" content="#07852f">
-
-<meta name="apple-mobile-web-app-capable" content="yes">
-
-<meta name="apple-mobile-web-app-title" content="AgroGestor+">
-
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-
-<link rel="apple-touch-icon" href="./icones/icon-192.png">
 </head>
-
 
 <body>
 
-
     <div class="pagina">
-
 
         <main class="conteudo">
 
-
-            <!-- =================================================
-                 VOLTAR
-                 ================================================= -->
-
-<a
-    href="inicio.html"
-    class="voltar"
-
-            >
-
+            <a href="inicio.html" class="voltar">
                 <span class="icone-voltar">
-
-                    <img
-                        src="voltar.png"
-                        alt=""
-                    >
-
+                    <img src="voltar.png" alt="">
                 </span>
-
-
-                <span>
-                    Voltar
-                </span>
-
+                <span>Voltar</span>
             </a>
 
-
-            <!-- =================================================
-                 LOGO
-                 ================================================= -->
-
             <div class="logo-area">
-
                 <img
                     src="AgroGestor.png"
                     alt="Logo AgroGestor+"
                     class="logo"
                 >
-
             </div>
 
-
-            <!-- =================================================
-                 TÍTULO
-                 ================================================= -->
-
-            <h1 class="titulo">
-                Entrar
-            </h1>
-
+            <h1 class="titulo">Entrar</h1>
 
             <p class="subtitulo">
                 Acesse sua propriedade.
             </p>
 
-
-            <!-- =================================================
-                 FORMULÁRIO
-                 ================================================= -->
-
-            <form
-                class="formulario"
-                onsubmit="entrar(event)"
-            >
-
-
-                <!-- CAMPO E-MAIL -->
+            <form class="formulario" onsubmit="entrar(event)">
 
                 <div class="campo">
-
                     <span class="icone-campo">
-
-                        <img
-                            src="email.png"
-                            alt=""
-                        >
-
+                        <img src="email.png" alt="">
                     </span>
-
 
                     <input
                         id="email"
@@ -834,23 +583,12 @@
                         autocomplete="email"
                         required
                     >
-
                 </div>
 
-
-                <!-- CAMPO SENHA -->
-
                 <div class="campo campo-senha">
-
                     <span class="icone-campo">
-
-                        <img
-                            src="senha.png"
-                            alt=""
-                        >
-
+                        <img src="senha.png" alt="">
                     </span>
-
 
                     <input
                         id="senha"
@@ -861,20 +599,14 @@
                         required
                     >
 
-
                     <button
                         type="button"
                         class="icone-olho"
                         onclick="mostrarSenha()"
+                        aria-label="Mostrar ou ocultar senha"
                     >
-
-                        <img
-                            src="olho.png"
-                            alt=""
-                        >
-
+                        <img src="olho.png" alt="">
                     </button>
-
 
                     <button
                         type="button"
@@ -883,145 +615,102 @@
                     >
                         Mostrar senha
                     </button>
-
                 </div>
-
-
-                <!-- ESQUECI SENHA -->
 
                 <div class="esqueci">
-
-                    <a href="#">
-                        Esqueci minha senha
-                    </a>
-
+                    <a href="#">Esqueci minha senha</a>
                 </div>
-
-
-                <!-- BOTÃO ENTRAR -->
 
                 <button
                     type="submit"
                     class="botao-entrar"
-                    
                 >
-
                     <span class="icone-entrar">
-
-                        <img
-                            src="icone-entrar.png"
-                            alt=""
-                        >
-
+                        <img src="icone-entrar.png" alt="">
                     </span>
 
-
-                    <span>
-                        Entrar
-                    </span>
-
+                    <span>Entrar</span>
                 </button>
-
 
             </form>
 
-
-            <!-- DIVISOR -->
-
             <div class="divisor">
-
                 <span class="linha"></span>
-
 
                 <span class="folhinha">
-
-                    <img
-                        src="folha.png"
-                        alt=""
-                    >
-
+                    <img src="folha.png" alt="">
                 </span>
 
-
                 <span class="linha"></span>
-
             </div>
 
+            <!-- ENTRAR COM GOOGLE -->
 
-            <!-- CRIAR CONTA -->
+            <button
+                type="button"
+                class="botao-google"
+                id="botaoGoogle"
+                onclick="entrarComGoogle()"
+            >
+                <svg
+                    class="icone-google"
+                    viewBox="0 0 48 48"
+                    aria-hidden="true"
+                >
+                    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 3.07 13.22l7.98 6.19C12.73 13.72 17.91 9.5 24 9.5z"/>
+                    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.75 7.18l7.73 6C44.43 37.94 46.98 31.86 46.98 24.55z"/>
+                    <path fill="#FBBC05" d="M11.05 28.59A14.4 14.4 0 0 1 10.3 24c0-1.59.27-3.13.75-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 3.07 10.78l7.98-6.19z"/>
+                    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.14 1.44-4.89 2.3-8.18 2.3-6.09 0-11.27-4.22-13.12-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                </svg>
+
+                <span>Continuar com Google</span>
+            </button>
 
             <p class="sem-conta">
                 Não possui conta?
             </p>
 
-
-            <a
-                href="criar.html"
-                class="criar-conta"
-            >
+            <a href="criar.html" class="criar-conta">
                 Criar Conta
             </a>
 
-
         </main>
 
-
-        <!-- =================================================
-             FAZENDA
-             ================================================= -->
-
         <section class="fazenda-area">
-
             <div class="curva"></div>
-
 
             <img
                 src="fazenda1.png"
                 alt="Ilustração de uma fazenda"
                 class="fazenda"
             >
-
         </section>
-
 
     </div>
 
-
-    <!-- =====================================================
-         JAVASCRIPT
-         ===================================================== -->
-
-    <!-- Biblioteca oficial do Supabase -->
+    <!-- BIBLIOTECA DO SUPABASE -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-    <!-- Configuração da conexão do AgroGestor Mais -->
-    <script src="supabase.js"></script>
+    <!-- CONFIGURAÇÃO DO PROJETO -->
+    <script src="./supabase.js"></script>
 
     <script>
         function mostrarSenha() {
+            const senha = document.getElementById("senha");
 
-            const senha =
-                document.getElementById("senha");
-
-            if (senha.type === "password") {
-
-                senha.type = "text";
-
-            } else {
-
-                senha.type = "password";
-
-            }
-
+            senha.type =
+                senha.type === "password"
+                    ? "text"
+                    : "password";
         }
 
-
+        // LOGIN COM E-MAIL E SENHA
         async function entrar(event) {
-
             event.preventDefault();
 
             const email = document.getElementById("email").value.trim();
             const senha = document.getElementById("senha").value;
+
             const botao = document.querySelector(".botao-entrar");
             const textoBotao = botao.querySelector("span:last-child");
 
@@ -1034,15 +723,19 @@
             textoBotao.textContent = "Verificando...";
 
             try {
-
-                const { data, error } = await window.agroSupabase.auth.signInWithPassword({
-                    email: email,
-                    password: senha
-                });
+                const { data, error } =
+                    await window.agroSupabase.auth.signInWithPassword({
+                        email: email,
+                        password: senha
+                    });
 
                 if (error) {
                     console.error("Erro de autenticação:", error);
-                    alert("Não foi possível entrar. Confira seu e-mail e sua senha. Se sua conta exigir confirmação de e-mail, confirme-a antes de entrar.");
+
+                    alert(
+                        "Não foi possível entrar. Confira seu e-mail e sua senha. Se sua conta exigir confirmação de e-mail, confirme-a antes de entrar."
+                    );
+
                     return;
                 }
 
@@ -1054,23 +747,66 @@
                 window.location.href = "principal.html";
 
             } catch (erro) {
-
                 console.error("Erro inesperado no login:", erro);
-                alert("Não foi possível conectar ao servidor. Verifique sua internet e tente novamente.");
+
+                alert(
+                    "Não foi possível conectar ao servidor. Verifique sua internet e tente novamente."
+                );
 
             } finally {
-
                 botao.disabled = false;
                 textoBotao.textContent = "Entrar";
-
             }
-
         }
 
+        // LOGIN COM GOOGLE
+        async function entrarComGoogle() {
+            const botao = document.getElementById("botaoGoogle");
+
+            if (!window.agroSupabase) {
+                alert("A conexão com o Supabase não foi carregada. Atualize a página.");
+                return;
+            }
+
+            botao.disabled = true;
+            botao.querySelector("span").textContent = "Conectando ao Google...";
+
+            try {
+                const { error } =
+                    await window.agroSupabase.auth.signInWithOAuth({
+                        provider: "google",
+                        options: {
+                            redirectTo: "https://marciel2025.github.io/AgroGestor.gestao/principal.html",
+                            queryParams: {
+                                access_type: "offline",
+                                prompt: "select_account"
+                            }
+                        }
+                    });
+
+                if (error) {
+                    console.error("Erro no login com Google:", error);
+
+                    alert(
+                        "Não foi possível iniciar o login com Google. Verifique as configurações do provedor no Supabase."
+                    );
+
+                    botao.disabled = false;
+                    botao.querySelector("span").textContent = "Continuar com Google";
+                }
+
+            } catch (erro) {
+                console.error("Erro inesperado no Google:", erro);
+
+                alert("Ocorreu um erro ao conectar com o Google. Tente novamente.");
+
+                botao.disabled = false;
+                botao.querySelector("span").textContent = "Continuar com Google";
+            }
+        }
     </script>
+
     <script src="./instalar-pwa.js"></script>
 
-
 </body>
-
 </html>
