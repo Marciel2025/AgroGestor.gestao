@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#056522">
+
+    <title>Recuperar Senha - AgroGestor+</title>
+
+    <style>
+
+        /* CONFIGURAÇÃO GERAL */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eeeeee;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .pagina {
+            width: 100%;
+            max-width: 430px;
+            min-height: 650px;
+            background: #ffffff;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        /* CABEÇALHO */
+
+        .topo {
+            padding: 22px 25px 0;
+        }
+
+        .voltar {
+            color: #056522;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .voltar:hover {
+            color: #398b2d;
+        }
+
+        /* CONTEÚDO */
+
+        .conteudo {
+            flex: 1;
+            width: 100%;
+            padding: 15px 30px 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .logo {
+            width: 175px;
+            max-width: 75%;
+            height: auto;
+            object-fit: contain;
+            margin: 10px 0 15px;
+        }
+
+        h1 {
+            color: #056522;
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .descricao {
+            color: #666666;
+            font-size: 15px;
+            line-height: 1.6;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        /* ÍCONE ORIGINAL */
+
+        .icone {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            background: #edf6e9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .icone span {
+            font-size: 36px;
+        }
+
+        /* FORMULÁRIO */
+
+        .formulario {
+            width: 100%;
+        }
+
+        label {
+            display: block;
+            color: #176321;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        input {
+            width: 100%;
+            height: 55px;
+            border: 1.5px solid #d6e5d1;
+            border-radius: 12px;
+            padding: 0 15px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.2s;
+            margin-bottom: 20px;
+            background: #ffffff;
+        }
+
+        input:focus {
+            border-color: #398b2d;
+            box-shadow: 0 0 0 3px rgba(57, 139, 45, 0.10);
+        }
+
+        input::placeholder {
+            color: #aaaaaa;
+        }
+
+        /* BOTÃO */
+
+        .botao {
+            width: 100%;
+            min-height: 55px;
+            border: none;
+            border-radius: 12px;
+            background: #056522;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .botao:hover {
+            background: #087a2a;
+        }
+
+        .botao:disabled {
+            background: #8eae91;
+            cursor: not-allowed;
+        }
+
+        /* ANIMAÇÃO DE CARREGAMENTO */
+
+        .carregando {
+            display: inline-block;
+            width: 17px;
+            height: 17px;
+            border: 3px solid rgba(255,255,255,0.4);
+            border-top-color: #ffffff;
+            border-radius: 50%;
+            animation: girar 0.8s linear infinite;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        @keyframes girar {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* MENSAGEM DE ERRO */
+
+        .mensagem {
+            display: none;
+            width: 100%;
+            padding: 13px;
+            margin-top: 18px;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        .mensagem.erro {
+            display: block;
+            color: #a12626;
+            background: #fff0f0;
+            border: 1px solid #efc0c0;
+        }
+
+        /* TELA DE SUCESSO */
+
+        .sucesso {
+            display: none;
+            width: 100%;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            animation: aparecer 0.6s ease;
+        }
+
+        .sucesso.ativo {
+            display: flex;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* CÍRCULO ANIMADO */
+
+        .circulo-sucesso {
+            width: 105px;
+            height: 105px;
+            border-radius: 50%;
+            background: #edf6e9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 15px 0 25px;
+            animation: pulsar 1.8s ease-in-out infinite;
+        }
+
+        @keyframes pulsar {
+            0% {
+                box-shadow: 0 0 0 0 rgba(57, 139, 45, 0.25);
+            }
+
+            70% {
+                box-shadow: 0 0 0 16px rgba(57, 139, 45, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(57, 139, 45, 0);
+            }
+        }
+
+        /* SINAL DE CONFIRMAÇÃO */
+
+        .check {
+            width: 48px;
+            height: 48px;
+            border: 4px solid #398b2d;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #398b2d;
+            font-size: 29px;
+            font-weight: bold;
+            animation: confirmar 0.5s ease;
+        }
+
+        @keyframes confirmar {
+            0% {
+                transform: scale(0);
+            }
+
+            70% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .sucesso h2 {
+            color: #056522;
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .sucesso p {
+            color: #666666;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .email-destino {
+            width: 100%;
+            padding: 14px;
+            background: #edf6e9;
+            border: 1px solid #c8dfc1;
+            border-radius: 10px;
+            color: #176321;
+            font-size: 14px;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+            margin: 5px 0 20px;
+        }
+
+        .aviso-email {
+            width: 100%;
+            background: #fff9e9;
+            border: 1px solid #f0dfa8;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 22px;
+            text-align: left;
+        }
+
+        .aviso-email strong {
+            color: #856404;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .aviso-email p {
+            color: #77652f;
+            font-size: 13px;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .botao-voltar {
+            width: 100%;
+            min-height: 52px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 12px;
+            background: #056522;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+
+        .botao-voltar:hover {
+            background: #087a2a;
+        }
+
+        /* RODAPÉ */
+
+        .rodape {
+            width: 100%;
+            background: #056522;
+            color: #ffffff;
+            padding: 13px;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVIDADE */
+
+        @media (max-width: 380px) {
+
+            .pagina {
+                min-height: 620px;
+            }
+
+            .conteudo {
+                padding-left: 22px;
+                padding-right: 22px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .descricao {
+                font-size: 14px;
+            }
+
+            .sucesso h2 {
+                font-size: 23px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <main class="pagina">
+
+        <!-- CABEÇALHO -->
+
+        <header class="topo">
+
+            <a href="entrar.html" class="voltar">
+                <span>←</span>
+                Voltar
+            </a>
+
+        </header>
+
+
+        <!-- CONTEÚDO PRINCIPAL -->
+
+        <section class="conteudo">
+
+            <img
+                src="AgroGestor.png"
+                alt="Logo AgroGestor+"
+                class="logo"
+            >
+
+
+            <!-- FORMULÁRIO ORIGINAL -->
+
+            <div id="areaFormulario">
+
+                <div class="icone">
+                    <span>🔐</span>
+                </div>
+
+                <h1>Recuperar Senha</h1>
+
+                <p class="descricao">
+                    Esqueceu sua senha?<br>
+                    Não se preocupe! Informe o e-mail
+                    cadastrado e enviaremos um link
+                    para você criar uma nova senha.
+                </p>
+
+
+                <form
+                    class="formulario"
+                    id="formRecuperar"
+                    onsubmit="recuperarSenha(event)"
+                    novalidate
+                >
+
+                    <label for="email">
+                        E-mail cadastrado
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Digite seu e-mail"
+                        autocomplete="email"
+                        required
+                    >
+
+                    <button
+                        type="submit"
+                        class="botao"
+                        id="botaoEnviar"
+                    >
+                        Enviar link de recuperação
+                    </button>
+
+                </form>
+
+
+                <div
+                    id="mensagemErro"
+                    class="mensagem"
+                    role="alert"
+                    aria-live="polite"
+                ></div>
+
+            </div>
+
+
+            <!-- TELA DE SUCESSO -->
+
+            <div class="sucesso" id="telaSucesso">
+
+                <div class="circulo-sucesso">
+
+                    <div class="check">
+                        ✓
+                    </div>
+
+                </div>
+
+                <h2>Solicitação recebida!</h2>
+
+                <p>
+                    Se o endereço informado estiver cadastrado,
+                    enviaremos um link para você redefinir
+                    sua senha.
+                </p>
+
+                <p>
+                    Confira o e-mail informado:
+                </p>
+
+                <div
+                    class="email-destino"
+                    id="emailDestino"
+                ></div>
+
+
+                <!-- AVISO SOBRE AS CAIXAS DE E-MAIL -->
+
+                <div class="aviso-email">
+
+                    <strong>
+                        📩 Onde encontrar o e-mail?
+                    </strong>
+
+                    <p>
+                        Verifique sua caixa de entrada e também
+                        as pastas de spam, lixo eletrônico,
+                        promoções e outras categorias.
+                    </p>
+
+                    <p style="margin-top: 8px;">
+                        Caso não encontre a mensagem,
+                        aguarde alguns minutos antes de
+                        solicitar um novo link.
+                    </p>
+
+                </div>
+
+
+                <a href="entrar.html" class="botao-voltar">
+                    Voltar para o login
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- RODAPÉ -->
+
+        <footer class="rodape">
+
+            AgroGestor+ © 2026
+
+            <br>
+
+            Gerencie sua fazenda de forma inteligente.
+
+        </footer>
+
+    </main>
+
+
+    <!-- SUPABASE -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="./supabase.js"></script>
+
+
+    <script>
+
+        (function () {
+
+            const clienteSupabase = window.agroSupabase;
+
+            const formulario =
+                document.getElementById("formRecuperar");
+
+            const campoEmail =
+                document.getElementById("email");
+
+            const botaoEnviar =
+                document.getElementById("botaoEnviar");
+
+            const mensagemErro =
+                document.getElementById("mensagemErro");
+
+            const areaFormulario =
+                document.getElementById("areaFormulario");
+
+            const telaSucesso =
+                document.getElementById("telaSucesso");
+
+            const emailDestino =
+                document.getElementById("emailDestino");
+
+
+            /* MOSTRAR ERRO */
+
+            function mostrarErro(texto) {
+
+                mensagemErro.textContent = texto;
+
+                mensagemErro.className = "mensagem erro";
+
+            }
+
+
+            /* LIMPAR ERRO */
+
+            function limparErro() {
+
+                mensagemErro.textContent = "";
+
+                mensagemErro.className = "mensagem";
+
+            }
+
+
+            /* RECUPERAR SENHA */
+
+            window.recuperarSenha = async function (event) {
+
+                event.preventDefault();
+
+                limparErro();
+
+
+                /* VERIFICAR CONEXÃO */
+
+                if (!clienteSupabase) {
+
+                    mostrarErro(
+                        "Não foi possível conectar ao sistema. Verifique sua conexão e o arquivo supabase.js."
+                    );
+
+                    return;
+
+                }
+
+
+                /* VALIDAR E-MAIL */
+
+                const email = campoEmail.value.trim();
+
+                if (!email) {
+
+                    mostrarErro(
+                        "Digite seu endereço de e-mail."
+                    );
+
+                    campoEmail.focus();
+
+                    return;
+
+                }
+
+
+                if (!campoEmail.checkValidity()) {
+
+                    mostrarErro(
+                        "Digite um endereço de e-mail válido."
+                    );
+
+                    campoEmail.focus();
+
+                    return;
+
+                }
+
+
+                /* ANIMAÇÃO DE ENVIO */
+
+                botaoEnviar.disabled = true;
+
+                botaoEnviar.innerHTML =
+                    '<span class="carregando"></span> Enviando solicitação...';
+
+
+                try {
+
+                    /* SOLICITAÇÃO AO SUPABASE */
+
+                    const { error } =
+                        await clienteSupabase.auth.resetPasswordForEmail(
+                            email,
+                            {
+                                redirectTo:
+                                    "https://marciel2025.github.io/AgroGestor.gestao/nova-senha.html"
+                            }
+                        );
+
+
+                    if (error) {
+
+                        throw error;
+
+                    }
+
+
+                    /* MOSTRAR TELA DE SUCESSO */
+
+                    emailDestino.textContent = email;
+
+                    areaFormulario.style.display = "none";
+
+                    telaSucesso.classList.add("ativo");
+
+
+                } catch (erro) {
+
+                    console.error(
+                        "Erro ao solicitar recuperação de senha:",
+                        erro
+                    );
+
+                    mostrarErro(
+                        erro.message ||
+                        "Não foi possível enviar a solicitação. Tente novamente."
+                    );
+
+                    botaoEnviar.disabled = false;
+
+                    botaoEnviar.textContent =
+                        "Enviar link de recuperação";
+
+                }
+
+            };
+
+
+        })();
+
+    </script>
+
+</body>
+
+</html>

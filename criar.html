@@ -491,17 +491,16 @@
         }
 
     </style>
+
     <link rel="manifest" href="./manifest.json">
 
-<meta name="theme-color" content="#07852f">
+    <meta name="theme-color" content="#07852f">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="AgroGestor+">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
 
-<meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="apple-touch-icon" href="./icones/icon-192.png">
 
-<meta name="apple-mobile-web-app-title" content="AgroGestor+">
-
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-
-<link rel="apple-touch-icon" href="./icones/icon-192.png">
 </head>
 
 <body>
@@ -511,6 +510,7 @@
     <main class="conteudo">
 
         <a href="inicio.html" class="voltar">
+
             <span class="icone-voltar">
                 <svg viewBox="0 0 24 24">
                     <polyline points="15 18 9 12 15 6"></polyline>
@@ -518,12 +518,17 @@
             </span>
 
             <span>Voltar</span>
+
         </a>
 
         <div class="logo-area">
-            <img src="AgroGestor.png"
-                 alt="Logo AgroGestor+"
-                 class="logo">
+
+            <img
+                src="AgroGestor.png"
+                alt="Logo AgroGestor+"
+                class="logo"
+            >
+
         </div>
 
         <h1 class="titulo">Criar Conta</h1>
@@ -683,10 +688,12 @@
                     onclick="mostrarSenha('senha', this)"
                     aria-label="Mostrar senha"
                 >
+
                     <svg viewBox="0 0 24 24">
                         <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"></path>
                         <circle cx="12" cy="12" r="2.5"></circle>
                     </svg>
+
                 </button>
 
             </div>
@@ -733,10 +740,12 @@
                     onclick="mostrarSenha('confirmarSenha', this)"
                     aria-label="Mostrar confirmação de senha"
                 >
+
                     <svg viewBox="0 0 24 24">
                         <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"></path>
                         <circle cx="12" cy="12" r="2.5"></circle>
                     </svg>
+
                 </button>
 
             </div>
@@ -798,53 +807,61 @@
 
 <script>
 
+    // =====================================================
     // MOSTRAR E OCULTAR SENHA
+    // =====================================================
 
     function mostrarSenha(id, botao) {
 
         const campo = document.getElementById(id);
 
-        if (campo.type === "password") {
+        if (!campo || !botao) return;
 
-            campo.type = "text";
+        const mostrar = campo.type === "password";
 
-            botao.style.opacity = "0.55";
+        campo.type = mostrar ? "text" : "password";
 
-            botao.setAttribute("aria-label", "Ocultar senha");
+        botao.style.opacity = mostrar ? "0.55" : "1";
 
-        } else {
-
-            campo.type = "password";
-
-            botao.style.opacity = "1";
-
-            botao.setAttribute("aria-label", "Mostrar senha");
-
-        }
+        botao.setAttribute(
+            "aria-label",
+            mostrar ? "Ocultar senha" : "Mostrar senha"
+        );
 
     }
 
 
+    // =====================================================
     // EXIBIR MENSAGENS
+    // =====================================================
 
     function mostrarMensagem(texto, tipo) {
 
         const mensagem = document.getElementById("mensagemCadastro");
 
+        if (!mensagem) return;
+
         mensagem.textContent = texto;
 
         mensagem.className = "mensagem " + tipo;
 
+        mensagem.setAttribute(
+            "role",
+            tipo === "erro" ? "alert" : "status"
+        );
+
     }
 
 
-    // MÁSCARA SIMPLES DE TELEFONE
+    // =====================================================
+    // MÁSCARA DE TELEFONE
+    // =====================================================
 
     const campoTelefone = document.getElementById("telefone");
 
     campoTelefone.addEventListener("input", function () {
 
-        let numeros = this.value.replace(/\D/g, "").slice(0, 11);
+        const numeros = this.value.replace(/\D/g, "").slice(0, 11);
 
         if (numeros.length > 10) {
 
@@ -871,12 +888,18 @@
 
             this.value = "(" + numeros;
 
+        } else {
+
+            this.value = "";
+
         }
 
     });
 
 
+    // =====================================================
     // INDICADOR VISUAL DE FORÇA DA SENHA
+    // =====================================================
 
     const campoSenha = document.getElementById("senha");
 
@@ -957,10 +980,12 @@
     });
 
 
-    // CADASTRO NO SUPABASE
+    // =====================================================
+    // CADASTRO NO SUPABASE AUTH
+    // =====================================================
 
     document.getElementById("formularioCadastro")
-    .addEventListener("submit", async function(event) {
+    .addEventListener("submit", async function (event) {
 
         event.preventDefault();
 
@@ -979,7 +1004,7 @@
 
         const cidade = document.getElementById("cidade").value.trim();
 
-        const senha = document.getElementById("senha").value;
+        const senha = campoSenha.value;
 
         const confirmarSenha = document.getElementById("confirmarSenha").value;
 
@@ -991,7 +1016,9 @@
         let redirecionando = false;
 
 
-        // VALIDAR CAMPOS
+        // =================================================
+        // VALIDAÇÕES LOCAIS
+        // =================================================
 
         if (
             !nome ||
@@ -1013,11 +1040,27 @@
         }
 
 
+        // VALIDAR E-MAIL
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+
+            mostrarMensagem(
+                "Informe um endereço de e-mail válido.",
+                "erro"
+            );
+
+            document.getElementById("email").focus();
+
+            return;
+
+        }
+
+
         // VALIDAR TELEFONE
 
         if (
-            telefoneNumeros.length < 10 ||
-            telefoneNumeros.length > 11
+            telefoneNumeros.length !== 10 &&
+            telefoneNumeros.length !== 11
         ) {
 
             mostrarMensagem(
@@ -1064,12 +1107,12 @@
         }
 
 
-        // VERIFICAR CONEXÃO
+        // VERIFICAR CONEXÃO COM SUPABASE
 
-        if (!window.agroSupabase) {
+        if (!window.agroSupabase || !window.agroSupabase.auth) {
 
             mostrarMensagem(
-                "Erro de conexão. Confira o arquivo supabase.js.",
+                "Não foi possível conectar ao Supabase. Confira o arquivo supabase.js e tente novamente.",
                 "erro"
             );
 
@@ -1112,7 +1155,9 @@
             });
 
 
-            // TRATAR ERROS
+            // =================================================
+            // TRATAR ERROS DO SUPABASE
+            // =================================================
 
             if (error) {
 
@@ -1124,25 +1169,40 @@
                 if (
                     mensagemErro.includes("already registered") ||
                     mensagemErro.includes("already exists") ||
-                    mensagemErro.includes("user already registered")
+                    mensagemErro.includes("user already registered") ||
+                    mensagemErro.includes("user already been registered")
                 ) {
 
                     mostrarMensagem(
-                        "Este e-mail já possui uma conta cadastrada.",
+                        "Este e-mail já possui uma conta cadastrada. Tente entrar ou use outro e-mail.",
                         "erro"
                     );
 
-                } else if (mensagemErro.includes("password")) {
+                } else if (
+                    mensagemErro.includes("password") ||
+                    mensagemErro.includes("weak_password")
+                ) {
 
                     mostrarMensagem(
                         "A senha não atende aos requisitos de segurança do sistema.",
                         "erro"
                     );
 
+                } else if (
+                    mensagemErro.includes("rate limit") ||
+                    mensagemErro.includes("too many requests")
+                ) {
+
+                    mostrarMensagem(
+                        "Muitas tentativas em pouco tempo. Aguarde alguns minutos e tente novamente.",
+                        "erro"
+                    );
+
                 } else {
 
                     mostrarMensagem(
-                        "Não foi possível criar sua conta. Verifique os dados e tente novamente.",
+                        "Não foi possível criar sua conta. " +
+                        (error.message || "Verifique os dados e tente novamente."),
                         "erro"
                     );
 
@@ -1153,7 +1213,7 @@
             }
 
 
-            // VERIFICAR RETORNO
+            // VERIFICAR RETORNO DO SUPABASE
 
             if (!data || !data.user) {
 
@@ -1167,8 +1227,28 @@
             }
 
 
-            // SALVAR DADOS BÁSICOS PARA COMPATIBILIDADE
-            // A SENHA NUNCA É SALVA NO LOCALSTORAGE.
+            // VERIFICAR SE O E-MAIL JÁ ESTÁ CADASTRADO
+
+            if (
+                Array.isArray(data.user.identities) &&
+                data.user.identities.length === 0
+            ) {
+
+                mostrarMensagem(
+                    "Este e-mail já possui uma conta cadastrada. Tente entrar ou use outro e-mail.",
+                    "erro"
+                );
+
+                return;
+
+            }
+
+
+            // =================================================
+            // SALVAR DADOS BÁSICOS DO USUÁRIO
+            // =================================================
+
+            // A senha nunca é salva no navegador.
 
             const conta = {
 
@@ -1201,7 +1281,9 @@
             );
 
 
-            // SE JÁ EXISTIR SESSÃO
+            // =================================================
+            // VERIFICAR SE JÁ EXISTE UMA SESSÃO
+            // =================================================
 
             if (data.session) {
 
@@ -1221,28 +1303,43 @@
             }
 
 
-            // SE PRECISAR CONFIRMAR O E-MAIL
+            // =================================================
+            // CONFIRMAÇÃO DE E-MAIL POR CÓDIGO OTP
+            // =================================================
+
+            // Guardar somente o e-mail para a próxima página.
+            // A senha nunca é armazenada no navegador.
+
+            sessionStorage.setItem(
+                "agro_email_verificacao",
+                email
+            );
+
 
             mostrarMensagem(
-                "Conta criada! Verifique sua caixa de entrada e confirme seu e-mail antes de entrar no AgroGestor+.",
+                "Cadastro iniciado! Enviamos um código de confirmação para seu e-mail. Você será encaminhado para informar o código.",
                 "sucesso"
             );
 
-            textoBotao.textContent = "Conta criada";
 
-            this.reset();
+            textoBotao.textContent = "Código enviado";
 
-            barraSenha.style.width = "0%";
+            redirecionando = true;
 
-            textoForcaSenha.textContent = "Use pelo menos 8 caracteres.";
+
+            setTimeout(function () {
+
+                window.location.href = "verificar-email.html";
+
+            }, 1200);
 
 
         } catch (erro) {
 
-            console.error("Erro inesperado:", erro);
+            console.error("Erro inesperado no cadastro:", erro);
 
             mostrarMensagem(
-                "Não foi possível conectar ao servidor. Verifique sua internet e tente novamente.",
+                "Não foi possível concluir o cadastro. Verifique sua conexão com a internet e tente novamente.",
                 "erro"
             );
 
@@ -1261,6 +1358,9 @@
     });
 
 </script>
+
+<!-- SCRIPT DE INSTALAÇÃO DO PWA -->
+
 <script src="./instalar-pwa.js"></script>
 
 </body>

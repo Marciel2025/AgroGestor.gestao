@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#056522">
+
+    <title>Nova Senha - AgroGestor+</title>
+
+    <style>
+
+        /* CONFIGURAÇÃO GERAL */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eeeeee;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .pagina {
+            width: 100%;
+            max-width: 430px;
+            min-height: 650px;
+            background: #ffffff;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        /* CABEÇALHO */
+
+        .topo {
+            padding: 22px 25px 0;
+        }
+
+        .voltar {
+            color: #056522;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        /* CONTEÚDO */
+
+        .conteudo {
+            flex: 1;
+            width: 100%;
+            padding: 15px 30px 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .logo {
+            width: 175px;
+            max-width: 75%;
+            height: auto;
+            object-fit: contain;
+            margin: 10px 0 15px;
+        }
+
+        h1 {
+            color: #056522;
+            font-size: 31px;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .descricao {
+            color: #666666;
+            font-size: 15px;
+            line-height: 1.6;
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        /* ÍCONE */
+
+        .icone {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            background: #edf6e9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .icone span {
+            font-size: 36px;
+        }
+
+        /* FORMULÁRIO */
+
+        .formulario {
+            width: 100%;
+        }
+
+        .grupo-campo {
+            width: 100%;
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            color: #176321;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 9px;
+        }
+
+        .campo-senha {
+            position: relative;
+            width: 100%;
+        }
+
+        input {
+            width: 100%;
+            height: 55px;
+            border: 1.5px solid #d6e5d1;
+            border-radius: 12px;
+            padding: 0 48px 0 15px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.2s;
+            background: #ffffff;
+        }
+
+        input:focus {
+            border-color: #398b2d;
+            box-shadow: 0 0 0 3px rgba(57, 139, 45, 0.10);
+        }
+
+        input::placeholder {
+            color: #aaaaaa;
+        }
+
+        /* BOTÃO MOSTRAR SENHA */
+
+        .mostrar-senha {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 19px;
+            color: #398b2d;
+        }
+
+        /* INFORMAÇÃO DA SENHA */
+
+        .dica {
+            color: #888888;
+            font-size: 12px;
+            margin-top: 7px;
+            line-height: 1.5;
+        }
+
+        /* BOTÃO PRINCIPAL */
+
+        .botao {
+            width: 100%;
+            min-height: 55px;
+            border: none;
+            border-radius: 12px;
+            background: #056522;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 8px;
+        }
+
+        .botao:hover {
+            background: #087a2a;
+        }
+
+        .botao:disabled {
+            background: #8eae91;
+            cursor: not-allowed;
+        }
+
+        /* MENSAGENS */
+
+        .mensagem {
+            display: none;
+            width: 100%;
+            padding: 13px;
+            margin-top: 18px;
+            border-radius: 10px;
+            font-size: 13px;
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        .mensagem.erro {
+            display: block;
+            color: #a12626;
+            background: #fff0f0;
+            border: 1px solid #efc0c0;
+        }
+
+        .mensagem.sucesso {
+            display: block;
+            color: #176321;
+            background: #edf6e9;
+            border: 1px solid #b9d9b0;
+        }
+
+        /* CARREGAMENTO */
+
+        .carregando {
+            display: inline-block;
+            width: 18px;
+            height: 18px;
+            border: 3px solid rgba(255,255,255,0.4);
+            border-top-color: #ffffff;
+            border-radius: 50%;
+            animation: girar 0.8s linear infinite;
+            vertical-align: middle;
+            margin-right: 8px;
+        }
+
+        .carregando-pagina {
+            width: 35px;
+            height: 35px;
+            border: 4px solid #dcebd7;
+            border-top-color: #398b2d;
+            border-radius: 50%;
+            animation: girar 0.8s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes girar {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* TELA DE SUCESSO */
+
+        .tela-sucesso {
+            display: none;
+            width: 100%;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            animation: aparecer 0.6s ease;
+        }
+
+        .tela-sucesso.ativa {
+            display: flex;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .circulo-sucesso {
+            width: 105px;
+            height: 105px;
+            border-radius: 50%;
+            background: #edf6e9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px 0 25px;
+            animation: pulsar 1.8s ease-in-out infinite;
+        }
+
+        @keyframes pulsar {
+            0% {
+                box-shadow: 0 0 0 0 rgba(57, 139, 45, 0.25);
+            }
+
+            70% {
+                box-shadow: 0 0 0 16px rgba(57, 139, 45, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(57, 139, 45, 0);
+            }
+        }
+
+        .check {
+            width: 48px;
+            height: 48px;
+            border: 4px solid #398b2d;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #398b2d;
+            font-size: 29px;
+            font-weight: bold;
+            animation: confirmar 0.5s ease;
+        }
+
+        @keyframes confirmar {
+            0% {
+                transform: scale(0);
+            }
+
+            70% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .tela-sucesso h2 {
+            color: #056522;
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .tela-sucesso p {
+            color: #666666;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        /* TELA DE LINK INVÁLIDO */
+
+        .tela-invalida {
+            display: none;
+            width: 100%;
+            text-align: center;
+            animation: aparecer 0.5s ease;
+        }
+
+        .tela-invalida.ativa {
+            display: block;
+        }
+
+        .tela-invalida h2 {
+            color: #a12626;
+            font-size: 23px;
+            margin-bottom: 15px;
+        }
+
+        .tela-invalida p {
+            color: #666666;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 22px;
+        }
+
+        .botao-voltar {
+            width: 100%;
+            min-height: 52px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 12px;
+            background: #056522;
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        /* RODAPÉ */
+
+        .rodape {
+            width: 100%;
+            background: #056522;
+            color: #ffffff;
+            padding: 13px;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVIDADE */
+
+        @media (max-width: 380px) {
+
+            .pagina {
+                min-height: 620px;
+            }
+
+            .conteudo {
+                padding-left: 22px;
+                padding-right: 22px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .descricao {
+                font-size: 14px;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <main class="pagina">
+
+        <!-- CABEÇALHO -->
+
+        <header class="topo">
+
+            <a href="entrar.html" class="voltar">
+                ← Voltar
+            </a>
+
+        </header>
+
+
+        <!-- CONTEÚDO -->
+
+        <section class="conteudo">
+
+            <img
+                src="AgroGestor.png"
+                alt="Logo AgroGestor+"
+                class="logo"
+            >
+
+
+            <!-- VERIFICANDO LINK -->
+
+            <div id="verificando">
+
+                <div class="carregando-pagina"></div>
+
+                <p class="descricao">
+                    Verificando o link de recuperação...
+                </p>
+
+            </div>
+
+
+            <!-- FORMULÁRIO DE NOVA SENHA -->
+
+            <div id="areaFormulario" style="display:none; width:100%;">
+
+                <div class="icone">
+                    <span>🔐</span>
+                </div>
+
+                <h1>Nova Senha</h1>
+
+                <p class="descricao">
+                    Crie uma nova senha para sua conta
+                    do AgroGestor+ e confirme para
+                    concluir a alteração.
+                </p>
+
+
+                <form
+                    id="formNovaSenha"
+                    class="formulario"
+                    onsubmit="alterarSenha(event)"
+                    novalidate
+                >
+
+                    <!-- NOVA SENHA -->
+
+                    <div class="grupo-campo">
+
+                        <label for="senha">
+                            Nova senha
+                        </label>
+
+                        <div class="campo-senha">
+
+                            <input
+                                type="password"
+                                id="senha"
+                                placeholder="Digite sua nova senha"
+                                autocomplete="new-password"
+                                minlength="8"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="mostrar-senha"
+                                onclick="mostrarSenha('senha', this)"
+                                aria-label="Mostrar senha"
+                            >
+                                ◉
+                            </button>
+
+                        </div>
+
+                        <p class="dica">
+                            Utilize pelo menos 8 caracteres.
+                        </p>
+
+                    </div>
+
+
+                    <!-- CONFIRMAR SENHA -->
+
+                    <div class="grupo-campo">
+
+                        <label for="confirmarSenha">
+                            Confirmar nova senha
+                        </label>
+
+                        <div class="campo-senha">
+
+                            <input
+                                type="password"
+                                id="confirmarSenha"
+                                placeholder="Digite novamente sua senha"
+                                autocomplete="new-password"
+                                minlength="8"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="mostrar-senha"
+                                onclick="mostrarSenha('confirmarSenha', this)"
+                                aria-label="Mostrar senha"
+                            >
+                                ◉
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- BOTÃO -->
+
+                    <button
+                        type="submit"
+                        class="botao"
+                        id="botaoSalvar"
+                    >
+                        Confirmar nova senha
+                    </button>
+
+                </form>
+
+
+                <div
+                    id="mensagem"
+                    class="mensagem"
+                    role="alert"
+                    aria-live="polite"
+                ></div>
+
+            </div>
+
+
+            <!-- TELA DE SUCESSO -->
+
+            <div class="tela-sucesso" id="telaSucesso">
+
+                <div class="circulo-sucesso">
+
+                    <div class="check">
+                        ✓
+                    </div>
+
+                </div>
+
+                <h2>Senha alterada!</h2>
+
+                <p>
+                    Sua nova senha foi cadastrada com sucesso.
+                    Agora você já pode acessar sua conta
+                    utilizando a nova senha.
+                </p>
+
+                <p>
+                    Você será redirecionado para a página
+                    de login em instantes...
+                </p>
+
+                <div class="carregando-pagina"></div>
+
+            </div>
+
+
+            <!-- LINK INVÁLIDO -->
+
+            <div class="tela-invalida" id="telaInvalida">
+
+                <div class="icone">
+                    <span>⚠️</span>
+                </div>
+
+                <h2>Link inválido ou expirado</h2>
+
+                <p>
+                    Este link de recuperação não é válido,
+                    já foi utilizado ou expirou.
+                    Solicite um novo link para redefinir
+                    sua senha.
+                </p>
+
+                <a
+                    href="recuperar-senha.html"
+                    class="botao-voltar"
+                >
+                    Solicitar novo link
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- RODAPÉ -->
+
+        <footer class="rodape">
+
+            AgroGestor+ © 2026
+
+            <br>
+
+            Gerencie sua fazenda de forma inteligente.
+
+        </footer>
+
+    </main>
+
+
+    <!-- SUPABASE -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="./supabase.js"></script>
+
+
+    <script>
+
+        (function () {
+
+            const clienteSupabase = window.agroSupabase;
+
+            const verificando =
+                document.getElementById("verificando");
+
+            const areaFormulario =
+                document.getElementById("areaFormulario");
+
+            const telaSucesso =
+                document.getElementById("telaSucesso");
+
+            const telaInvalida =
+                document.getElementById("telaInvalida");
+
+            const formulario =
+                document.getElementById("formNovaSenha");
+
+            const campoSenha =
+                document.getElementById("senha");
+
+            const campoConfirmar =
+                document.getElementById("confirmarSenha");
+
+            const botaoSalvar =
+                document.getElementById("botaoSalvar");
+
+            const mensagem =
+                document.getElementById("mensagem");
+
+
+            let sessaoRecuperacaoValida = false;
+
+
+            /* MOSTRAR SENHA */
+
+            window.mostrarSenha = function (id, botao) {
+
+                const campo = document.getElementById(id);
+
+                if (campo.type === "password") {
+
+                    campo.type = "text";
+
+                    botao.textContent = "◎";
+
+                    botao.setAttribute(
+                        "aria-label",
+                        "Ocultar senha"
+                    );
+
+                } else {
+
+                    campo.type = "password";
+
+                    botao.textContent = "◉";
+
+                    botao.setAttribute(
+                        "aria-label",
+                        "Mostrar senha"
+                    );
+
+                }
+
+            };
+
+
+            /* MENSAGEM */
+
+            function mostrarMensagem(texto, tipo) {
+
+                mensagem.textContent = texto;
+
+                mensagem.className = "mensagem " + tipo;
+
+            }
+
+
+            /* EXIBIR FORMULÁRIO */
+
+            function exibirFormulario() {
+
+                sessaoRecuperacaoValida = true;
+
+                verificando.style.display = "none";
+
+                areaFormulario.style.display = "block";
+
+            }
+
+
+            /* EXIBIR LINK INVÁLIDO */
+
+            function exibirLinkInvalido() {
+
+                verificando.style.display = "none";
+
+                areaFormulario.style.display = "none";
+
+                telaInvalida.classList.add("ativa");
+
+            }
+
+
+            /* VERIFICAR AUTORIZAÇÃO DE RECUPERAÇÃO */
+
+            if (!clienteSupabase) {
+
+                exibirLinkInvalido();
+
+            } else {
+
+                const { data: { subscription } } =
+                    clienteSupabase.auth.onAuthStateChange(
+                        function (evento, sessao) {
+
+                            if (
+                                evento === "PASSWORD_RECOVERY" &&
+                                sessao
+                            ) {
+
+                                exibirFormulario();
+
+                            }
+
+                        }
+                    );
+
+
+                /*
+                 * O evento PASSWORD_RECOVERY é o que
+                 * autoriza a redefinição da senha.
+                 *
+                 * Se ele não chegar, não liberamos o formulário.
+                 */
+
+                setTimeout(function () {
+
+                    if (!sessaoRecuperacaoValida) {
+
+                        exibirLinkInvalido();
+
+                    }
+
+                }, 10000);
+
+            }
+
+
+            /* ALTERAR SENHA */
+
+            window.alterarSenha = async function (event) {
+
+                event.preventDefault();
+
+
+                if (!sessaoRecuperacaoValida) {
+
+                    mostrarMensagem(
+                        "Sua sessão de recuperação não está válida. Solicite um novo link.",
+                        "erro"
+                    );
+
+                    return;
+
+                }
+
+
+                const senha = campoSenha.value;
+
+                const confirmarSenha = campoConfirmar.value;
+
+
+                /* VALIDAR CAMPOS */
+
+                if (!senha || !confirmarSenha) {
+
+                    mostrarMensagem(
+                        "Preencha os dois campos de senha.",
+                        "erro"
+                    );
+
+                    return;
+
+                }
+
+
+                if (senha.length < 8) {
+
+                    mostrarMensagem(
+                        "A senha precisa ter pelo menos 8 caracteres.",
+                        "erro"
+                    );
+
+                    campoSenha.focus();
+
+                    return;
+
+                }
+
+
+                if (senha !== confirmarSenha) {
+
+                    mostrarMensagem(
+                        "As senhas não são iguais. Confira e tente novamente.",
+                        "erro"
+                    );
+
+                    campoConfirmar.focus();
+
+                    return;
+
+                }
+
+
+                botaoSalvar.disabled = true;
+
+                botaoSalvar.innerHTML =
+                    '<span class="carregando"></span> Salvando nova senha...';
+
+                mensagem.className = "mensagem";
+
+
+                try {
+
+                    /* ATUALIZAR SENHA NO SUPABASE */
+
+                    const { error } =
+                        await clienteSupabase.auth.updateUser({
+
+                            password: senha
+
+                        });
+
+
+                    if (error) {
+
+                        throw error;
+
+                    }
+
+
+                    /* INVALIDAR FORMULÁRIO */
+
+                    sessaoRecuperacaoValida = false;
+
+                    areaFormulario.style.display = "none";
+
+
+                    /* MOSTRAR SUCESSO */
+
+                    telaSucesso.classList.add("ativa");
+
+
+                    /*
+                     * ENCERRAR SESSÃO DE RECUPERAÇÃO
+                     * PARA QUE O USUÁRIO POSSA TESTAR
+                     * O LOGIN COM A NOVA SENHA.
+                     */
+
+                    await clienteSupabase.auth.signOut();
+
+
+                    /* REDIRECIONAR PARA ENTRAR.HTML */
+
+                    setTimeout(function () {
+
+                        window.location.replace("entrar.html");
+
+                    }, 2500);
+
+
+                } catch (erro) {
+
+                    console.error(
+                        "Erro ao alterar senha:",
+                        erro
+                    );
+
+                    mostrarMensagem(
+                        erro.message ||
+                        "Não foi possível alterar sua senha. Tente novamente.",
+                        "erro"
+                    );
+
+                    botaoSalvar.disabled = false;
+
+                    botaoSalvar.textContent =
+                        "Confirmar nova senha";
+
+                }
+
+            };
+
+        })();
+
+    </script>
+
+</body>
+
+</html>

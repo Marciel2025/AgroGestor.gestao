@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#07852f">
+
+    <title>Verificar e-mail - AgroGestor+</title>
+
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" type="image/png" href="./icones/icon-192.png">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eeeeee;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .pagina {
+            width: 100%;
+            max-width: 430px;
+            min-height: 650px;
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 30px 25px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.10);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .voltar {
+            align-self: flex-start;
+            color: #056522;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            width: 145px;
+            max-width: 60%;
+            height: auto;
+            object-fit: contain;
+            margin-bottom: 20px;
+        }
+
+        .titulo {
+            color: #056522;
+            font-size: 30px;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .subtitulo {
+            color: #555555;
+            font-size: 15px;
+            line-height: 1.6;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .icone-email {
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            background: #edf6e9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #398b2d;
+            font-size: 35px;
+            margin-bottom: 20px;
+        }
+
+        .email-destino {
+            color: #056522;
+            font-weight: bold;
+            font-size: 14px;
+            text-align: center;
+            margin-bottom: 22px;
+            word-break: break-word;
+        }
+
+        .campo-codigo {
+            width: 100%;
+            height: 62px;
+            border: 2px solid #d5e5d0;
+            border-radius: 12px;
+            outline: none;
+            text-align: center;
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 7px;
+            color: #056522;
+            padding-left: 7px;
+            margin-bottom: 18px;
+            transition: 0.2s;
+        }
+
+        .campo-codigo:focus {
+            border-color: #398b2d;
+            box-shadow: 0 0 0 3px rgba(57, 139, 45, 0.12);
+        }
+
+        .botao {
+            width: 100%;
+            min-height: 54px;
+            border: none;
+            border-radius: 12px;
+            background: #398b2d;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .botao:hover {
+            background: #176321;
+        }
+
+        .botao:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .botao-reenviar {
+            width: 100%;
+            min-height: 50px;
+            margin-top: 12px;
+            border: 2px solid #398b2d;
+            border-radius: 12px;
+            background: white;
+            color: #056522;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .botao-reenviar:hover {
+            background: #edf6e9;
+        }
+
+        .botao-reenviar:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .mensagem {
+            display: none;
+            width: 100%;
+            padding: 13px;
+            border-radius: 9px;
+            font-size: 14px;
+            line-height: 1.5;
+            text-align: center;
+            margin-top: 18px;
+        }
+
+        .mensagem.sucesso {
+            display: block;
+            background: #edf6e9;
+            color: #176321;
+        }
+
+        .mensagem.erro {
+            display: block;
+            background: #fdeaea;
+            color: #a52222;
+        }
+
+        .ajuda {
+            color: #777777;
+            font-size: 13px;
+            text-align: center;
+            line-height: 1.6;
+            margin-top: 22px;
+        }
+
+        .rodape {
+            color: #056522;
+            font-size: 12px;
+            text-align: center;
+            margin-top: auto;
+            padding-top: 30px;
+        }
+
+        @media (max-width: 480px) {
+
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .pagina {
+                min-height: 100vh;
+                border-radius: 0;
+                box-shadow: none;
+                padding: 25px 22px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <main class="pagina">
+
+        <a href="criar-conta.html" class="voltar">
+            ← Voltar
+        </a>
+
+        <img
+            src="AgroGestor.png"
+            alt="AgroGestor+"
+            class="logo"
+        >
+
+        <div class="icone-email" aria-hidden="true">
+            ✉
+        </div>
+
+        <h1 class="titulo">
+            Verificar e-mail
+        </h1>
+
+        <p class="subtitulo">
+            Estamos quase terminando seu cadastro!
+            Digite abaixo o código de confirmação
+            enviado para seu endereço de e-mail.
+        </p>
+
+        <p class="email-destino" id="emailDestino">
+            Carregando e-mail...
+        </p>
+
+        <form
+            id="formularioVerificacao"
+            style="width: 100%;"
+            novalidate
+        >
+
+            <input
+                type="text"
+                id="codigo"
+                class="campo-codigo"
+                placeholder="00000000"
+                inputmode="numeric"
+                autocomplete="one-time-code"
+                maxlength="8"
+                aria-label="Código de confirmação de oito dígitos"
+                required
+            >
+
+            <button
+                type="submit"
+                class="botao"
+                id="botaoConfirmar"
+            >
+                Confirmar e-mail
+            </button>
+
+        </form>
+
+        <button
+            type="button"
+            class="botao-reenviar"
+            id="botaoReenviar"
+        >
+            Reenviar código
+        </button>
+
+        <div
+            class="mensagem"
+            id="mensagemVerificacao"
+            role="status"
+            aria-live="polite"
+        ></div>
+
+        <p class="ajuda">
+            Não encontrou o e-mail?
+            Verifique também a caixa de spam ou lixo eletrônico.
+        </p>
+
+        <footer class="rodape">
+            AgroGestor+ — Gestão Rural Inteligente
+        </footer>
+
+    </main>
+
+
+    <!-- ==========================================
+         BIBLIOTECA SUPABASE
+    =========================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- CONEXÃO DO PROJETO -->
+
+    <script src="./supabase.js"></script>
+
+
+    <!-- ==========================================
+         SISTEMA DE VERIFICAÇÃO
+    =========================================== -->
+
+    <script>
+
+    (() => {
+
+        "use strict";
+
+
+        // ==========================================
+        // CONEXÃO COM SUPABASE
+        // ==========================================
+
+        const clienteSupabase = window.agroSupabase;
+
+
+        // ==========================================
+        // ELEMENTOS DA PÁGINA
+        // ==========================================
+
+        const formulario = document.getElementById(
+            "formularioVerificacao"
+        );
+
+        const campoCodigo = document.getElementById(
+            "codigo"
+        );
+
+        const botaoConfirmar = document.getElementById(
+            "botaoConfirmar"
+        );
+
+        const botaoReenviar = document.getElementById(
+            "botaoReenviar"
+        );
+
+        const mensagem = document.getElementById(
+            "mensagemVerificacao"
+        );
+
+        const emailDestino = document.getElementById(
+            "emailDestino"
+        );
+
+
+        // ==========================================
+        // RECUPERAR E-MAIL DO CADASTRO
+        // ==========================================
+
+        const email = (
+
+            sessionStorage.getItem("agro_email_verificacao") ||
+
+            localStorage.getItem("agro_email_verificacao") ||
+
+            localStorage.getItem("agro_email") ||
+
+            ""
+
+        ).trim().toLowerCase();
+
+
+        // ==========================================
+        // MENSAGENS
+        // ==========================================
+
+        function mostrarMensagem(texto, tipo) {
+
+            mensagem.textContent = texto;
+
+            mensagem.className = "mensagem " + tipo;
+
+        }
+
+
+        // ==========================================
+        // MOSTRAR E-MAIL
+        // ==========================================
+
+        if (email) {
+
+            emailDestino.textContent = email;
+
+        } else {
+
+            emailDestino.textContent = "E-mail não encontrado.";
+
+            mostrarMensagem(
+                "Não encontramos o e-mail do cadastro. Volte à página de cadastro e tente novamente.",
+                "erro"
+            );
+
+        }
+
+
+        // ==========================================
+        // VERIFICAR CONEXÃO
+        // ==========================================
+
+        if (!clienteSupabase) {
+
+            mostrarMensagem(
+                "Não foi possível conectar ao Supabase. Confira o arquivo supabase.js.",
+                "erro"
+            );
+
+            console.error(
+                "AgroGestor+: cliente Supabase não encontrado."
+            );
+
+        }
+
+
+        // ==========================================
+        // ACEITAR SOMENTE NÚMEROS
+        // ==========================================
+
+        campoCodigo.addEventListener("input", () => {
+
+            campoCodigo.value = campoCodigo.value
+                .replace(/\D/g, "")
+                .slice(0, 8);
+
+        });
+
+
+        // ==========================================
+        // CONFIRMAR CÓDIGO
+        // ==========================================
+
+        formulario.addEventListener("submit", async (event) => {
+
+            event.preventDefault();
+
+            const codigo = campoCodigo.value.trim();
+
+
+            // Verificar e-mail
+
+            if (!email) {
+
+                mostrarMensagem(
+                    "E-mail não encontrado. Volte à página de cadastro.",
+                    "erro"
+                );
+
+                return;
+
+            }
+
+
+            // Verificar código
+
+            if (!/^\d{8}$/.test(codigo)) {
+
+                mostrarMensagem(
+                    "Digite corretamente os oito números do código recebido.",
+                    "erro"
+                );
+
+                campoCodigo.focus();
+
+                return;
+
+            }
+
+
+            // Verificar Supabase
+
+            if (!clienteSupabase) {
+
+                mostrarMensagem(
+                    "Conexão com o Supabase indisponível.",
+                    "erro"
+                );
+
+                return;
+
+            }
+
+
+            // Desativar botão
+
+            botaoConfirmar.disabled = true;
+
+            botaoConfirmar.textContent = "Verificando...";
+
+
+            try {
+
+                console.log(
+                    "AgroGestor+: iniciando confirmação do e-mail."
+                );
+
+
+                // Enviar código para o Supabase
+
+                const { data, error } = await clienteSupabase.auth.verifyOtp({
+
+                    email: email,
+
+                    token: codigo,
+
+                    type: "signup"
+
+                });
+
+
+                // Verificar erro retornado
+
+                if (error) {
+
+                    console.error(
+                        "Erro retornado pelo Supabase:",
+                        error
+                    );
+
+                    throw error;
+
+                }
+
+
+                // Verificar resultado
+
+                if (!data.user) {
+
+                    throw new Error(
+                        "O Supabase não retornou os dados do usuário."
+                    );
+
+                }
+
+
+                console.log(
+                    "AgroGestor+: e-mail confirmado com sucesso."
+                );
+
+
+                // Remover e-mail temporário
+
+                sessionStorage.removeItem(
+                    "agro_email_verificacao"
+                );
+
+                localStorage.removeItem(
+                    "agro_email_verificacao"
+                );
+
+
+                // Mensagem de sucesso
+
+                mostrarMensagem(
+                    "E-mail confirmado com sucesso! Redirecionando...",
+                    "sucesso"
+                );
+
+
+                // Redirecionar
+
+                botaoConfirmar.textContent = "Confirmado!";
+
+                setTimeout(() => {
+
+                    window.location.href = "principal.html";
+
+                }, 1500);
+
+
+            } catch (erro) {
+
+                console.error(
+                    "Erro na confirmação:",
+                    erro
+                );
+
+                mostrarMensagem(
+                    erro.message ||
+                    "Não foi possível confirmar seu e-mail. Confira o código e tente novamente.",
+                    "erro"
+                );
+
+                // Não apagar o código digitado.
+
+            } finally {
+
+                botaoConfirmar.disabled = false;
+
+                if (botaoConfirmar.textContent !== "Confirmado!") {
+
+                    botaoConfirmar.textContent = "Confirmar e-mail";
+
+                }
+
+            }
+
+        });
+
+
+        // ==========================================
+        // REENVIAR CÓDIGO
+        // ==========================================
+
+        botaoReenviar.addEventListener("click", async () => {
+
+            if (!email) {
+
+                mostrarMensagem(
+                    "Não encontramos o e-mail do cadastro. Volte e tente novamente.",
+                    "erro"
+                );
+
+                return;
+
+            }
+
+
+            if (!clienteSupabase) {
+
+                mostrarMensagem(
+                    "Não foi possível conectar ao Supabase.",
+                    "erro"
+                );
+
+                return;
+
+            }
+
+
+            botaoReenviar.disabled = true;
+
+            botaoReenviar.textContent = "Enviando...";
+
+
+            try {
+
+                const { error } = await clienteSupabase.auth.resend({
+
+                    type: "signup",
+
+                    email: email
+
+                });
+
+
+                if (error) {
+
+                    throw error;
+
+                }
+
+
+                mostrarMensagem(
+                    "Um novo código foi solicitado. Confira sua caixa de entrada.",
+                    "sucesso"
+                );
+
+
+                campoCodigo.value = "";
+
+                campoCodigo.focus();
+
+
+            } catch (erro) {
+
+                console.error(
+                    "Erro ao reenviar código:",
+                    erro
+                );
+
+                mostrarMensagem(
+                    erro.message ||
+                    "Não foi possível reenviar o código.",
+                    "erro"
+                );
+
+            } finally {
+
+                botaoReenviar.disabled = false;
+
+                botaoReenviar.textContent = "Reenviar código";
+
+            }
+
+        });
+
+
+    })();
+
+    </script>
+
+
+    <!-- INSTALAÇÃO PWA -->
+
+    <script src="./instalar-pwa.js"></script>
+
+</body>
+
+</html>
