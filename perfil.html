@@ -547,6 +547,45 @@
         }
 
         /* =====================================
+           SEGURANÇA DA CONTA
+        ===================================== */
+
+        .seguranca-grade {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 18px 0;
+        }
+
+        .seguranca-item {
+            padding: 16px;
+            background: #fafcf9;
+            border: 1px solid var(--borda);
+            border-radius: 11px;
+        }
+
+        .seguranca-item span {
+            display: block;
+            color: var(--cinza);
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .seguranca-item strong {
+            display: block;
+            color: var(--verde-escuro);
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .texto-apoio-seguranca {
+            color: var(--cinza);
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        /* =====================================
            FUNDO DO MENU MOBILE
         ===================================== */
 
@@ -635,6 +674,11 @@
             .grade-informacoes {
                 grid-template-columns: 1fr;
                 gap: 15px;
+            }
+
+            .seguranca-grade {
+                grid-template-columns: 1fr;
+                gap: 10px;
             }
 
             .lista-contatos {
@@ -1044,6 +1088,54 @@
 
             </section>
 
+            <!-- SEGURANÇA DA CONTA -->
+
+            <section class="cartao">
+
+                <h2 class="titulo-secao">Segurança da conta</h2>
+
+                <p class="texto-apoio-seguranca">
+                    Consulte as informações da sua conta e mantenha o acesso protegido.
+                    Se precisar criar uma nova senha, solicite um link de redefinição
+                    enviado para o seu e-mail cadastrado.
+                </p>
+
+                <div class="seguranca-grade">
+
+                    <div class="seguranca-item">
+                        <span>Tipo de acesso</span>
+                        <strong id="tipoAcesso">Carregando...</strong>
+                    </div>
+
+                    <div class="seguranca-item">
+                        <span>Conta criada em</span>
+                        <strong id="dataCriacaoConta">Carregando...</strong>
+                    </div>
+
+                    <div class="seguranca-item">
+                        <span>Último acesso registrado</span>
+                        <strong id="ultimoAcessoConta">Carregando...</strong>
+                    </div>
+
+                    <div class="seguranca-item">
+                        <span>E-mail da conta</span>
+                        <strong id="emailSeguranca">Carregando...</strong>
+                    </div>
+
+                </div>
+
+                <div class="acoes">
+                    <a
+                        href="recuperar-senha.html"
+                        class="botao botao-verde"
+                        style="text-decoration:none; display:inline-flex; align-items:center;"
+                    >
+                        Redefinir senha
+                    </a>
+                </div>
+
+            </section>
+
             <!-- SOBRE O APLICATIVO -->
 
             <section class="cartao">
@@ -1342,6 +1434,47 @@
 
 
         // ==========================================
+        // INFORMAÇÕES DE SEGURANÇA DA CONTA
+        // ==========================================
+
+        function formatarData(data) {
+            if (!data) return "Não disponível";
+
+            const dataValida = new Date(data);
+
+            if (Number.isNaN(dataValida.getTime())) {
+                return "Não disponível";
+            }
+
+            return dataValida.toLocaleString("pt-BR", {
+                dateStyle: "short",
+                timeStyle: "short"
+            });
+        }
+
+        function preencherSeguranca() {
+            const provider = usuarioAtual.app_metadata?.provider || "email";
+
+            const nomesProviders = {
+                email: "E-mail e senha",
+                google: "Google"
+            };
+
+            document.getElementById("tipoAcesso").textContent =
+                nomesProviders[provider] || provider;
+
+            document.getElementById("dataCriacaoConta").textContent =
+                formatarData(usuarioAtual.created_at);
+
+            document.getElementById("ultimoAcessoConta").textContent =
+                formatarData(usuarioAtual.last_sign_in_at);
+
+            document.getElementById("emailSeguranca").textContent =
+                usuarioAtual.email || "Não informado";
+        }
+
+
+        // ==========================================
         // CARREGAR DADOS DO USUÁRIO
         // ==========================================
 
@@ -1426,6 +1559,8 @@
             }
 
             guardarDadosOriginais();
+
+            preencherSeguranca();
 
         }
 
